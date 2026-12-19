@@ -823,8 +823,15 @@
       },
       "affiliate": {
         "has_program": true,
-        "connected": false,
-        "note": "Make has an affiliate/partner program (35% for 12 months was the fit discussed for this site). No affiliate ID is connected yet — the link is Make's plain official pricing page."
+        "connected": true,
+        "program": "Make Affiliate Program",
+        "url": "https://www.make.com/en/register?pc=stackfee",
+        "code": "stackfee",
+        "commission": "35% of eligible subscription payments for the first 12 months (first 12 subscription payments made within 12 months of sign-up), up to $10,000 per referral",
+        "joined_date": "2026-12-19",
+        "payout": "Wise only; payout can be requested at $100+ with 3 unique paying users",
+        "terms_url": "https://www.make.com/affiliate",
+        "note": "Make affiliate link is connected (affiliate code stackfee, joined Dec 19, 2026) — the link above is marked rel=\"sponsored noopener\". If you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected."
       },
       "ladder_note": "Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.",
       "ladder_unit": "credits / month",
@@ -1490,8 +1497,19 @@
     }
   ],
   "affiliates": {
-    "active": [],
-    "status_note": "No affiliate links are active on this page yet — every vendor link is a plain link to the official pricing page (rel=\"noopener\"). If a partner link is added (Make, n8n and Bubble all run affiliate programs), it will be marked rel=\"sponsored\" and disclosed here and in the footer.",
+    "active": [
+      {
+        "platform": "make",
+        "platform_name": "Make",
+        "program": "Make Affiliate Program",
+        "url": "https://www.make.com/en/register?pc=stackfee",
+        "code": "stackfee",
+        "commission": "35% for 12 months",
+        "joined_date": "2026-12-19",
+        "terms_url": "https://www.make.com/affiliate"
+      }
+    ],
+    "status_note": "One affiliate link is active on this page: Make (affiliate code stackfee, joined Dec 19, 2026). Make links are marked rel=\"sponsored noopener\" and disclosed on the page and in the footer. Every other vendor link is a plain link to the official pricing page (rel=\"noopener\").",
     "programs_available": [
       "Make",
       "Zapier",

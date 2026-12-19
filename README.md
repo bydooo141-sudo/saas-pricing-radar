@@ -101,7 +101,7 @@ platforms [{
   ladder_note, ladder_unit, currency ("EUR" for n8n),
   watch { url, render ("server" | "client"), markers [{ label, pattern }], note, last_fingerprint, last_checked_utc },
   last_check { at, status, http, error? },
-  affiliate { has_program, connected, note }
+  affiliate { has_program, connected, program?, url?, code?, commission?, joined_date?, payout?, terms_url?, note }
 }]
 watchlist [{ date, platform, platform_name, title, detail, source_url }]
 standing_terms [{ platform, platform_name, title, detail }]
@@ -165,4 +165,8 @@ Note: `www.make.com/pricing` returns HTTP 403 to plain `curl` with the `/en/` pa
 
 ## Affiliate status
 
-No affiliate links are active yet. Every vendor link is a plain official link with `rel="noopener"`. Make, Zapier, n8n and Bubble all run affiliate programs (Make: 35% for 12 months was the fit discussed for this site) — when a partner link is connected, mark it `rel="sponsored noopener"`, record it in `data/pricing.json → affiliates.active` and on the platform's `affiliate.connected` flag, and the page's disclosure text will match. Never invent affiliate IDs.
+**Make — active (joined Dec 19, 2026).** Affiliate code `stackfee`; link `https://www.make.com/en/register?pc=stackfee`. Terms: 35% of eligible subscription payments for 12 months (first 12 subscription payments made within 12 months of sign-up), up to $10,000 per referral; payout is Wise-only and can be requested at $100+ with 3 unique paying users. In `data/pricing.json` the `make` platform has `affiliate.connected: true` and `affiliate.url`; the page renders that link with `rel="sponsored noopener"`, an "(affiliate)" label and a per-card disclosure, alongside the header/FAQ/footer affiliate disclosures and the `#privacy` Privacy policy section (Make's affiliate terms require a privacy policy that discloses cookies / third-party tracking and how to opt out, and forbid bidding on the "Make" trademark in ads).
+
+**Not connected (plain official links):** Zapier (PartnerStack — application requires PartnerStack Network membership, which requires a LinkedIn profile URL), n8n (PartnerStack — application submitted Dec 19, 2026, declined the same day), Bubble (Impact.com — needs a phone/SMS-verified publisher account).
+
+Never invent affiliate IDs. When another partner link is connected, set `affiliate.connected: true` + `affiliate.url` and add it to `data/pricing.json → affiliates.active`; the page reads those fields.
