@@ -1,0 +1,4 @@
+scripts/
+reports/
+.DS_Store
+*.tmp
