@@ -36,6 +36,7 @@ Every calculator has: all-10-page navigation, scenario presets (Solo Indie Hacke
 | **Live pricing radar** | Category filter (All · AI APIs · No-Code & Automation · Backend & DB) + search + Monthly/Annual billing switch. One card per platform: status chip (`New` / `Updated` / `Unchanged`), verified date, official source link, model or plan table, credit/task ladder (`<details>`), notes, daily-check result, affiliate status |
 | **Watchlist** | 4 dated upcoming changes (Gemini 3.8 Flash promo ends Dec 31 2026; Gemini 4 cache writes Jan 12 2027; Zapier MCP free usage ends Jan 5 2027; OpenAI Ultrafast promo ends Feb 28 2027) |
 | **Price Change Archive (`#changelog`)** | Every baseline snapshot, verified price change and daily check result from `data/pricing.json` `change_log`, newest first — the same entries are published as an RSS 2.0 feed at `/feed.xml` (subscribe link + head autodiscovery on all 10 pages) |
+| **Email alerts (`#alerts`)** | Free Buttondown newsletter — **Get Weekly & Breaking Pricing Alerts**: accessible email form (`#bd-email`, labelled, required, `autocomplete=email`) posting to `https://buttondown.com/api/emails/embed-subscribe/stackfee` (double opt-in), sitting right above `#changelog`; `#privacy` discloses Buttondown as the email processor with its privacy-policy link |
 | **StackFee hub cross-links (`#stackfee-tools`)** | Contextual cards pointing to Site #1 Creator Fee Calculator (`creator-fee-calculator.vercel.app`) and Site #2 Agency Stack Calculator (`agency-stack-calculator.vercel.app`); the 9 calculator pages carry the same two cross-link cards in their related section |
 | **Terms worth knowing** | 13 standing rules from the same official pages (long-context thresholds, tokenizer change, off-peak hours, credit expiry, hard caps, spend caps…) |
 | Methodology, FAQ (10 Q&A + `FAQPage` JSON-LD), Sources, StackFee cross-links | Creator Fee Calculator (`creator-fee-calculator.vercel.app`), Agency Stack Calculator (`agency-stack-calculator.vercel.app`), `@stackfee_hq` |
@@ -173,6 +174,13 @@ The daily script loads the JSON, changes only its own keys and writes it back, s
 - Hub cross-links — `#stackfee-tools` section on `/` and two contextual cards in the related section of all 9 calculators pointing to Site #1 (`creator-fee-calculator.vercel.app`) and Site #2 (`agency-stack-calculator.vercel.app`).
 - `scripts/prerender.py` — runs each page's own JS in QuickJS and writes the default KPI values, tables and charts into the static HTML of all 10 pages (`--check` verifies sync). `scripts/test_calculators.py` now checks feed.xml, the `#changelog` section, the cross-links, KPI placeholders and prerender sync; all checks pass.
 - After any pricing edit run: `inject_fallbacks.py` → `prerender.py` → `test_calculators.py` (the daily action notes were updated to match).
+
+### Email alert subscription (2026-12-20): Buttondown
+
+- Buttondown account signed up with Google OAuth (`bydooo141@gmail.com`), newsletter username **`stackfee`**, display name **StackFee Pricing Radar**, free plan (0 billable subscribers). Public page: `https://buttondown.com/stackfee`; embed endpoint: `https://buttondown.com/api/emails/embed-subscribe/stackfee`.
+- `#alerts` section on `/` (right above `#changelog`): heading **Get Weekly & Breaking Pricing Alerts**, `<form method="post" action="https://buttondown.com/api/emails/embed-subscribe/stackfee">` with a visible `<label for="bd-email">`, `type="email"`, `required`, `autocomplete="email"`, `aria-describedby="alertNote"`, and a `btn btn-key` submit button. Double opt-in is enabled on the Buttondown side (public subscriptions on, welcome email on); subscribers confirm via the Buttondown confirmation email.
+- `#privacy` updated (December 20, 2026): new **Email alerts (Buttondown)** subsection naming Buttondown (Buttondown, Inc.) as the processor with a link to `https://buttondown.com/legal/privacy`, describing double opt-in, unsubscribe and deletion; intro and "Your choices and contact" paragraphs amended so the "no personal information" claim stays accurate.
+- Buttondown dashboard reminder: the account email address still shows "Confirm your email address — You'd need to verify your email address to fully activate your newsletter" (the confirmation email goes to `bydooo141@gmail.com`).
 
 ### Live browser verification (2026-12-20)
 
