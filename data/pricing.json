@@ -9,7 +9,7 @@
   },
   "verified_date": "2026-12-19",
   "last_updated_utc": "2026-12-19T09:10:00Z",
-  "last_checked_utc": "2026-12-19T09:00:49Z",
+  "last_checked_utc": "2026-12-19T23:03:41Z",
   "currency": "USD",
   "fx": {
     "eur_usd": 1.0667,
@@ -117,11 +117,11 @@
           }
         ],
         "last_fingerprint": "cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -202,11 +202,11 @@
           }
         ],
         "last_fingerprint": "cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -315,11 +315,11 @@
           }
         ],
         "last_fingerprint": "ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -372,11 +372,11 @@
           }
         ],
         "last_fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -425,11 +425,11 @@
           }
         ],
         "last_fingerprint": "c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -477,11 +477,11 @@
           }
         ],
         "last_fingerprint": "d2ab6c4a0929cf079a3e96a2950eebd5cb434e5cc304662683b54b33c10942d8",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -819,7 +819,7 @@
         ],
         "note": "Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.",
         "last_fingerprint": "90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": {
         "has_program": true,
@@ -836,7 +836,7 @@
       "ladder_note": "Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.",
       "ladder_unit": "credits / month",
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -1030,7 +1030,7 @@
         ],
         "note": "Markers read the yearly-billed prices that the page renders by default. Annual prices are only published by tier; entries without an annual value above were not verified.",
         "last_fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1040,7 +1040,7 @@
       "ladder_note": "Task tiers from Zapier's pricing slider (monthly billing, USD). Annual column is filled only where the yearly-billed price was verified on the page.",
       "ladder_unit": "tasks / month",
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -1144,8 +1144,8 @@
           }
         ],
         "note": "Markers read the annual-billed prices rendered in the page's static HTML; the monthly toggle shows Starter €24 / Pro €60 / Business €800.",
-        "last_fingerprint": "0f2aa2fb0b3fa3973df6312ed1497041df520829cda2ab056275403845b304a2",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_fingerprint": "32bc0637441506399442ff5ad5226d07e797304fdef57168a1b655932b6b8797",
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1156,7 +1156,7 @@
       "ladder_unit": "executions / month",
       "currency": "EUR",
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -1220,7 +1220,7 @@
         "render": "client",
         "markers": [],
         "last_fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1228,7 +1228,7 @@
         "note": "Bubble has an affiliate program (linked in its footer). No affiliate ID is connected yet — the link is Bubble's plain official pricing page."
       },
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "manual",
         "http": 200
       }
@@ -1293,11 +1293,11 @@
           }
         ],
         "last_fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }
@@ -1362,11 +1362,11 @@
           }
         ],
         "last_fingerprint": "b70ed7757900f7c645b5ff93c4c1c25f9f11ceba284deb863eb95f8c6d32d65f",
-        "last_checked_utc": "2026-12-19T09:00:49Z"
+        "last_checked_utc": "2026-12-19T23:03:41Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T09:00:49Z",
+        "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
       }

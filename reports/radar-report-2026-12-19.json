@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T09:00:49Z",
+  "generated_utc": "2026-12-19T23:03:41Z",
   "dry_run": false,
   "verified_date_baseline": "2026-12-19",
   "platforms_total": 12,
@@ -29,7 +29,7 @@
       "page_changed": false,
       "fingerprint": "cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "anthropic",
@@ -37,14 +37,14 @@
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 900324,
+      "bytes": 900248,
       "markers_ok": 4,
       "markers_total": 4,
       "missing": [],
       "page_changed": false,
       "fingerprint": "cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "google-gemini",
@@ -52,14 +52,14 @@
       "url": "https://aistudio.google.com/docs/pricing?auto_signin=false",
       "status": "verified",
       "http": 200,
-      "bytes": 227549,
+      "bytes": 227556,
       "markers_ok": 6,
       "markers_total": 6,
       "missing": [],
       "page_changed": false,
       "fingerprint": "ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "xai",
@@ -74,7 +74,7 @@
       "page_changed": false,
       "fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "deepseek",
@@ -89,7 +89,7 @@
       "page_changed": false,
       "fingerprint": "c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "mistral",
@@ -104,7 +104,7 @@
       "page_changed": false,
       "fingerprint": "d2ab6c4a0929cf079a3e96a2950eebd5cb434e5cc304662683b54b33c10942d8",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "make",
@@ -119,7 +119,7 @@
       "page_changed": false,
       "fingerprint": "90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "zapier",
@@ -134,7 +134,7 @@
       "page_changed": false,
       "fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "n8n",
@@ -146,10 +146,10 @@
       "markers_ok": 3,
       "markers_total": 3,
       "missing": [],
-      "page_changed": false,
-      "fingerprint": "0f2aa2fb0b3fa3973df6312ed1497041df520829cda2ab056275403845b304a2",
+      "page_changed": true,
+      "fingerprint": "32bc0637441506399442ff5ad5226d07e797304fdef57168a1b655932b6b8797",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "bubble",
@@ -164,7 +164,7 @@
       "page_changed": false,
       "fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "airtable",
@@ -179,7 +179,7 @@
       "page_changed": false,
       "fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     },
     {
       "id": "supabase",
@@ -194,7 +194,7 @@
       "page_changed": false,
       "fingerprint": "b70ed7757900f7c645b5ff93c4c1c25f9f11ceba284deb863eb95f8c6d32d65f",
       "error": null,
-      "checked_utc": "2026-12-19T09:00:49Z"
+      "checked_utc": "2026-12-19T23:03:41Z"
     }
   ]
 }
