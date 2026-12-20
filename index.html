@@ -343,8 +343,19 @@ footer strong { color: var(--text); font-weight: 600; }
 <body>
 <div class="wrap">
 
-  <nav class="topnav" aria-label="StackFee">
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
     <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+  <nav class="topnav" aria-label="On this page" style="margin-top:-10px">
     <a href="#estimator">Cost estimator</a>
     <a href="#radar">Pricing radar</a>
     <a href="#watchlist">Watchlist</a>
@@ -565,6 +576,67 @@ footer strong { color: var(--text); font-weight: 600; }
       <li>Supabase — <a href="https://supabase.com/pricing" target="_blank" rel="noopener">Pricing &amp; fees</a></li>
       <li>EUR→USD mid-market rate — <a href="https://www.xe.com/currencyconverter/convert/?Amount=1&amp;From=EUR&amp;To=USD" target="_blank" rel="noopener">xe.com</a> (1 EUR = 1.0667 USD, Dec 19, 2026)</li>
     </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="calculatorsTitle" id="calculators">
+    <h2 id="calculatorsTitle">9 dedicated calculators on this site</h2>
+    <p class="quiet">Each one loads the same verified rates from <code>data/pricing.json</code>, so the daily price check keeps every calculator current.</p>
+    <div class="tools-grid">
+      <a class="tool-card" href="/make-vs-zapier">
+        <span class="tag tag-quiet">Automation</span>
+        <h3>Make vs Zapier Cost Calculator</h3>
+        <p>Multi-step workflows: credits vs tasks, cheapest plan, annual billing and a 12-month cost curve.</p>
+        <span class="go">Open Make vs Zapier →</span>
+      </a>
+      <a class="tool-card" href="/make-vs-n8n">
+        <span class="tag tag-quiet">Automation</span>
+        <h3>Make vs n8n Cost Calculator</h3>
+        <p>Operations vs executions: drag the steps slider to find the crossover between Make credits and n8n runs.</p>
+        <span class="go">Open Make vs n8n →</span>
+      </a>
+      <a class="tool-card" href="/automation-roi-calculator">
+        <span class="tag tag-quiet">ROI</span>
+        <h3>Automation ROI &amp; Break-Even</h3>
+        <p>Hours saved per week × hourly rate vs platform cost: payback days and 12-month net ROI.</p>
+        <span class="go">Open Automation ROI →</span>
+      </a>
+      <a class="tool-card" href="/openai-vs-claude-api">
+        <span class="tag tag-quiet">AI API</span>
+        <h3>OpenAI vs Claude API Calculator</h3>
+        <p>Tokens, prompt-cache hit rate and the 50% batch discount across all 8 models, with tier-by-tier head-to-head.</p>
+        <span class="go">Open OpenAI vs Claude →</span>
+      </a>
+      <a class="tool-card" href="/deepseek-vs-openai">
+        <span class="tag tag-quiet">AI API</span>
+        <h3>DeepSeek vs OpenAI Margin Calculator</h3>
+        <p>API spend per 1,000 active users, cache-hit savings, off-peak discount and gross margin at your SaaS price.</p>
+        <span class="go">Open DeepSeek vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/gemini-vs-openai-api">
+        <span class="tag tag-quiet">AI API</span>
+        <h3>Gemini vs OpenAI Long-Context Calculator</h3>
+        <p>32K–1M token prompts: OpenAI's 272K Long-rate cliff vs Gemini's flat 1M context pricing.</p>
+        <span class="go">Open Gemini vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/llm-saas-unit-economics">
+        <span class="tag tag-quiet">Unit economics</span>
+        <h3>AI SaaS Per-Seat Margin Calculator</h3>
+        <p>Blended model routing, RAG overhead, prompt cache and Stripe fees → gross margin per seat.</p>
+        <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+      <a class="tool-card" href="/bubble-workload-calculator">
+        <span class="tag tag-quiet">Backend</span>
+        <h3>Bubble Workload Units Calculator</h3>
+        <p>Estimate Bubble WU by activity vs Starter, Growth and Team allowances and $0.30/1,000 WU overage.</p>
+        <span class="go">Open Bubble WU →</span>
+      </a>
+      <a class="tool-card" href="/supabase-vs-airtable">
+        <span class="tag tag-quiet">Backend</span>
+        <h3>Supabase vs Airtable TCO Calculator</h3>
+        <p>Airtable per-editor seats and row caps vs Supabase Pro base + MAU/DB/egress overages: 12-month TCO.</p>
+        <span class="go">Open Supabase vs Airtable →</span>
+      </a>
+    </div>
   </section>
 
   <section class="prose" aria-labelledby="toolsTitle">

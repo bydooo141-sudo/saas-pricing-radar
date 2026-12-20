@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>OpenAI vs Claude API Cost Calculator (Dec 2026): Prompt Cache &amp; Batch — StackFee</title>
+<meta name="description" content="Free OpenAI vs Anthropic Claude API cost calculator: monthly input/output tokens, prompt-cache hit rate and the 50% batch discount applied side by side across all 8 models, with a tier-by-tier head-to-head and cache savings. Verified Dec 2026 list prices.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/openai-vs-claude-api">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/openai-vs-claude-api">
+<meta property="og:title" content="OpenAI vs Claude API Cost Calculator — Prompt Cache &amp; Batch">
+<meta property="og:description" content="Compare all OpenAI and Claude models at your monthly token volume with prompt caching, batch discounts and a tier-by-tier head-to-head.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenAI vs Claude API Cost Calculator — StackFee">
+<meta name="twitter:description" content="Monthly input/output tokens, cache hit rate and batch 50% toggle across all OpenAI and Anthropic Claude models. Verified Dec 2026 prices.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"OpenAI vs Claude API Token, Prompt-Cache & Batch Cost Calculator","url":"https://saas-pricing-radar.vercel.app/openai-vs-claude-api","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare monthly OpenAI API and Anthropic Claude API bills from input and output token volume, prompt-cache hit rate and the 50% batch discount across all 8 models.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"OpenAI vs Claude API Cost Calculator","item":"https://saas-pricing-radar.vercel.app/openai-vs-claude-api"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this calculator model prompt caching?","acceptedAnswer":{"@type":"Answer","text":"With caching on, the cache hit rate is the share of input tokens billed at each model's cached input price. On OpenAI the remaining input tokens are billed at the standard input price. On Claude the remaining share is treated as cache writes billed at 1.25× input (Claude's 5-minute cache write rate), and cache reads bill at the model's cached input price. Switch caching off for standard list rates, or set the hit rate to 0 with caching on to see a write-only worst case."}},{"@type":"Question","name":"Does OpenAI charge extra for cache writes?","acceptedAnswer":{"@type":"Answer","text":"OpenAI's published pricing lists a discounted cached input price per model (for example $0.40 vs $8.00 for GPT-6.3 Astra, $0.10 vs $2.00 for GPT-6.2 Sol) and no separate cache-write premium in the rates we verified. This calculator therefore bills uncached OpenAI input at the standard input price."}},{"@type":"Question","name":"What does the Batch toggle do?","acceptedAnswer":{"@type":"Answer","text":"Both OpenAI and Anthropic publish a Batch API at 50% of standard input and output prices for asynchronous jobs. The toggle halves the whole monthly bill (input, cache and output) to show the batch rate. It does not mix batch and standard volumes — enter your total tokens and toggle it on if all of it is batch-eligible."}},{"@type":"Question","name":"Why does Claude Haiku 5.5 have a 100K prompt threshold?","acceptedAnswer":{"@type":"Answer","text":"Claude Haiku 5.5 bills $0.10 input / $0.50 output per 1M tokens for prompts up to 100,000 tokens, and $0.50 / $2.50 (cache hits $0.05) for prompts over 100,000 tokens. The calculator uses the ≤100K rates; if your average prompt passes 100K tokens, budget the higher rates shown in the Claude card of the Pricing Radar."}},{"@type":"Question","name":"Does Claude count more tokens than OpenAI for the same text?","acceptedAnswer":{"@type":"Answer","text":"Anthropic notes that Claude 4.7 and later models (including the Claude 5.x models in this comparison) use a newer tokenizer that produces about 30% more tokens for the same text than earlier Claude models. Compare with the same token counts here and budget extra tokens if you are migrating prompts from an earlier Claude model."}},{"@type":"Question","name":"Are long-context prices, batch storage or taxes included?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator uses each model's standard short-context price, then applies caching and batch as toggled. OpenAI's Long-context rate above 272,000 input tokens and Claude Haiku's >100K rate are not applied — see the Gemini vs OpenAI long-context calculator for that case. Taxes, server-side tool fees and add-ons are excluded."}},{"@type":"Question","name":"How are models paired in the head-to-head table?","acceptedAnswer":{"@type":"Answer","text":"Models are ranked by list price from flagship to budget within each provider, then matched by rank: GPT-6.3 Astra vs Claude Fable 5.2, GPT-6.2 Sol vs Claude Opus 5.5, GPT-6.1 Terra vs Claude Sonnet 5.5 and GPT-6 Luna vs Claude Haiku 5.5. Check the model notes before treating a pair as an exact feature match."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. The OpenAI and Anthropic links go to their official pricing pages with rel=noopener. Our Pricing Radar and Make calculators contain one Make affiliate link (rel=sponsored); commissions never affect the prices shown here."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api" aria-current="page">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>OpenAI vs Anthropic Claude API: Token, Prompt-Cache &amp; Batch Cost Calculator</h1>
+    <p class="lede">Enter your monthly input and output tokens, the share of input served from prompt cache, and whether the workload is batch. Every OpenAI and Claude model is priced side by side with a tier-by-tier head-to-head and the exact cache savings. <span class="quiet">Standard list prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The OpenAI and Anthropic links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your monthly usage</h2>
+        <span class="total-pill" id="volPill"><strong>100M</strong> in · <strong>20M</strong> out</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="chatbot">Chatbot</button>
+        <button type="button" class="chip" data-preset="rag">RAG agent</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="inNum">Monthly input tokens</label>
+          <div class="num-wrap"><input id="inNum" type="number" inputmode="decimal" min="0" max="5000" step="1" value="100" aria-label="Monthly input tokens in millions"><span class="suffix">M</span></div>
+        </div>
+        <input id="inRange" type="range" min="0" max="1000" step="1" value="100" aria-label="Monthly input tokens slider (millions)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="outNum">Monthly output tokens</label>
+          <div class="num-wrap"><input id="outNum" type="number" inputmode="decimal" min="0" max="1000" step="1" value="20" aria-label="Monthly output tokens in millions"><span class="suffix">M</span></div>
+        </div>
+        <input id="outRange" type="range" min="0" max="300" step="1" value="20" aria-label="Monthly output tokens slider (millions)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="hitNum">Prompt-cache hit rate</label>
+          <div class="num-wrap"><input id="hitNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="60" aria-label="Prompt cache hit rate percent"><span class="suffix">%</span></div>
+        </div>
+        <input id="hitRange" type="range" min="0" max="100" step="1" value="60" aria-label="Prompt cache hit rate slider">
+        <p class="hint">Share of input tokens read from prompt cache. Claude writes assume a 5-minute cache at 1.25× input for the uncached share.</p>
+      </div>
+
+      <div class="field">
+        <label class="toggle-row" for="cacheChk">
+          <span>Prompt caching<small>On: cached reads at the cached-input price; Claude writes at 1.25× input. Off: standard input price.</small></span>
+          <input class="chk" id="cacheChk" type="checkbox" checked>
+        </label>
+        <label class="toggle-row" for="batchChk">
+          <span>Batch API (−50%)<small>Both OpenAI and Anthropic bill asynchronous Batch jobs at 50% of standard input and output prices.</small></span>
+          <input class="chk" id="batchChk" type="checkbox">
+        </label>
+      </div>
+
+      <p class="hint">Standard short-context rates (≤272K OpenAI input, ≤100K Claude Haiku prompts). Long-context surcharges, server-side tools and taxes are excluded.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap">Cheapest overall at this usage</div>
+          <div class="big"><span id="mainBig">—</span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cheapest OpenAI model</div>
+          <div class="big"><span id="oaBig">—</span></div>
+          <div class="sub" id="oaSub">—</div>
+          <div><span class="tag tag-quiet" id="oaTag">OpenAI</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cheapest Claude model</div>
+          <div class="big"><span id="anBig">—</span></div>
+          <div class="sub" id="anSub">—</div>
+          <div><span class="tag tag-quiet" id="anTag">Anthropic</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly bill — all 8 models</h2>
+          <span class="card-note" id="chartNote">sorted cheapest first</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="h2hTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="h2hTitle">Head-to-head by tier rank</h2>
+          <span class="card-note">flagship → budget</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Tier rank</th><th scope="col">OpenAI</th><th scope="col">Anthropic Claude</th><th scope="col">Lower cost</th><th scope="col">Difference /mo</th></tr>
+            </thead>
+            <tbody id="h2hBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Models are ranked by list price within each provider and matched by rank (1 = flagship, 4 = budget). Feature sets may differ — check each model's notes on the Pricing Radar.</p>
+      </section>
+
+      <section class="card" aria-labelledby="buildTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="buildTitle">Cost build-up — cheapest of each provider</h2>
+          <span class="card-note" id="buildNote">with caching &amp; batch as selected</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Line</th><th scope="col">OpenAI</th><th scope="col">Anthropic Claude</th></tr></thead>
+            <tbody id="buildBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="buildHint">—</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Input cost (caching off)</strong> = input tokens (M) × standard input price. <strong>Output cost</strong> = output tokens (M) × output price.</li>
+          <li><strong>Input cost (caching on)</strong> = input (M) × [ hit rate × cached-input price + (1 − hit rate) × standard input price × write multiplier ]. Write multiplier is 1.25× for Claude (5-minute cache write) and 1× for OpenAI (no cache-write premium is published in the rates we verified).</li>
+          <li><strong>Cache savings</strong> = bill without caching − bill with caching, at the same batch setting. It can be negative if the hit rate is so low that Claude's write premium costs more than the reads save.</li>
+          <li><strong>Batch toggle</strong> halves the total bill (50% of standard input and output) for both providers.</li>
+          <li>Uses standard short-context list prices: OpenAI ≤272K input tokens; Claude Haiku 5.5 ≤100K prompt tokens; all other Claude models standard 1M context. Claude 4.7+ tokenizers produce roughly 30% more tokens for the same text — token volume is your input here.</li>
+          <li>Rates load from <code>data/pricing.json</code> (verified December 19, 2026), updated by the daily pricing check. Excludes taxes and server-side tool fees.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How does this calculator model prompt caching?</summary>
+        <div class="faq-body"><p>With caching on, the cache hit rate is the share of input tokens billed at each model's cached input price. On OpenAI the remaining input tokens are billed at the standard input price. On Claude the remaining share is treated as cache writes billed at 1.25× input (Claude's 5-minute cache write rate), and cache reads bill at the model's cached input price. Switch caching off for standard list rates, or set the hit rate to 0 with caching on to see a write-only worst case.</p></div>
+      </details>
+      <details>
+        <summary>Does OpenAI charge extra for cache writes?</summary>
+        <div class="faq-body"><p>OpenAI's published pricing lists a discounted cached input price per model (for example $0.40 vs $8.00 for GPT-6.3 Astra, $0.10 vs $2.00 for GPT-6.2 Sol) and no separate cache-write premium in the rates we verified. This calculator therefore bills uncached OpenAI input at the standard input price.</p></div>
+      </details>
+      <details>
+        <summary>What does the Batch toggle do?</summary>
+        <div class="faq-body"><p>Both OpenAI and Anthropic publish a Batch API at 50% of standard input and output prices for asynchronous jobs. The toggle halves the whole monthly bill (input, cache and output) to show the batch rate. It does not mix batch and standard volumes — enter your total tokens and toggle it on if all of it is batch-eligible.</p></div>
+      </details>
+      <details>
+        <summary>Why does Claude Haiku 5.5 have a 100K prompt threshold?</summary>
+        <div class="faq-body"><p>Claude Haiku 5.5 bills $0.10 input / $0.50 output per 1M tokens for prompts up to 100,000 tokens, and $0.50 / $2.50 (cache hits $0.05) for prompts over 100,000 tokens. The calculator uses the ≤100K rates; if your average prompt passes 100K tokens, budget the higher rates shown in the Claude card of the Pricing Radar.</p></div>
+      </details>
+      <details>
+        <summary>Does Claude count more tokens than OpenAI for the same text?</summary>
+        <div class="faq-body"><p>Anthropic notes that Claude 4.7 and later models (including the Claude 5.x models in this comparison) use a newer tokenizer that produces about 30% more tokens for the same text than earlier Claude models. Compare with the same token counts here and budget extra tokens if you are migrating prompts from an earlier Claude model.</p></div>
+      </details>
+      <details>
+        <summary>Are long-context prices, batch storage or taxes included?</summary>
+        <div class="faq-body"><p>No. The calculator uses each model's standard short-context price, then applies caching and batch as toggled. OpenAI's Long-context rate above 272,000 input tokens and Claude Haiku's &gt;100K rate are not applied — see the <a href="/gemini-vs-openai-api">Gemini vs OpenAI long-context calculator</a> for that case. Taxes, server-side tool fees and add-ons are excluded.</p></div>
+      </details>
+      <details>
+        <summary>How are models paired in the head-to-head table?</summary>
+        <div class="faq-body"><p>Models are ranked by list price from flagship to budget within each provider, then matched by rank: GPT-6.3 Astra vs Claude Fable 5.2, GPT-6.2 Sol vs Claude Opus 5.5, GPT-6.1 Terra vs Claude Sonnet 5.5 and GPT-6 Luna vs Claude Haiku 5.5. Check the model notes before treating a pair as an exact feature match.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. The OpenAI and Anthropic links go to their official pricing pages with <code>rel="noopener"</code>. Our Pricing Radar and Make calculators contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect the prices shown here.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a></li>
+      <li>Anthropic — <a href="https://docs.claude.com/en/docs/about-claude/pricing" target="_blank" rel="noopener">Claude platform pricing</a></li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee AI API calculators</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/gemini-vs-openai-api">
+        <span class="tag tag-quiet">Long context</span>
+        <h3>Gemini vs OpenAI Long-Context Calculator</h3>
+        <p>Prompts from 32K to 1M tokens: OpenAI's 272K Long-rate cliff vs Gemini's flat 1M pricing.</p>
+        <span class="go">Open Gemini vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/deepseek-vs-openai">
+        <span class="tag tag-quiet">Unit cost</span>
+        <h3>DeepSeek vs OpenAI Margin Calculator</h3>
+        <p>API spend per 1,000 active users, cache-hit savings and gross margin at your SaaS price.</p>
+        <span class="go">Open DeepSeek vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/llm-saas-unit-economics">
+        <span class="tag tag-quiet">Unit economics</span>
+        <h3>AI SaaS Per-Seat Margin Calculator</h3>
+        <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
+        <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The token figures and toggles you set are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_openai_vs_claude_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links: the OpenAI and Anthropic links go to their official pricing pages with <code>rel="noopener"</code>. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of OpenAI and Anthropic and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are USD list prices per 1M tokens from OpenAI's and Anthropic's official pricing pages and exclude taxes, batch storage fees, server-side tool fees, long-context surcharges and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by OpenAI or Anthropic. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/gemini-vs-openai-api">Gemini vs OpenAI</a><a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"openai","name":"OpenAI API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://developers.openai.com/api/docs/pricing","source_label":"OpenAI API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Standard tier, short context (requests up to 272,000 input tokens). Above 272K, Long rates apply to all tokens in the request (GPT-6.3 Astra $16 / $60; GPT-6.2 Sol $4 / $15; GPT-6.1 Terra $2 / $7.50; GPT-6 Luna $0.20 / $0.75). Batch API: 50% of Standard. Fast mode: 2× Standard. Regional processing (models released on/after Mar 5, 2026): +10%; Private Inference (alpha): +40%. Background requests on eligible models: −30% (2-hour window) or −40% (8-hour window).","models":[{"id":"gpt-6.3-astra","name":"GPT-6.3 Astra","role":"Flagship","input":8.0,"output":40.0,"cached_input":0.4,"context":"272K short / Long","notes":"Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80","long_input":16.0,"long_output":60.0},{"id":"gpt-6.2-sol","name":"GPT-6.2 Sol","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"272K short / Long","notes":"Short $2 / $10 · Long $4 / $15 · Batch $1 / $5","long_input":4.0,"long_output":15.0},{"id":"gpt-6.1-terra","name":"GPT-6.1 Terra","role":"Workhorse","input":1.0,"output":5.0,"cached_input":0.05,"context":"272K short / Long","notes":"Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50","long_input":2.0,"long_output":7.5},{"id":"gpt-6-luna","name":"GPT-6 Luna","role":"Budget","input":0.1,"output":0.5,"cached_input":0.01,"context":"272K short / Long","notes":"Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25","long_input":0.2,"long_output":0.75}],"watch":{"url":"https://developers.openai.com/api/docs/pricing","render":"server","markers":[{"label":"GPT-6.3 Astra Standard short: $8.00 in / $40.00 out","pattern":"gpt-6\\.3-astra Short \\$8\\.00 Long \\$16\\.00 Short \\$40\\.00 Long \\$60\\.00"},{"label":"GPT-6.2 Sol Standard short: $2.00 in / $10.00 out","pattern":"gpt-6\\.2-sol Short \\$2\\.00 Long \\$4\\.00 Short \\$10\\.00 Long \\$15\\.00"},{"label":"GPT-6.1 Terra Standard short: $1.00 in / $5.00 out","pattern":"gpt-6\\.1-terra Short \\$1\\.00 Long \\$2\\.00 Short \\$5\\.00 Long \\$7\\.50"},{"label":"GPT-6 Luna Standard short: $0.10 in / $0.50 out","pattern":"gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"}],"last_fingerprint":"cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_threshold_tokens":272000,"long_context_rule":"Requests above 272,000 input tokens pay the Long rate on all tokens in the request."}},{"id":"anthropic","name":"Anthropic Claude API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens (MTok)","verified_date":"2026-12-19","source_url":"https://docs.claude.com/en/docs/about-claude/pricing","source_label":"Claude platform pricing docs","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Prompt caching: 5-minute cache writes at 1.25× input, 1-hour writes at 2× input, cache reads at 0.025×–0.1× input (Fable 5.2 $0.20 = 0.025×; Opus 5.5 $0.20 = 0.05×; Sonnet 5.5 $0.10 = 0.05×; other models 0.1×). Batch API: 50% off input and output (Fable 5.2 $4 / $20 · Opus 5.5 $2 / $10 · Sonnet 5.5 $1 / $5 · Haiku 5.5 $0.05 / $0.25). Fast mode: Fable 5.2 $16 / $80 · Opus 5.5 $8 / $40. Claude 4.6+ (except Haiku 5.5) include the full 1M context at standard pricing; Haiku 5.5 charges higher prices for prompts over 100,000 tokens. Claude 4.7 and later models (and Claude Mythos) use a newer tokenizer that produces about 30% more tokens for the same text than Claude Sonnet 4.6 and earlier. Claude 4.6+ with inference_geo \"us\" is 1.1×; Bedrock / Google Cloud regional endpoints carry a 10% premium.","models":[{"id":"claude-fable-5.2","name":"Claude Fable 5.2","role":"Most capable","input":8.0,"output":40.0,"cached_input":0.2,"context":"—","notes":"5m cache write $10 · 1h write $16 · hits $0.20 (0.025×) · Batch $4 / $20 · Fast mode $16 / $80"},{"id":"claude-opus-5.5","name":"Claude Opus 5.5","role":"Agentic coding","input":4.0,"output":20.0,"cached_input":0.2,"context":"—","notes":"5m write $5 · 1h write $8 · hits $0.20 (0.05×) · Batch $2 / $10 · Fast mode $8 / $40"},{"id":"claude-sonnet-5.5","name":"Claude Sonnet 5.5","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"—","notes":"5m write $2.50 · 1h write $4 · hits $0.10 (0.05×) · Batch $1 / $5"},{"id":"claude-haiku-5.5","name":"Claude Haiku 5.5","role":"Fast / volume","input":0.1,"output":0.5,"cached_input":0.01,"context":"—","notes":"Prompts ≤100K tokens: $0.10 / $0.50 (hits $0.01). Prompts \u003e100K: $0.50 / $2.50 (hits $0.05). Batch $0.05 / $0.25 (≤100K).","long_threshold_tokens":100000,"long_input":0.5,"long_output":2.5,"long_cached_input":0.05}],"watch":{"url":"https://docs.claude.com/en/docs/about-claude/pricing","render":"server","markers":[{"label":"Claude Fable 5.2: $8 / $40 per MTok","pattern":"Claude Fable 5\\.2[^$]{0,120}\\$8 / MTok \\$40 / MTok"},{"label":"Claude Opus 5.5: $4 / $20 per MTok","pattern":"Claude Opus 5\\.5[^$]{0,120}\\$4 / MTok \\$20 / MTok"},{"label":"Claude Sonnet 5.5: $2 / $10 per MTok","pattern":"Claude Sonnet 5\\.5[^$]{0,120}\\$2 / MTok \\$10 / MTok"},{"label":"Claude Haiku 5.5: $0.10 / $0.50 per MTok (≤100K prompt)","pattern":"Claude Haiku 5\\.5[^$]{0,200}\\$0\\.10 / MTok[^$]{0,80}\\$0\\.50 / MTok"}],"last_fingerprint":"cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"cache_write_5m_multiplier":1.25,"cache_write_1h_multiplier":2.0,"cache_note":"Cache reads bill at each model's cached_input price; 5-minute cache writes bill at 1.25x input."}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.calc = function (data, inp) {
+    var oa = data.platforms.openai, an = data.platforms.anthropic;
+    var inM = SR.clamp(inp.inM, 0, 1e9, 0);
+    var outM = SR.clamp(inp.outM, 0, 1e9, 0);
+    var hit = SR.clamp(inp.cacheHit, 0, 100, 0) / 100;
+    var caching = inp.caching !== false;
+    var batch = inp.batch === true;
+    var batchPct = Number(oa.calc && oa.calc.batch_discount_pct) || 50;
+    var batchMult = batch ? (1 - batchPct / 100) : 1;
+    var writeMultAn = Number(an.calc && an.calc.cache_write_5m_multiplier) || 1.25;
+
+    function priced(platformId, platformName, m) {
+      var mult = platformId === 'anthropic' ? writeMultAn : 1;
+      var cached = (m.cached_input === null || m.cached_input === undefined) ? m.input : Number(m.cached_input);
+      var inStd = inM * Number(m.input);
+      var inCached;
+      if (caching) inCached = inM * (hit * cached + (1 - hit) * Number(m.input) * mult);
+      else inCached = inStd;
+      var outStd = outM * Number(m.output);
+      var totalCached = (inCached + outStd) * batchMult;
+      var totalNoCache = (inStd + outStd) * batchMult;
+      return {
+        platformId: platformId, platformName: platformName, id: m.id, name: m.name, role: m.role || '',
+        input: Number(m.input), output: Number(m.output), cached: cached,
+        inCost: inCached * batchMult, outCost: outStd * batchMult,
+        total: totalCached, withoutCache: totalNoCache,
+        cacheSavings: totalNoCache - totalCached,
+        effInPerM: inM > 0 ? (inCached * batchMult / inM) : null,
+        effOutPerM: outM > 0 ? (outStd * batchMult / outM) : null
+      };
+    }
+    var oaModels = (oa.models || []).map(function (m) { return priced('openai', oa.name, m); });
+    var anModels = (an.models || []).map(function (m) { return priced('anthropic', an.name, m); });
+    var all = oaModels.concat(anModels).sort(function (a, b) {
+      if (a.total !== b.total) return a.total - b.total;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+    function cheapest(list) {
+      var best = null;
+      list.forEach(function (x) { if (best === null || x.total < best.total) best = x; });
+      return best;
+    }
+    var cheapestOa = cheapest(oaModels);
+    var cheapestAn = cheapest(anModels);
+    var overall = all.length ? all[0] : null;
+    var pairs = [];
+    var n = Math.min(oaModels.length, anModels.length);
+    for (var i = 0; i < n; i++) {
+      var a = oaModels[i], b = anModels[i];
+      pairs.push({
+        rank: i + 1, openai: a, claude: b,
+        cheaper: a.total < b.total ? 'openai' : (b.total < a.total ? 'anthropic' : 'tie'),
+        diff: Math.abs(a.total - b.total)
+      });
+    }
+    return {
+      inM: inM, outM: outM, hit: hit, caching: caching, batch: batch, batchMult: batchMult,
+      models: all, openaiModels: oaModels, anthropicModels: anModels,
+      cheapestOpenAI: cheapestOa, cheapestClaude: cheapestAn, overall: overall, pairs: pairs
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_openaiVsClaude = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_openai_vs_claude_v1';
+  var state = { inM: 100, outM: 20, cacheHit: 60, caching: true, batch: false };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function modelTag(platformId) { return platformId === 'openai' ? 'OpenAI' : 'Claude'; }
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('volPill').innerHTML = '<strong>' + SR.fmtInt(r.inM) + 'M</strong> in · <strong>' + SR.fmtInt(r.outM) + 'M</strong> out';
+    $('chartNote').textContent = 'sorted cheapest first · ' + (r.batch ? 'batch −50% applied' : 'standard batch') + (r.caching ? ' · cache ' + SR.fmtInt(state.cacheHit) + '%' : ' · no caching');
+
+    if (r.overall) {
+      $('mainBig').textContent = r.overall.name;
+      var cheapTxt = SR.fmtUSD(r.overall.total) + '/mo';
+      $('mainSub').textContent = r.overall.platformName + ' — ' + cheapTxt + ' at ' + SR.fmtInt(r.inM) + 'M in / ' + SR.fmtInt(r.outM) + 'M out' + (r.caching ? ' with ' + SR.fmtInt(state.cacheHit) + '% cache hits' : ', no caching') + (r.batch ? ', batch −50%' : '') + '.';
+      $('mainTag').textContent = r.overall.platformId === 'openai' ? 'Lowest overall · OpenAI' : 'Lowest overall · Claude';
+    }
+    if (r.cheapestOpenAI) {
+      $('oaBig').textContent = SR.fmtUSD(r.cheapestOpenAI.total);
+      $('oaSub').textContent = r.cheapestOpenAI.name + ' — effective ' + SR.fmtUSD(r.cheapestOpenAI.input) + ' in / ' + SR.fmtUSD(r.cheapestOpenAI.output) + ' out per 1M' + (r.caching ? '; cache saves ' + SR.fmtUSD(r.cheapestOpenAI.cacheSavings) + '/mo' : '; caching off');
+      $('oaTag').textContent = 'OpenAI · cheapest of 4';
+    }
+    if (r.cheapestClaude) {
+      $('anBig').textContent = SR.fmtUSD(r.cheapestClaude.total);
+      $('anSub').textContent = r.cheapestClaude.name + ' — effective ' + SR.fmtUSD(r.cheapestClaude.input) + ' in / ' + SR.fmtUSD(r.cheapestClaude.output) + ' out per 1M' + (r.caching ? '; cache saves ' + SR.fmtUSD(r.cheapestClaude.cacheSavings) + '/mo' : '; caching off');
+      $('anTag').textContent = 'Anthropic · cheapest of 4';
+    }
+
+    /* chart */
+    var max = r.models.length ? r.models[r.models.length - 1].total : 1;
+    if (!(max > 0)) max = 1;
+    var html = '';
+    r.models.forEach(function (m, i) {
+      var pct = Math.max(1.5, Math.min(100, (m.total / max) * 100));
+      var isBest = i === 0;
+      var isCheapOfProv = (m.platformId === 'openai' && r.cheapestOpenAI && m.id === r.cheapestOpenAI.id) || (m.platformId === 'anthropic' && r.cheapestClaude && m.id === r.cheapestClaude.id);
+      html += '<div class="bar-row' + (isBest ? ' is-best' : '') + '">';
+      html += '<div class="bar-head"><span class="bar-name">' + SR.escapeHtml(m.name) + ' <span class="prov">' + modelTag(m.platformId) + '</span>' + (isBest ? ' <span class="tag tag-best">Lowest</span>' : (isCheapOfProv ? ' <span class="tag tag-quiet">Cheapest ' + modelTag(m.platformId) + '</span>' : '')) + '</span><span class="bar-val">' + SR.fmtUSD(m.total) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">In ' + SR.fmtUSD(m.input) + ' / Out ' + SR.fmtUSD(m.output) + ' per 1M · cached ' + SR.fmtUSD(m.cached) + ' · input ' + SR.fmtUSD(m.inCost) + ' + output ' + SR.fmtUSD(m.outCost) + ' · cache saves ' + SR.fmtUSD(m.cacheSavings) + '/mo</div>';
+      html += '</div>';
+    });
+    $('chart').innerHTML = html || '<div class="callout">No model data loaded.</div>';
+    $('chartHint').textContent = r.batch
+      ? 'Batch −' + SR.fmtInt((1 - r.batchMult) * 100) + '% applied to input and output for every model.'
+      : 'Standard (non-batch) rates. Toggle Batch API to see the 50% discount.';
+    $('buildNote').textContent = (r.caching ? 'cache ' + SR.fmtInt(state.cacheHit) + '%' : 'no caching') + ' · ' + (r.batch ? 'batch −50%' : 'no batch');
+
+    /* head-to-head */
+    var hh = '';
+    r.pairs.forEach(function (p) {
+      var winner = p.cheaper === 'openai' ? 'OpenAI' : (p.cheaper === 'anthropic' ? 'Claude' : 'Tie');
+      hh += '<tr' + (p.cheaper === 'openai' ? ' class="is-best"' : '') + '>';
+      hh += '<td data-label="Tier rank"><span class="nm">#' + p.rank + '</span><div class="cell-sub">' + (p.rank === 1 ? 'Flagship' : (p.rank === r.pairs.length ? 'Budget' : 'Mid tier ' + p.rank)) + '</div></td>';
+      hh += '<td data-label="OpenAI"><span class="num-cell">' + SR.escapeHtml(p.openai.name) + ' · ' + SR.fmtUSD(p.openai.total) + '</span><div class="cell-sub">' + SR.fmtUSD(p.openai.input) + ' in / ' + SR.fmtUSD(p.openai.output) + ' out</div></td>';
+      hh += '<td data-label="Anthropic Claude"><span class="num-cell">' + SR.escapeHtml(p.claude.name) + ' · ' + SR.fmtUSD(p.claude.total) + '</span><div class="cell-sub">' + SR.fmtUSD(p.claude.input) + ' in / ' + SR.fmtUSD(p.claude.output) + ' out</div></td>';
+      hh += '<td data-label="Lower cost"><span class="num-cell">' + winner + '</span></td>';
+      hh += '<td data-label="Difference /mo"><span class="num-cell">' + (p.cheaper === 'tie' ? '—' : SR.fmtUSD(p.diff)) + '</span></td></tr>';
+    });
+    $('h2hBody').innerHTML = hh;
+
+    /* build-up table */
+    var a = r.cheapestOpenAI, b = r.cheapestClaude;
+    if (a && b) {
+      var rows = [
+        ['Model', SR.escapeHtml(a.name), SR.escapeHtml(b.name)],
+        ['List input / 1M', SR.fmtUSD(a.input), SR.fmtUSD(b.input)],
+        ['List output / 1M', SR.fmtUSD(a.output), SR.fmtUSD(b.output)],
+        ['Cached input / 1M', SR.fmtUSD(a.cached), SR.fmtUSD(b.cached)],
+        ['Effective input / 1M' + (r.caching ? ' (cache + write)' : ''), a.effInPerM === null ? '—' : SR.fmtUSD(a.effInPerM), b.effInPerM === null ? '—' : SR.fmtUSD(b.effInPerM)],
+        ['Input cost / month', SR.fmtUSD(a.inCost), SR.fmtUSD(b.inCost)],
+        ['Output cost / month', SR.fmtUSD(a.outCost), SR.fmtUSD(b.outCost)],
+        ['Monthly bill' + (r.batch ? ' (batch −' + SR.fmtInt((1 - r.batchMult) * 100) + '%)' : ''), SR.fmtUSD(a.total), SR.fmtUSD(b.total)],
+        ['Cache savings vs no caching', SR.fmtUSD(a.cacheSavings) + '/mo', SR.fmtUSD(b.cacheSavings) + '/mo']
+      ];
+      $('buildBody').innerHTML = rows.map(function (row, i) {
+        return '<tr' + (i === rows.length - 2 ? ' class="is-total"' : '') + '><td data-label="Line"><span class="nm">' + row[0] + '</span></td><td data-label="OpenAI"><span class="num-cell">' + row[1] + '</span></td><td data-label="Anthropic Claude"><span class="num-cell">' + row[2] + '</span></td></tr>';
+      }).join('');
+      $('buildHint').innerHTML = 'Cheapest of each provider at ' + SR.fmtInt(r.inM) + 'M input + ' + SR.fmtInt(r.outM) + 'M output tokens/month. ' + (r.caching
+        ? 'Caching on: ' + SR.fmtInt(state.cacheHit) + '% of input is billed at the cached price; on Claude the remaining input is billed at 1.25× as a 5-minute cache write; on OpenAI there is no write premium.'
+        : 'Caching off: input is billed at standard rates.') + (r.batch ? ' Batch −' + SR.fmtInt((1 - r.batchMult) * 100) + '% applied.' : '') + ' Negative cache savings means the write premium costs more than the hits save.';
+    }
+  }
+
+  function boot() {
+    SR.loadPricing(['openai', 'anthropic']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.openai || !res.data.platforms.anthropic) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'inM', num: 'inNum', range: 'inRange', min: 0, max: 5000, step: 1, def: 100 },
+        { key: 'outM', num: 'outNum', range: 'outRange', min: 0, max: 1000, step: 1, def: 20 },
+        { key: 'cacheHit', num: 'hitNum', range: 'hitRange', min: 0, max: 100, step: 1, int: true, def: 60 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved) {
+        if (typeof saved.caching === 'boolean') state.caching = saved.caching;
+        if (typeof saved.batch === 'boolean') state.batch = saved.batch;
+      }
+      $('cacheChk').checked = state.caching;
+      $('batchChk').checked = state.batch;
+      wire.sync();
+
+      $('cacheChk').addEventListener('change', function () { state.caching = $('cacheChk').checked; SR.saveState(STORAGE, state); render(); });
+      $('batchChk').addEventListener('change', function () { state.batch = $('batchChk').checked; SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          chatbot: { inM: 50, outM: 10, cacheHit: 70, caching: true, batch: false },
+          rag: { inM: 400, outM: 40, cacheHit: 80, caching: true, batch: false },
+          saas: { inM: 2000, outM: 200, cacheHit: 85, caching: true, batch: false }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.inM = pk.inM; state.outM = pk.outM; state.cacheHit = pk.cacheHit;
+        state.caching = pk.caching; state.batch = pk.batch;
+        $('cacheChk').checked = state.caching; $('batchChk').checked = state.batch;
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

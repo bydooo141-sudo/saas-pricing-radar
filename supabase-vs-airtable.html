@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Supabase vs Airtable TCO Calculator (Dec 2026): Seats, Rows &amp; Bandwidth — StackFee</title>
+<meta name="description" content="Free Supabase vs Airtable total-cost-of-ownership calculator: Airtable per-editor-seat scaling vs Supabase Pro flat $25 base + MAU, disk and egress overages. Enter editors, records per base, MAU, DB GB and egress GB to see monthly cost and 12-month TCO. Verified Dec 2026 prices.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/supabase-vs-airtable">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/supabase-vs-airtable">
+<meta property="og:title" content="Supabase vs Airtable Team Seat, Row &amp; Bandwidth TCO Calculator">
+<meta property="og:description" content="Airtable per-editor-seat pricing vs Supabase Pro base + MAU/DB/egress overages: monthly cost, 12-month TCO and the plan Airtable requires at your row count.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Supabase vs Airtable TCO Calculator — StackFee">
+<meta name="twitter:description" content="Editors × seats vs $25 Pro base + overages: monthly cost and 12-month TCO at your seats, rows, MAU, DB and bandwidth.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Supabase vs Airtable Team Seat, Row & Bandwidth TCO Calculator","url":"https://saas-pricing-radar.vercel.app/supabase-vs-airtable","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare Airtable per-editor-seat pricing with Supabase Pro's flat base plus MAU, database disk and egress overages, and project the 12-month total cost of ownership.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Supabase vs Airtable TCO Calculator","item":"https://saas-pricing-radar.vercel.app/supabase-vs-airtable"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Airtable charge for a team?","acceptedAnswer":{"@type":"Answer","text":"Airtable charges per seat: every user with edit permissions on at least one base counts. Read-only collaborators, form submissions and share links are free. Team is $24 per seat per month ($20 billed annually), Business is $54 ($45 annual). Record limits per base are hard caps: Free 1,000 records and up to 5 editors, Team 50,000, Business 125,000, Enterprise Scale 500,000."}},{"@type":"Question","name":"How does Supabase Pro pricing work?","acceptedAnswer":{"@type":"Answer","text":"Supabase Pro is a flat $25/month base for the first project (including a $10/month compute credit, enough for one Micro instance) plus usage overages: 100,000 monthly active users included then $0.00325/MAU, 8 GB database disk included then $0.125/GB, 250 GB egress included then $0.09/GB, and 100 GB file storage. Pro has a spend cap on by default — turn it off to be billed for overages."}},{"@type":"Question","name":"Why is Supabase so much cheaper at scale?","acceptedAnswer":{"@type":"Answer","text":"Airtable's cost scales linearly with every editor: at Business ($54/seat monthly) 30 editors cost $1,620/month before add-ons. Supabase's Pro base is flat at $25/month and usage overages are small per unit ($0.00325 per extra MAU, $0.09 per extra GB egress), so a 250,000-MAU, 30-GB app totals around $547/month. The trade-off is that Supabase is a database and backend you build on (SQL, auth, APIs) rather than a spreadsheet-database UI."}},{"@type":"Question","name":"What are Airtable's hard caps?","acceptedAnswer":{"@type":"Answer","text":"Airtable does not sell overages for records, attachments or automation runs. Once you hit a base's record limit or a workspace's automation/attachment limit you cannot add more until you upgrade. Team allows 50,000 records/base, 25,000 automation runs/month and 20 GB attachments/base; Business allows 125,000 records/base, 100,000 runs and 100 GB; Enterprise Scale allows 500,000 records/base and 1,000 GB. This calculator selects the smallest Airtable plan that fits your seats and records per base."}},{"@type":"Question","name":"Can I use Supabase Free in production?","acceptedAnswer":{"@type":"Answer","text":"Free includes 500 MB database, 50,000 MAU, 5 GB egress, 1 GB file storage and 2 active projects, but projects pause after 1 week of inactivity. It is fine for prototypes; this calculator uses Pro ($25/month) as the production baseline and notes when your usage would technically fit in Free."}},{"@type":"Question","name":"Does annual billing change the comparison?","acceptedAnswer":{"@type":"Answer","text":"Airtable Team and Business are discounted when billed annually ($20 and $45 per seat/month vs $24 and $54). Supabase does not publish an annual price for Pro on its pricing page — it is billed monthly. Use the billing toggle to see Airtable's annual per-seat price."}},{"@type":"Question","name":"When would I need Supabase Team ($599/month)?","acceptedAnswer":{"@type":"Answer","text":"Team adds SSO, SOC 2 and ISO 27001 compliance, project-scoped and read-only access, HIPAA add-on, 14-day backups, 28-day logs and priority support. If you only need the Pro features, Pro plus usage overages is far cheaper; switch to Team when compliance, access control or support requires it."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. Supabase and Airtable links go to their official pricing pages with rel=noopener. Other StackFee pages contain one Make affiliate link (rel=sponsored); commissions never affect these prices."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable" aria-current="page">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>Supabase vs Airtable: Team Seat, Row &amp; Bandwidth TCO Calculator</h1>
+    <p class="lede">Airtable charges per editor seat and enforces hard record caps per base. Supabase Pro is a flat $25/month base plus small per-unit charges for MAU, disk and egress above generous quotas. Enter your seats, records per base, MAU, database size and monthly egress to see monthly cost and the 12-month total cost of ownership for each. <span class="quiet">List prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The Supabase and Airtable links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your database workload</h2>
+        <span class="total-pill" id="seatPill"><strong>10</strong> editors · <strong>20K</strong> MAU</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="seatsNum">Editors (Airtable seats)</label>
+          <div class="num-wrap"><input id="seatsNum" type="number" inputmode="numeric" min="1" max="5000" step="1" value="10" aria-label="Airtable editor seats"><span class="suffix">seats</span></div>
+        </div>
+        <input id="seatsRange" type="range" min="1" max="200" step="1" value="10" aria-label="Editor seats slider">
+        <p class="hint">Airtable bills every user with edit permissions on at least one base. Read-only collaborators, form submissions and share links are free.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="recNum">Records per base (Airtable)</label>
+          <div class="num-wrap"><input id="recNum" type="number" inputmode="numeric" min="0" max="2000000" step="1000" value="40000" aria-label="Records per base"><span class="suffix">rows</span></div>
+        </div>
+        <input id="recRange" type="range" min="0" max="500000" step="1000" value="40000" aria-label="Records per base slider">
+        <p class="hint">Airtable hard caps: Free 1,000 · Team 50,000 · Business 125,000 · Enterprise Scale 500,000 records per base. No overage is sold.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="mauNum">Supabase monthly active users</label>
+          <div class="num-wrap"><input id="mauNum" type="number" inputmode="numeric" min="0" max="50000000" step="1000" value="20000" aria-label="Supabase monthly active users"><span class="suffix">MAU</span></div>
+        </div>
+        <input id="mauRange" type="range" min="0" max="100" step="1" value="50" aria-label="Monthly active users slider (log scale)">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <p class="mini-label">Supabase DB size (GB)</p>
+          <div class="num-wrap mini"><input id="dbNum" type="number" inputmode="decimal" min="0" max="100000" step="0.5" value="5" aria-label="Supabase database disk size in gigabytes"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">Supabase egress GB / month</p>
+          <div class="num-wrap mini"><input id="egressNum" type="number" inputmode="decimal" min="0" max="1000000" step="10" value="100" aria-label="Supabase egress gigabytes per month"></div>
+        </div>
+      </div>
+      <p class="hint">Supabase Pro includes 100,000 MAU (then $0.00325/MAU), 8 GB disk (then $0.125/GB), 250 GB egress (then $0.09/GB) and 100 GB file storage.</p>
+
+      <div class="field">
+        <div class="field-head"><span class="label" id="billLabel">Billing</span></div>
+        <div class="seg" role="group" aria-labelledby="billLabel">
+          <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (Airtable −17%)</button>
+        </div>
+        <p class="hint">Supabase Pro is billed monthly only (no annual price published). Annual affects Airtable Team ($20 vs $24) and Business ($45 vs $54).</p>
+      </div>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap" id="mainCap">Lower 12-month total cost</div>
+          <div class="big"><span id="mainBig">—</span><span class="unit" id="mainUnit"></span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Airtable · monthly cost</div>
+          <div class="big"><span id="atBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="atSub">—</div>
+          <div><span class="tag tag-quiet" id="atTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Supabase Pro · monthly cost</div>
+          <div class="big"><span id="sbBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="sbSub">—</div>
+          <div><span class="tag tag-quiet" id="sbTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly cost — Airtable vs Supabase Pro</h2>
+          <span class="card-note" id="chartNote">USD per month</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <div class="callout info" id="freeCallout" hidden></div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">TCO breakdown — 12 months</h2>
+          <span class="card-note" id="billingNote">Monthly billing</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Metric</th><th scope="col">Airtable</th><th scope="col">Supabase Pro</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="curveTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="curveTitle">12-month cumulative cost</h2>
+          <span class="card-note">constant monthly usage</span>
+        </div>
+        <div id="curve"></div>
+        <details class="data-table">
+          <summary>Show the 12-month numbers</summary>
+          <div class="table-scroll">
+            <table class="cmp">
+              <thead><tr><th scope="col">Month</th><th scope="col">Airtable cumulative</th><th scope="col">Supabase Pro cumulative</th><th scope="col">Difference</th></tr></thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="hint">Assumes the same seats, rows, MAU, disk and egress all year. Airtable annual billing uses the annual per-seat price; Supabase Pro is monthly-billed.</p>
+      </section>
+
+      <section class="card" aria-labelledby="atPlanTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="atPlanTitle">Airtable plan fit — seats &amp; records per base</h2>
+          <span class="card-note">hard caps, no overage</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Editor limit</th><th scope="col">Records / base</th><th scope="col">$/seat/mo</th><th scope="col">Total /mo</th><th scope="col">Fits you?</th></tr></thead>
+            <tbody id="atPlanBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">The cheapest plan where your seats and records per base both fit is selected for Airtable. Above 500,000 records per base or the Enterprise features you need, Airtable is an Enterprise Scale / custom quote.</p>
+      </section>
+
+      <section class="card" aria-labelledby="sbTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="sbTitle">Supabase Pro usage detail</h2>
+          <span class="card-note">base + overages</span>
+        </div>
+        <div class="rows" id="sbRows"></div>
+        <p class="hint">Supabase Pro includes a $10/month compute credit (enough for one Micro instance). Additional projects from $10/month, compute sizes up to 16XL, and Team at $599/month (SSO, SOC 2 &amp; ISO 27001, HIPAA add-on, 14-day backups, 28-day logs, priority support) are not included above.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Airtable</strong> picks the cheapest plan whose caps cover your editor seats and records per base: Free ($0; max 5 editors, 1,000 records), Team ($24/seat monthly, $20 annual; 50,000 records), Business ($54/seat monthly, $45 annual; 125,000 records), else Enterprise Scale (custom). Monthly cost = per-seat price × editors.</li>
+          <li><strong>Supabase Pro</strong> = $25 base + overages: max(0, MAU − 100,000) × $0.00325 + max(0, DB GB − 8) × $0.125 + max(0, egress GB − 250) × $0.09. File storage (100 GB included) and the $10 compute credit are not modeled separately.</li>
+          <li><strong>12-month TCO</strong> = monthly cost × 12 at constant usage. Airtable annual billing uses its annual per-seat price; Supabase Pro is billed monthly only. No price growth or discounts are assumed.</li>
+          <li>Excludes taxes, Airtable add-ons (AI credits, extra storage), Supabase extra projects/compute sizes and Team ($599). Airtable automation-run and attachment caps are not part of the fit test (only seats and records per base).</li>
+          <li>Rates load from <code>data/pricing.json</code> (verified December 19, 2026), updated by the daily pricing check.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How does Airtable charge for a team?</summary>
+        <div class="faq-body"><p>Airtable charges per seat: every user with edit permissions on at least one base counts. Read-only collaborators, form submissions and share links are free. Team is $24 per seat per month ($20 billed annually), Business is $54 ($45 annual). Record limits per base are hard caps: Free 1,000 records and up to 5 editors, Team 50,000, Business 125,000, Enterprise Scale 500,000.</p></div>
+      </details>
+      <details>
+        <summary>How does Supabase Pro pricing work?</summary>
+        <div class="faq-body"><p>Supabase Pro is a flat $25/month base for the first project (including a $10/month compute credit, enough for one Micro instance) plus usage overages: 100,000 monthly active users included then $0.00325/MAU, 8 GB database disk included then $0.125/GB, 250 GB egress included then $0.09/GB, and 100 GB file storage. Pro has a spend cap on by default — turn it off to be billed for overages.</p></div>
+      </details>
+      <details>
+        <summary>Why is Supabase so much cheaper at scale?</summary>
+        <div class="faq-body"><p>Airtable's cost scales linearly with every editor: at Business ($54/seat monthly) 30 editors cost $1,620/month before add-ons. Supabase's Pro base is flat at $25/month and usage overages are small per unit ($0.00325 per extra MAU, $0.09 per extra GB egress), so a 250,000-MAU, 30-GB app totals around $547/month. The trade-off is that Supabase is a database and backend you build on (SQL, auth, APIs) rather than a spreadsheet-database UI.</p></div>
+      </details>
+      <details>
+        <summary>What are Airtable's hard caps?</summary>
+        <div class="faq-body"><p>Airtable does not sell overages for records, attachments or automation runs. Once you hit a base's record limit or a workspace's automation/attachment limit you cannot add more until you upgrade. Team allows 50,000 records/base, 25,000 automation runs/month and 20 GB attachments/base; Business allows 125,000 records/base, 100,000 runs and 100 GB; Enterprise Scale allows 500,000 records/base and 1,000 GB. This calculator selects the smallest Airtable plan that fits your seats and records per base.</p></div>
+      </details>
+      <details>
+        <summary>Can I use Supabase Free in production?</summary>
+        <div class="faq-body"><p>Free includes 500 MB database, 50,000 MAU, 5 GB egress, 1 GB file storage and 2 active projects, but projects pause after 1 week of inactivity. It is fine for prototypes; this calculator uses Pro ($25/month) as the production baseline and notes when your usage would technically fit in Free.</p></div>
+      </details>
+      <details>
+        <summary>Does annual billing change the comparison?</summary>
+        <div class="faq-body"><p>Airtable Team and Business are discounted when billed annually ($20 and $45 per seat/month vs $24 and $54). Supabase does not publish an annual price for Pro on its pricing page — it is billed monthly. Use the billing toggle to see Airtable's annual per-seat price.</p></div>
+      </details>
+      <details>
+        <summary>When would I need Supabase Team ($599/month)?</summary>
+        <div class="faq-body"><p>Team adds SSO, SOC 2 and ISO 27001 compliance, project-scoped and read-only access, HIPAA add-on, 14-day backups, 28-day logs and priority support. If you only need the Pro features, Pro plus usage overages is far cheaper; switch to Team when compliance, access control or support requires it.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. Supabase and Airtable links go to their official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect these prices.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Airtable — <a href="https://airtable.com/pricing" target="_blank" rel="noopener">airtable.com/pricing</a> (per-seat prices, record caps, annual billing)</li>
+      <li>Supabase — <a href="https://supabase.com/pricing" target="_blank" rel="noopener">supabase.com/pricing</a> (Pro base, quotas, overage rates, Team)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee calculators for this decision</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/bubble-workload-calculator">
+        <span class="tag tag-quiet">Backend</span>
+        <h3>Bubble Workload Units Calculator</h3>
+        <p>Estimate Bubble WU from page loads, searches and workflows vs Starter, Growth and Team + overage.</p>
+        <span class="go">Open Bubble WU →</span>
+      </a>
+      <a class="tool-card" href="/llm-saas-unit-economics">
+        <span class="tag tag-quiet">Unit economics</span>
+        <h3>AI SaaS Per-Seat Margin Calculator</h3>
+        <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
+        <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_supabase_vs_airtable_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links: the Supabase and Airtable links go to their official pricing pages with <code>rel="noopener"</code>. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of Supabase and Airtable and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are USD list prices from Supabase's and Airtable's official pricing pages and exclude taxes, add-ons, extra projects/compute and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Supabase or Airtable. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/bubble-workload-calculator">Bubble WU</a><a href="/llm-saas-unit-economics">LLM SaaS Margin</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"supabase","name":"Supabase","category":"backend","kind":"plans","pricing_unit":"USD per month · usage-based add-ons","verified_date":"2026-12-19","source_url":"https://supabase.com/pricing","source_label":"Supabase pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Subscription plus usage: Pro includes $10/month in compute credits (enough for one Micro instance) and additional projects from $10/month. Free projects pause after 1 week of inactivity (2 active projects max). Pro has a spend cap on by default — turn it off to pay for overages. Compute sizes range from Micro $10 to 16XL $3,730 per month. No annual price is shown on the pricing page (billed monthly).","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"500 MB database · 50,000 monthly active users · 5 GB egress · 1 GB file storage · 2 active projects · pauses after 1 week of inactivity","notes":""},{"name":"Pro","monthly":25,"annual":null,"price_unit":"per month · first project included","included":"100,000 MAU then $0.00325/MAU · 8 GB disk then $0.125/GB · 250 GB egress then $0.09/GB · 100 GB file storage · daily backups 7 days · $10/mo compute credit","notes":""},{"name":"Team","monthly":599,"annual":null,"price_unit":"per month · first project included","included":"Everything in Pro + SSO · SOC2 & ISO 27001 · project-scoped and read-only access · HIPAA add-on · 14-day backups · 28-day logs · priority support","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Technical account management · uptime SLAs · 24×7 support · private Slack channel · AWS PrivateLink","notes":""}],"watch":{"url":"https://supabase.com/pricing","render":"server","markers":[{"label":"Pro: From $25 / month","pattern":"Pro Most Popular For production applications with the power to scale\\. From \\$ 25 / month"},{"label":"Team: From $599 / month","pattern":"Team Add features such as SSO, control over backups, and industry certifications\\. From \\$ 599 / month"}],"last_fingerprint":"b70ed7757900f7c645b5ff93c4c1c25f9f11ceba284deb863eb95f8c6d32d65f","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"pro":{"base":25,"mau_included":100000,"mau_overage_per_mau":0.00325,"disk_included_gb":8,"disk_overage_per_gb":0.125,"egress_included_gb":250,"egress_overage_per_gb":0.09,"file_storage_gb":100,"compute_credit":10},"free":{"db_gb":0.5,"mau_included":50000,"egress_gb":5,"file_storage_gb":1},"team_base":599,"team_note":"Team includes everything in Pro plus SSO, SOC 2 & ISO 27001, 14-day backups, 28-day logs and priority support."}},{"id":"airtable","name":"Airtable","category":"backend","kind":"plans","pricing_unit":"USD per seat / month","verified_date":"2026-12-19","source_url":"https://airtable.com/pricing","source_label":"Airtable pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Airtable is charged per seat: every user with edit permissions on at least one base. Read-only collaborators, form submissions and share links are free. Record, attachment and automation limits are hard caps — once reached you cannot add more records or runs until you upgrade (no overage purchase). AI credits: Free 500 per editor/month; Team 15,000 per paid user/month; Business 20,000 per paid user/month.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per seat / month","included":"1,000 records/base · up to 5 editors · 100 automation runs/month · 1 GB attachments/base · 500 AI credits/editor/month","notes":"","caps":{"max_editors":5,"records_per_base":1000,"storage_gb":1,"automation_runs_month":100}},{"name":"Team","monthly":24,"annual":20,"price_unit":"per seat / month (annual $20)","included":"50,000 records/base · 25,000 automation runs/month · 20 GB attachments/base · 15,000 AI credits/paid user/month","notes":"","caps":{"max_editors":null,"records_per_base":50000,"storage_gb":20,"automation_runs_month":25000}},{"name":"Business","monthly":54,"annual":45,"price_unit":"per seat / month (annual $45)","included":"125,000 records/base · 100,000 automation runs/month · 100 GB attachments/base · 20,000 AI credits/paid user/month · SSO · admin panel","notes":"","caps":{"max_editors":null,"records_per_base":125000,"storage_gb":100,"automation_runs_month":100000}},{"name":"Enterprise Scale","monthly":null,"annual":null,"price_unit":"custom","included":"500,000 records/base · 500,000 automation runs/month · 1,000 GB attachments/base · HyperDB · audit logs & DLP","notes":"","caps":{"max_editors":null,"records_per_base":500000,"storage_gb":1000,"automation_runs_month":500000}}],"watch":{"url":"https://airtable.com/pricing","render":"server","markers":[{"label":"Team: $20/user/month billed annually","pattern":"Team plan is available for \\$20/user/month when billed annually"},{"label":"Business: $45/user/month billed annually","pattern":"Business is available at \\$45/user/month when billed annually"}],"last_fingerprint":"820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.calc = function (data, inp) {
+    var at = data.platforms.airtable, sb = data.platforms.supabase;
+    var seats = SR.clamp(inp.seats, 0, 1e7, 0);
+    var mau = SR.clamp(inp.mau, 0, 1e10, 0);
+    var records = SR.clamp(inp.records, 0, 1e10, 0);
+    var dbGb = SR.clamp(inp.dbGb, 0, 1e8, 0);
+    var egress = SR.clamp(inp.egressGb, 0, 1e8, 0);
+    var billing = inp.billing === 'annual' ? 'annual' : 'monthly';
+
+    /* ---- Airtable plan fit ---- */
+    var atPlans = at.plans || [];
+    var candidates = [];
+    atPlans.forEach(function (pl, idx) {
+      var caps = pl.caps || {};
+      var maxEditors = (caps.max_editors === null || caps.max_editors === undefined) ? Infinity : Number(caps.max_editors);
+      var maxRecords = Number(caps.records_per_base) || 0;
+      var seatsOk = seats <= maxEditors;
+      var recOk = records <= maxRecords;
+      var custom = pl.monthly === null || pl.monthly === undefined;
+      var perSeat = null, total = null, usedMonthly = false;
+      if (!custom) {
+        var mo = Number(pl.monthly);
+        var an = (pl.annual === null || pl.annual === undefined) ? null : Number(pl.annual);
+        if (billing === 'annual' && an !== null) perSeat = an;
+        else { perSeat = mo; usedMonthly = billing === 'annual' && an === null; }
+        total = perSeat * seats;
+      }
+      candidates.push({
+        order: idx, name: pl.name, maxEditors: (maxEditors === Infinity ? null : maxEditors), maxRecords: maxRecords,
+        seatsOk: seatsOk, recordsOk: recOk, fits: seatsOk && recOk && !custom,
+        custom: custom, perSeat: perSeat, total: total, usedMonthlyFallback: usedMonthly,
+        monthlyPerSeat: custom ? null : Number(pl.monthly), annualPerSeat: (custom || pl.annual === null || pl.annual === undefined) ? null : Number(pl.annual)
+      });
+    });
+    var atPick = null;
+    candidates.forEach(function (c) {
+      if (!c.fits) return;
+      if (atPick === null || c.total < atPick.total || (c.total === atPick.total && c.order < atPick.order)) atPick = c;
+    });
+    var atCustom = atPick === null;
+    var atMonthly = atCustom ? null : atPick.total;
+    var at12 = atCustom ? null : atMonthly * 12;
+    var atNextPlan = null;
+    if (atPick) {
+      candidates.forEach(function (c) {
+        if (c.order > atPick.order && !c.custom) { if (atNextPlan === null) atNextPlan = c; }
+      });
+    }
+
+    /* ---- Supabase Pro ---- */
+    var sc = sb.calc || {};
+    var pro = sc.pro || {};
+    var base = Number(pro.base) || 25;
+    var mauInc = Number(pro.mau_included) || 100000;
+    var mauRate = Number(pro.mau_overage_per_mau) || 0.00325;
+    var diskInc = Number(pro.disk_included_gb) || 8;
+    var diskRate = Number(pro.disk_overage_per_gb) || 0.125;
+    var egInc = Number(pro.egress_included_gb) || 250;
+    var egRate = Number(pro.egress_overage_per_gb) || 0.09;
+    var mauOver = Math.max(0, mau - mauInc), diskOver = Math.max(0, dbGb - diskInc), egOver = Math.max(0, egress - egInc);
+    var mauCost = mauOver * mauRate, diskCost = diskOver * diskRate, egCost = egOver * egRate;
+    var sbPro = base + mauCost + diskCost + egCost;
+    var sb12 = sbPro * 12;
+    var free = sc.free || {};
+    var sbFreeFits = dbGb <= (Number(free.db_gb) || 0.5) && mau <= (Number(free.mau_included) || 50000) && egress <= (Number(free.egress_gb) || 5);
+    var teamBase = Number(sc.team_base) || 599;
+    var sbTeam = teamBase + mauCost + diskCost + egCost;
+
+    var cheaper = null, savings12 = null, savingsPct = null;
+    if (at12 !== null) {
+      cheaper = at12 <= sb12 ? 'airtable' : 'supabase';
+      savings12 = Math.abs(at12 - sb12);
+      var hi = Math.max(at12, sb12);
+      savingsPct = hi > 0 ? savings12 / hi : 0;
+    }
+    var cumAt = [], cumSb = [];
+    for (var m = 1; m <= 12; m++) {
+      cumAt.push(at12 !== null ? atMonthly * m : null);
+      cumSb.push(sbPro * m);
+    }
+    return {
+      seats: seats, mau: mau, records: records, dbGb: dbGb, egress: egress, billing: billing,
+      atCandidates: candidates, atPick: atPick, atCustom: atCustom, atNextPlan: atNextPlan,
+      atMonthly: atMonthly, at12: at12,
+      sbBase: base, sbMauInc: mauInc, sbMauOver: mauOver, sbMauCost: mauCost, sbMauRate: mauRate,
+      sbDiskInc: diskInc, sbDiskOver: diskOver, sbDiskCost: diskCost, sbDiskRate: diskRate,
+      sbEgInc: egInc, sbEgOver: egOver, sbEgCost: egCost, sbEgRate: egRate,
+      sbPro: sbPro, sb12: sb12, sbTeam: sbTeam, sbFreeFits: sbFreeFits,
+      cheaper: cheaper, savings12: savings12, savingsPct: savingsPct, cumAt: cumAt, cumSb: cumSb,
+      atPerSeat: atCustom ? null : atPick.perSeat,
+      atPerEditorMonth: (atMonthly !== null && seats > 0) ? atMonthly / seats : null,
+      sbPer1kMau: mau > 0 ? sbPro / mau * 1000 : null,
+      atPer1kRecords: records > 0 && atMonthly !== null ? atMonthly / records * 1000 : null
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_supabaseVsAirtable = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_supabase_vs_airtable_v1';
+  var state = { seats: 10, records: 40000, mau: 20000, dbGb: 5, egressGb: 100, billing: 'monthly' };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('seatPill').innerHTML = '<strong>' + SR.fmtInt(r.seats) + '</strong> editors · <strong>' + SR.fmtCompact(r.mau) + '</strong> MAU';
+    $('billingNote').textContent = state.billing === 'annual' ? 'Annual billing (Airtable per-seat annual price)' : 'Monthly billing';
+    $('chartNote').textContent = 'USD per month · ' + (state.billing === 'annual' ? 'Airtable annual pricing' : 'monthly pricing');
+
+    /* summary */
+    if (r.cheaper) {
+      var lowName = r.cheaper === 'airtable' ? 'Airtable' : 'Supabase';
+      var low12 = r.cheaper === 'airtable' ? r.at12 : r.sb12;
+      $('mainCap').textContent = 'Lower 12-month total cost';
+      $('mainBig').textContent = lowName;
+      $('mainUnit').textContent = SR.fmtUSD(low12) + '/yr';
+      $('mainSub').textContent = 'Airtable ' + SR.fmtUSD(r.at12) + '/yr vs Supabase Pro ' + SR.fmtUSD(r.sb12) + '/yr — ' + lowName + ' saves ' + SR.fmtUSD(r.savings12) + '/yr (' + SR.fmtPct(r.savingsPct, 0) + ').';
+      $('mainTag').textContent = 'Saves ' + SR.fmtUSD(r.savings12) + ' over 12 months';
+      $('mainTag').className = 'tag tag-best';
+    } else {
+      $('mainCap').textContent = 'Lower 12-month total cost';
+      $('mainBig').textContent = 'Supabase';
+      $('mainUnit').textContent = SR.fmtUSD(r.sb12) + '/yr';
+      $('mainSub').textContent = 'Airtable has no published self-serve plan at ' + SR.fmtInt(r.seats) + ' seats and ' + SR.fmtInt(r.records) + ' records/base — Enterprise Scale is a custom quote. Supabase Pro is ' + SR.fmtUSD(r.sbPro) + '/mo.';
+      $('mainTag').textContent = 'Airtable: custom quote';
+      $('mainTag').className = 'tag tag-warn';
+    }
+
+    if (r.atPick) {
+      $('atBig').textContent = SR.fmtUSD(r.atMonthly);
+      $('atSub').textContent = r.atPick.name + ' · ' + SR.fmtInt(r.seats) + ' editors × ' + SR.fmtUSD(r.atPick.perSeat) + '/seat · ' + SR.fmtInt(r.records) + ' records/base (cap ' + SR.fmtInt(r.atPick.maxRecords) + ')';
+      $('atTag').textContent = r.atPick.usedMonthlyFallback ? 'annual price not published — monthly shown' : (r.atPick.perSeat === 0 ? 'Free plan ($0)' : r.atPick.name + ' · ' + (state.billing === 'annual' ? 'annual per-seat price' : 'monthly per-seat price'));
+      $('atTag').className = 'tag ' + (r.atPick.perSeat === 0 ? 'tag-best' : 'tag-quiet');
+    } else {
+      $('atBig').textContent = 'Custom';
+      $('atSub').textContent = 'No self-serve Airtable plan covers ' + SR.fmtInt(r.seats) + ' editors and ' + SR.fmtInt(r.records) + ' records/base — Enterprise Scale quote.';
+      $('atTag').textContent = 'contact sales';
+      $('atTag').className = 'tag tag-warn';
+    }
+    $('sbBig').textContent = SR.fmtUSD(r.sbPro);
+    $('sbSub').textContent = '$' + SR.fmtNum(r.sbBase, 0) + ' base + MAU ' + SR.fmtUSD(r.sbMauCost) + ' + disk ' + SR.fmtUSD(r.sbDiskCost) + ' + egress ' + SR.fmtUSD(r.sbEgCost) + ' · ' + SR.fmtInt(r.mau) + ' MAU, ' + SR.fmtNum(r.dbGb, 1) + ' GB, ' + SR.fmtInt(r.egress) + ' GB egress';
+    $('sbTag').textContent = r.sbFreeFits ? 'usage fits Free (not for production)' : 'Pro · flat base + overages';
+    $('sbTag').className = 'tag ' + (r.sbFreeFits ? 'tag-warn' : 'tag-quiet');
+
+    /* free callout */
+    if (r.sbFreeFits) {
+      $('freeCallout').hidden = false;
+      $('freeCallout').innerHTML = '<strong>Your Supabase usage is within Free limits</strong> (500 MB database, 50,000 MAU, 5 GB egress) — Free costs $0, but projects pause after 1 week of inactivity and it is meant for prototypes. The comparison above uses Pro (' + SR.fmtUSD(r.sbBase) + '/mo) as the production baseline.';
+    } else {
+      $('freeCallout').hidden = true;
+    }
+
+    /* chart */
+    var maxV = Math.max(r.atMonthly || 0, r.sbPro, 1);
+    var html = '';
+    if (r.atMonthly !== null) {
+      var pctA = Math.max(1.5, Math.min(100, (r.atMonthly / maxV) * 100));
+      var bestA = r.cheaper === 'airtable';
+      html += '<div class="bar-row' + (bestA ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">Airtable <span class="prov">' + SR.escapeHtml(r.atPick.name) + '</span>' + (bestA ? ' <span class="tag tag-best">Lower cost</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(r.atMonthly) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pctA.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtInt(r.seats) + ' editors × ' + SR.fmtUSD(r.atPick.perSeat) + '/seat · ' + SR.fmtInt(r.records) + ' records/base · hard cap ' + SR.fmtInt(r.atPick.maxRecords) + ' records' + (r.atNextPlan ? ' · next plan up: ' + r.atNextPlan.name + ' at ' + SR.fmtUSD(r.atNextPlan.total) + '/mo' : '') + '</div></div>';
+    } else {
+      html += '<div class="bar-row is-warn"><div class="bar-head"><span class="bar-name">Airtable <span class="prov">custom</span></span><span class="bar-val">Contact sales</span></div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="bar-sub">' + SR.fmtInt(r.records) + ' records/base exceeds the published self-serve caps (or seats exceed a plan limit).</div></div>';
+    }
+    var pctS = Math.max(1.5, Math.min(100, (r.sbPro / maxV) * 100));
+    var bestS = r.cheaper === 'supabase';
+    html += '<div class="bar-row' + (bestS ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">Supabase <span class="prov">Pro</span>' + (bestS ? ' <span class="tag tag-best">Lower cost</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(r.sbPro) + '/mo</span></div>';
+    html += '<div class="bar-track"><div class="bar-fill" style="width:' + pctS.toFixed(1) + '%"></div></div>';
+    html += '<div class="bar-sub">$' + SR.fmtNum(r.sbBase, 0) + ' base + MAU ' + SR.fmtUSD(r.sbMauCost) + ' (' + SR.fmtInt(r.sbMauOver) + ' over ' + SR.fmtInt(r.sbMauInc) + ') + disk ' + SR.fmtUSD(r.sbDiskCost) + ' (' + SR.fmtNum(r.sbDiskOver, 1) + ' GB over ' + SR.fmtInt(r.sbDiskInc) + ') + egress ' + SR.fmtUSD(r.sbEgCost) + ' (' + SR.fmtInt(r.sbEgOver) + ' GB over ' + SR.fmtInt(r.sbEgInc) + ')</div></div>';
+    $('chart').innerHTML = html;
+    $('chartHint').innerHTML = 'Monthly cost at constant usage. Airtable is per editor seat with hard row caps; Supabase Pro is a flat base plus per-unit overages' + ' — ' + SR.fmtUSD(r.sbPro) + '/mo vs ' + (r.atMonthly !== null ? SR.fmtUSD(r.atMonthly) + '/mo' : 'a custom Airtable quote') + '.';
+
+    /* compare table */
+    var rows = [
+      ['Plan / setup', r.atPick ? SR.escapeHtml(r.atPick.name) + ' (per editor seat)' : '<span class="tag tag-warn">Enterprise custom</span>', 'Pro ($' + SR.fmtNum(r.sbBase, 0) + ' base + usage)'],
+      ['Pricing unit', 'Editor seat / month', 'Project base + MAU, disk, egress'],
+      ['Seats / users', SR.fmtInt(r.seats) + ' editors', SR.fmtInt(r.mau) + ' monthly active users'],
+      ['Records / data', SR.fmtInt(r.records) + ' records/base' + (r.atPick ? ' <span class="cell-sub">cap ' + SR.fmtInt(r.atPick.maxRecords) + '</span>' : ''), SR.fmtNum(r.dbGb, 1) + ' GB database <span class="cell-sub">8 GB included</span>'],
+      ['Bandwidth / egress', 'Not metered separately', SR.fmtInt(r.egress) + ' GB egress <span class="cell-sub">250 GB included</span>'],
+      ['Per-seat / per-unit rate', r.atPick ? SR.fmtUSD(r.atPick.perSeat) + '/seat/mo' : '—', 'MAU $' + SR.fmtNum(r.sbMauRate, 5) + ' · disk $' + SR.fmtNum(r.sbDiskRate, 3) + '/GB · egress $' + SR.fmtNum(r.sbEgRate, 2) + '/GB'],
+      ['Base / plan monthly cost', r.atMonthly !== null ? SR.fmtUSD(r.atPick.perSeat * r.seats) + ' (' + SR.fmtInt(r.seats) + ' × ' + SR.fmtUSD(r.atPick.perSeat) + ')' : '<span class="tag tag-warn">Contact sales</span>', SR.fmtUSD(r.sbBase) + ' base'],
+      ['Usage overages / month', 'Hard caps — no overage sold', 'MAU ' + SR.fmtUSD(r.sbMauCost) + ' + disk ' + SR.fmtUSD(r.sbDiskCost) + ' + egress ' + SR.fmtUSD(r.sbEgCost) + ' = ' + SR.fmtUSD(r.sbMauCost + r.sbDiskCost + r.sbEgCost)],
+      ['Total per month', r.atMonthly !== null ? SR.fmtUSD(r.atMonthly) : 'Custom', SR.fmtUSD(r.sbPro)],
+      ['12-month TCO', r.at12 !== null ? SR.fmtUSD(r.at12) : 'Custom', SR.fmtUSD(r.sb12)],
+      ['Effective cost per editor / per 1,000 MAU', r.atPerEditorMonth !== null ? SR.fmtUSD(r.atPerEditorMonth) + '/editor' : '—', r.mau > 0 ? SR.fmtUSD(r.sbPer1kMau) + ' / 1,000 MAU' : '—'],
+      ['Team plan (if needed)', 'Business adds 125K rows/base, 100K runs, 100 GB attachments', 'Team $' + SR.fmtNum(r.sbTeam, 0) + '/mo adds SSO, SOC 2, HIPAA add-on, 14-day backups']
+    ];
+    $('compareBody').innerHTML = rows.map(function (row, i) {
+      var total = (row[0] === 'Total per month' || row[0] === '12-month TCO');
+      return '<tr' + (total ? ' class="is-total"' : '') + '><td data-label="Metric"><span class="nm">' + row[0] + '</span></td><td data-label="Airtable"><span class="num-cell">' + row[1] + '</span></td><td data-label="Supabase Pro"><span class="num-cell">' + row[2] + '</span></td></tr>';
+    }).join('');
+    $('tableHint').innerHTML = 'Airtable: ' + SR.fmtInt(r.seats) + ' editors × ' + (r.atPick ? SR.fmtUSD(r.atPick.perSeat) + ' per seat' : 'custom') + ' = <strong>' + (r.atMonthly !== null ? SR.fmtUSD(r.atMonthly) + '/mo' : 'custom') + '</strong>. Supabase Pro: ' + SR.fmtUSD(r.sbBase) + ' + ' + SR.fmtUSD(r.sbMauCost + r.sbDiskCost + r.sbEgCost) + ' overages = <strong>' + SR.fmtUSD(r.sbPro) + '/mo</strong>.';
+
+    /* 12-month curve */
+    var labels = SR.curveLabels();
+    var series = [];
+    if (r.at12 !== null) series.push({ name: 'Airtable (' + r.atPick.name + ')', color: 'var(--warn-bar)', values: r.cumAt });
+    series.push({ name: 'Supabase Pro', color: 'var(--key)', values: r.cumSb });
+    $('curve').innerHTML = SR.lineChart({ series: series, xLabels: labels, yFormat: SR.fmtAxisUSD, ariaLabel: '12-month cumulative cost of Airtable and Supabase Pro at the current usage' });
+    var cr = '';
+    for (var i = 0; i < 12; i++) {
+      var ac = r.at12 !== null ? r.cumAt[i] : null;
+      var sc2 = r.cumSb[i];
+      var diff = ac !== null ? (ac - sc2) : null;
+      cr += '<tr><td data-label="Month"><span class="nm">Month ' + (i + 1) + '</span></td><td data-label="Airtable cumulative"><span class="num-cell">' + (ac !== null ? SR.fmtUSD(ac) : 'Custom') + '</span></td><td data-label="Supabase Pro cumulative"><span class="num-cell">' + SR.fmtUSD(sc2) + '</span></td><td data-label="Difference"><span class="num-cell">' + (diff !== null ? (diff >= 0 ? 'Supabase cheaper by ' : 'Airtable cheaper by ') + SR.fmtUSD(Math.abs(diff)) : '—') + '</span></td></tr>';
+    }
+    $('curveBody').innerHTML = cr;
+
+    /* Airtable plan fit table */
+    $('atPlanBody').innerHTML = r.atCandidates.map(function (c) {
+      var isPick = r.atPick && c.name === r.atPick.name;
+      var fitTxt = c.custom ? 'Custom quote' : (c.fits ? 'Yes' : (c.seatsOk ? 'Records too high' : 'Too many editors'));
+      var priceTxt = c.custom ? 'Custom' : SR.fmtUSD(c.monthlyPerSeat) + (c.annualPerSeat !== null ? ' <span class="cell-sub">' + SR.fmtUSD(c.annualPerSeat) + ' annual</span>' : '');
+      var totalTxt = c.custom ? 'Contact sales' : (c.fits ? SR.fmtUSD(c.total) : '—');
+      return '<tr' + (isPick ? ' class="is-best"' : '') + '><td data-label="Plan"><span class="nm">' + SR.escapeHtml(c.name) + (isPick ? ' <span class="tag tag-best">Selected</span>' : '') + '</span></td><td data-label="Editor limit"><span class="num-cell">' + (c.maxEditors === null ? 'Unlimited seats' : SR.fmtInt(c.maxEditors) + ' editors') + '</span></td><td data-label="Records / base"><span class="num-cell">' + SR.fmtInt(c.maxRecords) + '</span></td><td data-label="$/seat/mo"><span class="num-cell">' + priceTxt + '</span></td><td data-label="Total /mo"><span class="num-cell">' + totalTxt + '</span></td><td data-label="Fits you?"><span class="num-cell">' + fitTxt + '</span></td></tr>';
+    }).join('');
+
+    /* Supabase detail rows */
+    var sbRows = [
+      ['Pro base subscription', SR.fmtUSD(r.sbBase), 'first project included · $10/mo compute credit'],
+      ['Monthly active users', SR.fmtUSD(r.sbMauCost), SR.fmtInt(r.mau) + ' MAU − ' + SR.fmtInt(r.sbMauInc) + ' included = ' + SR.fmtInt(r.sbMauOver) + ' × $' + SR.fmtNum(r.sbMauRate, 5)],
+      ['Database disk', SR.fmtUSD(r.sbDiskCost), SR.fmtNum(r.dbGb, 1) + ' GB − ' + SR.fmtInt(r.sbDiskInc) + ' GB included = ' + SR.fmtNum(r.sbDiskOver, 1) + ' GB × $' + SR.fmtNum(r.sbDiskRate, 3)],
+      ['Egress', SR.fmtUSD(r.sbEgCost), SR.fmtInt(r.egress) + ' GB − ' + SR.fmtInt(r.sbEgInc) + ' GB included = ' + SR.fmtInt(r.sbEgOver) + ' GB × $' + SR.fmtNum(r.sbEgRate, 2)],
+      ['Pro total per month', SR.fmtUSD(r.sbPro), SR.fmtUSD(r.sb12) + ' per year'],
+      ['Supabase Team (optional upgrade)', SR.fmtUSD(r.sbTeam) + '/mo', 'same usage + SSO, SOC 2 & ISO 27001, HIPAA add-on, 14-day backups, 28-day logs, priority support']
+    ];
+    $('sbRows').innerHTML = sbRows.map(function (row) {
+      var total = row[0] === 'Pro total per month';
+      return '<div class="row-item' + (total ? ' is-total' : '') + '"><span class="k">' + row[0] + '<span class="sub">' + row[2] + '</span></span><span class="v">' + row[1] + '</span></div>';
+    }).join('');
+  }
+
+  function boot() {
+    SR.loadPricing(['supabase', 'airtable']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.supabase || !res.data.platforms.airtable) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'seats', num: 'seatsNum', range: 'seatsRange', min: 1, max: 5000, step: 1, int: true, def: 10 },
+        { key: 'records', num: 'recNum', range: 'recRange', min: 0, max: 2000000, step: 1000, int: true, def: 40000 },
+        { key: 'mau', num: 'mauNum', range: 'mauRange', min: 0, max: 50000000, int: true, log: true, def: 20000 },
+        { key: 'dbGb', num: 'dbNum', min: 0, max: 100000, step: 0.5, def: 5 },
+        { key: 'egressGb', num: 'egressNum', min: 0, max: 1000000, step: 10, def: 100 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved && (saved.billing === 'annual' || saved.billing === 'monthly')) state.billing = saved.billing;
+      SR.setSeg('billing', state.billing);
+      wire.sync();
+
+      SR.bindSeg('billing', function (v) { state.billing = v; SR.setSeg('billing', v); SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { seats: 1, records: 800, mau: 1000, dbGb: 0.4, egressGb: 4, billing: 'monthly' },
+          agency: { seats: 12, records: 40000, mau: 8000, dbGb: 4, egressGb: 60, billing: 'annual' },
+          saas: { seats: 30, records: 120000, mau: 250000, dbGb: 30, egressGb: 600, billing: 'monthly' }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.seats = pk.seats; state.records = pk.records; state.mau = pk.mau; state.dbGb = pk.dbGb; state.egressGb = pk.egressGb; state.billing = pk.billing;
+        SR.setSeg('billing', state.billing);
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

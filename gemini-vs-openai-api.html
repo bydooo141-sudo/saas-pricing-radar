@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Gemini vs OpenAI Long-Context Cost Calculator (Dec 2026): 32K–1M Tokens — StackFee</title>
+<meta name="description" content="Free Google Gemini vs OpenAI long-context API calculator: prompt length from 32K to 1M tokens, requests per month and output tokens, with OpenAI's 272K Long-rate cliff, Gemini's flat 1M context pricing, the 50% batch toggle and Gemini 3.8 Flash promo/post-promo pricing.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/gemini-vs-openai-api">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/gemini-vs-openai-api">
+<meta property="og:title" content="Gemini vs OpenAI Long-Context Cost Calculator">
+<meta property="og:description" content="Prompt length 32K–1M: OpenAI switches to Long rates above 272K for all tokens while Gemini bills 1M context at flat rates. Compare monthly burn for all 10 models.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gemini vs OpenAI Long-Context Calculator — StackFee">
+<meta name="twitter:description" content="32K to 1M-token prompts: OpenAI 272K Long-rate cliff vs Gemini flat 1M pricing, batch 50% and Gemini 3.8 Flash promo toggle.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Google Gemini vs OpenAI Long-Context & Multimodal Cost Calculator","url":"https://saas-pricing-radar.vercel.app/gemini-vs-openai-api","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare Google Gemini and OpenAI API monthly burn for long prompts from 32K to 1M tokens, including OpenAI's 272K Long-rate threshold, Gemini's 1M flat context pricing, batch 50% discounts and Gemini 3.8 Flash promo/post-promo rates.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Gemini vs OpenAI Long-Context Cost Calculator","item":"https://saas-pricing-radar.vercel.app/gemini-vs-openai-api"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does OpenAI's long-context pricing threshold work?","acceptedAnswer":{"@type":"Answer","text":"OpenAI bills short-context rates for requests up to 272,000 input tokens. Once a request is above 272,000 input tokens, the Long rate applies to every token in that request, not just the tokens above the threshold. For example, GPT-6.3 Astra is $8 input / $40 output short and $16 / $60 Long; GPT-6.2 Sol is $2 / $10 short and $4 / $15 Long; GPT-6.1 Terra $1 / $5 to $2 / $7.50; GPT-6 Luna $0.10 / $0.50 to $0.20 / $0.75. Slide the prompt length past 272K to see the jump."}},{"@type":"Question","name":"How is Google Gemini priced for long prompts?","acceptedAnswer":{"@type":"Answer","text":"All listed Gemini models (Carbon, Neon, Helium, Hydrogen, 3.8 Flash and 3.5 Flash-Lite) include a 1M-token context window at their listed per-token rates. There is no long-context surcharge in the rates we verified, so a 900K-token prompt bills at the same per-token price as a 9K-token prompt. Gemini bills every token including thinking tokens as output."}},{"@type":"Question","name":"What changes for Gemini 3.8 Flash on January 1, 2027?","acceptedAnswer":{"@type":"Answer","text":"Gemini 3.8 Flash's promotional rate of $0.75 input / $3.75 output per 1M tokens runs through December 31, 2026. From January 1, 2027 the price doubles to $1.50 / $7.50 per 1M tokens. The calculator's Gemini 3.8 Flash toggle switches between the promo rate and the post-promo rate."}},{"@type":"Question","name":"Does the Batch toggle apply to both providers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both OpenAI and Google Gemini list a Batch API at 50% of standard input and output prices. The toggle halves the monthly burn for every model in the table."}},{"@type":"Question","name":"Are Gemini's thinking tokens included in output?","acceptedAnswer":{"@type":"Answer","text":"Yes. Google's pricing notes that Gemini output price includes thinking tokens. Enter your expected output tokens plus thinking tokens in the output-per-request field. OpenAI reasoning models' reasoning tokens are also billed as output tokens."}},{"@type":"Question","name":"Is prompt caching or context caching included?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator uses standard uncached rates and does not apply implicit/explicit context caching discounts. Gemini's cached input rates and the upcoming Gemini 4 cache-write change (January 12, 2027: cache writes at 1.25× input) are listed on the Pricing Radar watchlist but not modeled here."}},{"@type":"Question","name":"Which models are compared?","acceptedAnswer":{"@type":"Answer","text":"Six Google Gemini models (Gemini Carbon, Neon, Helium, Hydrogen, 3.8 Flash and 3.5 Flash-Lite) and four OpenAI models (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna). Effective input rates switch to Long rates above 272K for OpenAI; Gemini rates stay flat up to 1M."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. Google and OpenAI links go to their official pricing pages with rel=noopener. Other StackFee pages contain one Make affiliate link (rel=sponsored); commissions never affect these prices."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api" aria-current="page">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>Google Gemini vs OpenAI: Long-Context &amp; Multimodal Cost Calculator</h1>
+    <p class="lede">Long prompts are where API bills jump. Drag the prompt length from 32K to 1M tokens: OpenAI switches to Long rates for <em>all</em> tokens above 272K, while every Gemini model keeps a flat 1M-token context price. Add requests, output tokens, batch discount and the Gemini 3.8 Flash price date to see the monthly burn. <span class="quiet">List prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The Google and OpenAI links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your long-context workload</h2>
+        <span class="total-pill" id="promptPill"><strong>128K</strong> prompt</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="chat32">32K chat</button>
+        <button type="button" class="chip" data-preset="doc272">272K long document</button>
+        <button type="button" class="chip" data-preset="code1m">1M entire codebase</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="promptNum">Prompt length</label>
+          <div class="num-wrap"><input id="promptNum" type="number" inputmode="numeric" min="32" max="1000" step="4" value="128" aria-label="Prompt length in thousands of tokens"><span class="suffix">K tok</span></div>
+        </div>
+        <input id="promptRange" type="range" min="32" max="1000" step="4" value="128" aria-label="Prompt length slider in thousands of tokens">
+        <p class="hint">OpenAI's cliff is at 272K tokens: 272K uses Short rates, anything above 272K bills every token at the Long rate.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="reqNum">Requests per month</label>
+          <div class="num-wrap"><input id="reqNum" type="number" inputmode="numeric" min="0" max="10000000" step="100" value="10000" aria-label="Requests per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="reqRange" type="range" min="0" max="100" step="1" value="50" aria-label="Requests per month slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="outNum">Output tokens per request</label>
+          <div class="num-wrap"><input id="outNum" type="number" inputmode="numeric" min="0" max="100000" step="100" value="1000" aria-label="Output tokens per request"><span class="suffix">tok</span></div>
+        </div>
+        <input id="outRange" type="range" min="0" max="32000" step="100" value="1000" aria-label="Output tokens per request slider">
+        <p class="hint">Include reasoning / thinking tokens — Gemini bills thinking tokens at the output rate.</p>
+      </div>
+
+      <div class="field">
+        <label class="toggle-row" for="batchChk">
+          <span>Batch API (−50%)<small>Both OpenAI and Google Gemini list asynchronous batch jobs at 50% off input and output.</small></span>
+          <input class="chk" id="batchChk" type="checkbox">
+        </label>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label" id="flashLabel">Gemini 3.8 Flash price date</span></div>
+        <div class="seg" role="group" aria-labelledby="flashLabel">
+          <button type="button" class="seg-btn is-on" data-flash="promo" aria-pressed="true">Promo · through Dec 31, 2026</button>
+          <button type="button" class="seg-btn" data-flash="post" aria-pressed="false">From Jan 1, 2027 (+100%)</button>
+        </div>
+        <p class="hint">Gemini 3.8 Flash: $0.75 / $3.75 per 1M tokens through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027.</p>
+      </div>
+
+      <p class="hint">Standard uncached rates, no context caching discount. All amounts USD; excludes taxes and server-side tools.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap">Cheapest overall monthly burn</div>
+          <div class="big"><span id="mainBig">—</span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cheapest Google Gemini model</div>
+          <div class="big"><span id="ggBig">—</span></div>
+          <div class="sub" id="ggSub">—</div>
+          <div><span class="tag tag-quiet" id="ggTag">Gemini · 1M flat context</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cheapest OpenAI model</div>
+          <div class="big"><span id="oaBig">—</span></div>
+          <div class="sub" id="oaSub">—</div>
+          <div><span class="tag tag-quiet" id="oaTag">OpenAI</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly burn — all 10 models</h2>
+          <span class="card-note" id="chartNote">sorted cheapest first</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <div class="callout info" id="thresholdCallout">—</div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Model comparison at this prompt length</h2>
+          <span class="card-note" id="tableNote">—</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Model</th><th scope="col">Effective in / out per 1M</th><th scope="col">Cost per request</th><th scope="col">Monthly burn</th><th scope="col">Rate applied</th></tr></thead>
+            <tbody id="modelsBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">OpenAI models switch to Long rates for all tokens when the prompt exceeds 272,000 tokens. Gemini models have a 1M-token context at flat per-token rates. Batch −50% applies to every row when toggled.</p>
+      </section>
+
+      <section class="card" aria-labelledby="buildTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="buildTitle">Breakdown — cheapest Gemini vs cheapest OpenAI</h2>
+          <span class="card-note" id="buildNote">—</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Line</th><th scope="col">Google Gemini</th><th scope="col">OpenAI</th></tr></thead>
+            <tbody id="buildBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="buildHint">—</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Cost per request</strong> = (prompt tokens × effective input price + output tokens × output price) ÷ 1,000,000, × 0.5 if Batch is on.</li>
+          <li><strong>OpenAI effective rate:</strong> prompt ≤ 272,000 tokens → Short rate; prompt &gt; 272,000 → Long rate applied to every input token of the request (Long output rate for output tokens).</li>
+          <li><strong>Gemini effective rate:</strong> flat listed rate up to 1M tokens for all six Gemini models. Gemini 3.8 Flash uses the promo rate ($0.75/$3.75) through Dec 31, 2026, or the post-promo rate ($1.50/$7.50) from Jan 1, 2027 when selected.</li>
+          <li><strong>Monthly burn</strong> = cost per request × requests per month. Output includes thinking tokens on Gemini.</li>
+          <li>Excludes context/prompt caching discounts, taxes, grounding/search tools and negotiated pricing. Rates load from <code>data/pricing.json</code> (verified December 19, 2026), updated by the daily pricing check.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How does OpenAI's long-context pricing threshold work?</summary>
+        <div class="faq-body"><p>OpenAI bills short-context rates for requests up to 272,000 input tokens. Once a request is above 272,000 input tokens, the Long rate applies to every token in that request, not just the tokens above the threshold. For example, GPT-6.3 Astra is $8 input / $40 output short and $16 / $60 Long; GPT-6.2 Sol is $2 / $10 short and $4 / $15 Long; GPT-6.1 Terra $1 / $5 to $2 / $7.50; GPT-6 Luna $0.10 / $0.50 to $0.20 / $0.75. Slide the prompt length past 272K to see the jump.</p></div>
+      </details>
+      <details>
+        <summary>How is Google Gemini priced for long prompts?</summary>
+        <div class="faq-body"><p>All listed Gemini models (Carbon, Neon, Helium, Hydrogen, 3.8 Flash and 3.5 Flash-Lite) include a 1M-token context window at their listed per-token rates. There is no long-context surcharge in the rates we verified, so a 900K-token prompt bills at the same per-token price as a 9K-token prompt. Gemini bills every token including thinking tokens as output.</p></div>
+      </details>
+      <details>
+        <summary>What changes for Gemini 3.8 Flash on January 1, 2027?</summary>
+        <div class="faq-body"><p>Gemini 3.8 Flash's promotional rate of $0.75 input / $3.75 output per 1M tokens runs through December 31, 2026. From January 1, 2027 the price doubles to $1.50 / $7.50 per 1M tokens. The calculator's Gemini 3.8 Flash toggle switches between the promo rate and the post-promo rate.</p></div>
+      </details>
+      <details>
+        <summary>Does the Batch toggle apply to both providers?</summary>
+        <div class="faq-body"><p>Yes. Both OpenAI and Google Gemini list a Batch API at 50% of standard input and output prices. The toggle halves the monthly burn for every model in the table.</p></div>
+      </details>
+      <details>
+        <summary>Are Gemini's thinking tokens included in output?</summary>
+        <div class="faq-body"><p>Yes. Google's pricing notes that Gemini output price includes thinking tokens. Enter your expected output tokens plus thinking tokens in the output-per-request field. OpenAI reasoning models' reasoning tokens are also billed as output tokens.</p></div>
+      </details>
+      <details>
+        <summary>Is prompt caching or context caching included?</summary>
+        <div class="faq-body"><p>No. The calculator uses standard uncached rates and does not apply implicit/explicit context caching discounts. Gemini's cached input rates and the upcoming Gemini 4 cache-write change (January 12, 2027: cache writes at 1.25× input) are listed on the <a href="/">Pricing Radar</a> watchlist but not modeled here.</p></div>
+      </details>
+      <details>
+        <summary>Which models are compared?</summary>
+        <div class="faq-body"><p>Six Google Gemini models (Gemini Carbon, Neon, Helium, Hydrogen, 3.8 Flash and 3.5 Flash-Lite) and four OpenAI models (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna). Effective input rates switch to Long rates above 272K for OpenAI; Gemini rates stay flat up to 1M.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. Google and OpenAI links go to their official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect these prices.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Google — <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini Developer API pricing</a></li>
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a> (standard and Long-context rates)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee AI API calculators</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/openai-vs-claude-api">
+        <span class="tag tag-quiet">Tokens</span>
+        <h3>OpenAI vs Claude API Calculator</h3>
+        <p>Prompt-cache hit rate and 50% batch across all 8 OpenAI and Claude models.</p>
+        <span class="go">Open OpenAI vs Claude →</span>
+      </a>
+      <a class="tool-card" href="/deepseek-vs-openai">
+        <span class="tag tag-quiet">Unit cost</span>
+        <h3>DeepSeek vs OpenAI Margin Calculator</h3>
+        <p>API spend per 1,000 active users, cache-hit savings and gross margin at your SaaS price.</p>
+        <span class="go">Open DeepSeek vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/llm-saas-unit-economics">
+        <span class="tag tag-quiet">Unit economics</span>
+        <h3>AI SaaS Per-Seat Margin Calculator</h3>
+        <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
+        <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_gemini_vs_openai_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links: the Google and OpenAI links go to their official pricing pages with <code>rel="noopener"</code>. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of Google and OpenAI and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are USD list prices per 1M tokens from Google's and OpenAI's official pricing pages and exclude taxes, context caching discounts, grounding/search tool fees and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Google or OpenAI. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/openai-vs-claude-api">OpenAI vs Claude</a><a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"google-gemini","name":"Google Gemini API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://ai.google.dev/gemini-api/docs/pricing","source_label":"Gemini Developer API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Paid tier, per 1M tokens (USD); every token is billed including thinking tokens. Free tier is available for most models (free of charge; Google may use data to improve its products). Grounding with Google Search: 5,000 free requests/month shared across Gemini 3 and newer models, then $14 / 1,000 requests (1,500/day cap). Batch API: 50% cost reduction.","models":[{"id":"gemini-4-carbon","name":"Gemini Carbon","role":"Most capable reasoning","input":4.0,"output":20.0,"cached_input":0.2,"context":"1M","notes":"No free tier. Implicit caching only (explicit caching not supported)."},{"id":"gemini-4-neon","name":"Gemini Neon","role":"Frontier","input":3.0,"output":15.0,"cached_input":0.15,"context":"1M","notes":"No free tier. Implicit caching only."},{"id":"gemini-helium","name":"Gemini Helium","role":"High-volume","input":1.5,"output":7.5,"cached_input":0.075,"context":"1M","notes":"Free tier available. Five configurable thinking levels."},{"id":"gemini-4-hydrogen","name":"Gemini Hydrogen","role":"Everyday coding & agents","input":1.5,"output":7.5,"cached_input":0.075,"context":"1M","notes":"Free tier available."},{"id":"gemini-3.8-flash","name":"Gemini 3.8 Flash","role":"Flash","input":0.75,"output":3.75,"cached_input":0.075,"context":"1M","notes":"Promotional rate through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027. Free tier available.","promo_input":0.75,"promo_output":3.75,"promo_until":"2026-12-31","post_promo_input":1.5,"post_promo_output":7.5,"post_promo_from":"2027-01-01"},{"id":"gemini-3.5-flash-lite","name":"Gemini 3.5 Flash-Lite","role":"Low-cost","input":0.3,"output":2.5,"cached_input":0.03,"context":"1M","notes":"Free tier available. Cheapest Gemini text tier. Cache storage $1.00 / 1M tokens/hour."}],"watch":{"url":"https://ai.google.dev/gemini-api/docs/pricing","render":"server","markers":[{"label":"Gemini Carbon: $4.00 in / $20.00 out","pattern":"Gemini Carbon \\{[^}]+\\}.{0,900}?Input price Not available \\$4\\.00 Output price \\(including thinking tokens\\) Not available \\$20\\.00"},{"label":"Gemini Neon: $3.00 in / $15.00 out","pattern":"Gemini Neon \\{[^}]+\\}.{0,900}?Input price Not available \\$3\\.00 Output price \\(including thinking tokens\\) Not available \\$15\\.00"},{"label":"Gemini Helium: $1.50 in / $7.50 out","pattern":"Gemini Helium \\{[^}]+\\}.{0,900}?Input price Free of charge \\$1\\.50 Output price \\(including thinking tokens\\) Free of charge \\$7\\.50"},{"label":"Gemini Hydrogen: $1.50 in / $7.50 out","pattern":"Gemini Hydrogen \\{#gemini-4-hydrogen\\}.{0,900}?Input price Free of charge \\$1\\.50 Output price \\(including thinking tokens\\) Free of charge \\$7\\.50"},{"label":"Gemini 3.8 Flash promo: $0.75 → $1.50 on Jan 1, 2027","pattern":"Gemini 3\\.8 Flash \\{#gemini-3\\.8-flash\\}.{0,700}?Input price Free of charge \\$0\\.75 through December 31, 2026\\. \\$1\\.50 starting January 1, 2027\\."},{"label":"Gemini 3.5 Flash-Lite: $0.30 in / $2.50 out","pattern":"Gemini 3\\.5 Flash-Lite \\{#gemini-3\\.5-flash-lite\\}.{0,700}?Input price Free of charge \\$0\\.30 \\(text / image / video / audio\\) Output price \\(including thinking tokens\\) Free of charge \\$2\\.50"}],"last_fingerprint":"ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_note":"All listed Gemini models include a 1M-token context window at their listed per-token rates."}},{"id":"openai","name":"OpenAI API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://developers.openai.com/api/docs/pricing","source_label":"OpenAI API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Standard tier, short context (requests up to 272,000 input tokens). Above 272K, Long rates apply to all tokens in the request (GPT-6.3 Astra $16 / $60; GPT-6.2 Sol $4 / $15; GPT-6.1 Terra $2 / $7.50; GPT-6 Luna $0.20 / $0.75). Batch API: 50% of Standard. Fast mode: 2× Standard. Regional processing (models released on/after Mar 5, 2026): +10%; Private Inference (alpha): +40%. Background requests on eligible models: −30% (2-hour window) or −40% (8-hour window).","models":[{"id":"gpt-6.3-astra","name":"GPT-6.3 Astra","role":"Flagship","input":8.0,"output":40.0,"cached_input":0.4,"context":"272K short / Long","notes":"Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80","long_input":16.0,"long_output":60.0},{"id":"gpt-6.2-sol","name":"GPT-6.2 Sol","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"272K short / Long","notes":"Short $2 / $10 · Long $4 / $15 · Batch $1 / $5","long_input":4.0,"long_output":15.0},{"id":"gpt-6.1-terra","name":"GPT-6.1 Terra","role":"Workhorse","input":1.0,"output":5.0,"cached_input":0.05,"context":"272K short / Long","notes":"Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50","long_input":2.0,"long_output":7.5},{"id":"gpt-6-luna","name":"GPT-6 Luna","role":"Budget","input":0.1,"output":0.5,"cached_input":0.01,"context":"272K short / Long","notes":"Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25","long_input":0.2,"long_output":0.75}],"watch":{"url":"https://developers.openai.com/api/docs/pricing","render":"server","markers":[{"label":"GPT-6.3 Astra Standard short: $8.00 in / $40.00 out","pattern":"gpt-6\\.3-astra Short \\$8\\.00 Long \\$16\\.00 Short \\$40\\.00 Long \\$60\\.00"},{"label":"GPT-6.2 Sol Standard short: $2.00 in / $10.00 out","pattern":"gpt-6\\.2-sol Short \\$2\\.00 Long \\$4\\.00 Short \\$10\\.00 Long \\$15\\.00"},{"label":"GPT-6.1 Terra Standard short: $1.00 in / $5.00 out","pattern":"gpt-6\\.1-terra Short \\$1\\.00 Long \\$2\\.00 Short \\$5\\.00 Long \\$7\\.50"},{"label":"GPT-6 Luna Standard short: $0.10 in / $0.50 out","pattern":"gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"}],"last_fingerprint":"cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_threshold_tokens":272000,"long_context_rule":"Requests above 272,000 input tokens pay the Long rate on all tokens in the request."}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.calc = function (data, inp) {
+    var gem = data.platforms['google-gemini'], oa = data.platforms.openai;
+    var promptK = SR.clamp(inp.promptK, 0, 2000, 0);
+    var promptTok = promptK * 1000;
+    var reqs = SR.clamp(inp.requests, 0, 1e11, 0);
+    var outTok = SR.clamp(inp.outTokens, 0, 1e7, 0);
+    var batch = inp.batch === true;
+    var batchPct = Number(oa.calc && oa.calc.batch_discount_pct) || 50;
+    var batchMult = batch ? (1 - batchPct / 100) : 1;
+    var threshold = Number(oa.calc && oa.calc.long_context_threshold_tokens) || 272000;
+    var flashMode = inp.gem38 === 'post' ? 'post' : 'promo';
+
+    function priceModel(platformId, platformName, m) {
+      var inRate = Number(m.input), outRate = Number(m.output);
+      var longApplied = false, period = 'standard';
+      if (platformId === 'openai') {
+        if (promptTok > threshold && isFinite(Number(m.long_input)) && isFinite(Number(m.long_output))) {
+          inRate = Number(m.long_input); outRate = Number(m.long_output);
+          longApplied = true; period = 'Long (>272K)';
+        } else {
+          period = 'Short (≤272K)';
+        }
+      } else {
+        if (m.id === 'gemini-3.8-flash' && m.post_promo_input !== undefined && m.post_promo_output !== undefined) {
+          if (flashMode === 'post') { inRate = Number(m.post_promo_input); outRate = Number(m.post_promo_output); period = 'post-promo (from Jan 1, 2027)'; }
+          else { inRate = Number(m.promo_input); outRate = Number(m.promo_output); period = 'promo (through Dec 31, 2026)'; }
+        } else {
+          period = '1M flat context';
+        }
+      }
+      var perReq = (promptTok * inRate + outTok * outRate) / 1e6 * batchMult;
+      return {
+        platformId: platformId, platformName: platformName, id: m.id, name: m.name, role: m.role || '',
+        listInput: Number(m.input), listOutput: Number(m.output),
+        inputRate: inRate, outputRate: outRate, longApplied: longApplied, period: period,
+        costPerRequest: perReq, monthly: perReq * reqs,
+        outputCostPerReq: outTok * outRate / 1e6 * batchMult,
+        inputCostPerReq: promptTok * inRate / 1e6 * batchMult
+      };
+    }
+    var gm = (gem.models || []).map(function (m) { return priceModel('google-gemini', gem.name, m); });
+    var om = (oa.models || []).map(function (m) { return priceModel('openai', oa.name, m); });
+    var all = gm.concat(om).sort(function (a, b) {
+      if (a.monthly !== b.monthly) return a.monthly - b.monthly;
+      return a.name < b.name ? -1 : 1;
+    });
+    function cheapest(list) {
+      var best = null;
+      list.forEach(function (x) { if (best === null || x.monthly < best.monthly) best = x; });
+      return best;
+    }
+    var cheapestGem = cheapest(gm), cheapestOa = cheapest(om);
+    return {
+      promptK: promptK, promptTok: promptTok, reqs: reqs, outTok: outTok, batch: batch, batchMult: batchMult,
+      threshold: threshold, flashMode: flashMode, models: all, geminiModels: gm, openaiModels: om,
+      cheapestGemini: cheapestGem, cheapestOpenAI: cheapestOa, overall: all.length ? all[0] : null
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_geminiVsOpenai = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_gemini_vs_openai_v1';
+  var state = { promptK: 128, requests: 10000, outTokens: 1000, batch: false, gem38: 'promo' };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function provLabel(id) { return id === 'openai' ? 'OpenAI' : 'Gemini'; }
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('promptPill').innerHTML = '<strong>' + SR.fmtInt(r.promptK) + 'K</strong> prompt';
+    $('chartNote').textContent = 'sorted cheapest first · ' + (r.batch ? 'batch −50%' : 'standard (no batch)') + ' · ' + SR.fmtInt(r.reqs) + ' requests/mo';
+
+    if (r.overall) {
+      $('mainBig').textContent = SR.fmtUSD(r.overall.monthly) + '/mo';
+      $('mainSub').textContent = r.overall.name + ' (' + provLabel(r.overall.platformId) + ') at ' + SR.fmtInt(r.promptK) + 'K prompt + ' + SR.fmtInt(r.outTok) + ' output tokens × ' + SR.fmtInt(r.reqs) + ' requests · ' + SR.fmtUSD(r.overall.costPerRequest) + '/request';
+      $('mainTag').textContent = 'Lowest · ' + r.overall.name;
+    }
+    if (r.cheapestGemini) {
+      $('ggBig').textContent = SR.fmtUSD(r.cheapestGemini.monthly) + '/mo';
+      $('ggSub').textContent = r.cheapestGemini.name + ' — ' + SR.fmtUSD(r.cheapestGemini.inputRate) + ' in / ' + SR.fmtUSD(r.cheapestGemini.outputRate) + ' out per 1M · ' + SR.fmtUSD(r.cheapestGemini.costPerRequest) + '/request';
+      $('ggTag').textContent = 'Gemini · ' + r.cheapestGemini.period;
+    }
+    if (r.cheapestOpenAI) {
+      $('oaBig').textContent = SR.fmtUSD(r.cheapestOpenAI.monthly) + '/mo';
+      $('oaSub').textContent = r.cheapestOpenAI.name + ' — ' + SR.fmtUSD(r.cheapestOpenAI.inputRate) + ' in / ' + SR.fmtUSD(r.cheapestOpenAI.outputRate) + ' out per 1M · ' + SR.fmtUSD(r.cheapestOpenAI.costPerRequest) + '/request';
+      $('oaTag').textContent = 'OpenAI · ' + r.cheapestOpenAI.period;
+    }
+
+    /* threshold callout */
+    if (r.promptTok > r.threshold) {
+      $('thresholdCallout').innerHTML = '<strong>Above 272K: Long rate applies to ALL tokens.</strong> At ' + SR.fmtInt(r.promptK) + 'K tokens, OpenAI\'s GPT-6.3 Astra bills $16 in / $60 out per 1M (vs $8 / $40 short); GPT-6.2 Sol $4 / $15 (vs $2 / $10); GPT-6.1 Terra $2 / $7.50 (vs $1 / $5); GPT-6 Luna $0.20 / $0.75 (vs $0.10 / $0.50). Gemini models keep their flat 1M-context rates.';
+    } else {
+      $('thresholdCallout').innerHTML = '<strong>At ' + SR.fmtInt(r.promptK) + 'K tokens: OpenAI Short rates.</strong> Cross 272,000 input tokens and OpenAI switches every token in the request to its Long rate (GPT-6.3 Astra $8 → $16 in, $40 → $60 out). Gemini models stay at flat 1M-context rates the whole way.';
+    }
+
+    /* chart */
+    var max = r.models.length ? r.models[r.models.length - 1].monthly : 1;
+    if (!(max > 0)) max = 1;
+    var html = '';
+    r.models.forEach(function (m, i) {
+      var pct = Math.max(1.5, Math.min(100, (m.monthly / max) * 100));
+      var isBest = i === 0;
+      var isCheapProv = (m.platformId === 'google-gemini' && r.cheapestGemini && m.id === r.cheapestGemini.id) || (m.platformId === 'openai' && r.cheapestOpenAI && m.id === r.cheapestOpenAI.id);
+      html += '<div class="bar-row' + (isBest ? ' is-best' : '') + '">';
+      html += '<div class="bar-head"><span class="bar-name">' + SR.escapeHtml(m.name) + ' <span class="prov">' + provLabel(m.platformId) + '</span>' + (isBest ? ' <span class="tag tag-best">Lowest</span>' : (isCheapProv ? ' <span class="tag tag-quiet">Cheapest ' + provLabel(m.platformId) + '</span>' : '')) + (m.longApplied ? ' <span class="tag tag-warn">Long rate</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(m.monthly) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtUSD(m.inputRate) + ' in / ' + SR.fmtUSD(m.outputRate) + ' out per 1M · ' + SR.fmtUSD(m.costPerRequest) + '/request · ' + SR.escapeHtml(m.period) + '</div>';
+      html += '</div>';
+    });
+    $('chart').innerHTML = html;
+    $('chartHint').textContent = 'Monthly burn = ' + SR.fmtInt(r.reqs) + ' requests × (' + SR.fmtInt(r.promptTok) + ' prompt tokens × input rate + ' + SR.fmtInt(r.outTok) + ' output tokens × output rate) ÷ 1M' + (r.batch ? ' × 0.5 batch' : '') + '.';
+    $('tableNote').textContent = SR.fmtInt(r.promptK) + 'K prompt · ' + SR.fmtInt(r.reqs) + ' req/mo · ' + SR.fmtInt(r.outTok) + ' out/req';
+
+    /* models table */
+    $('modelsBody').innerHTML = r.models.map(function (m, i) {
+      return '<tr' + (i === 0 ? ' class="is-best"' : '') + '><td data-label="Model"><span class="nm">' + SR.escapeHtml(m.name) + ' <span class="role">' + provLabel(m.platformId) + '</span></span><div class="cell-sub">' + SR.escapeHtml(m.role) + '</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">' + SR.fmtUSD(m.inputRate) + ' / ' + SR.fmtUSD(m.outputRate) + '</span><div class="cell-sub">list ' + SR.fmtUSD(m.listInput) + ' / ' + SR.fmtUSD(m.listOutput) + '</div></td><td data-label="Cost per request"><span class="num-cell">' + SR.fmtUSD(m.costPerRequest) + '</span></td><td data-label="Monthly burn"><span class="num-cell">' + SR.fmtUSD(m.monthly) + '</span></td><td data-label="Rate applied"><span class="num-cell">' + SR.escapeHtml(m.period) + '</span></td></tr>';
+    }).join('');
+
+    /* build-up */
+    var a = r.cheapestGemini, b = r.cheapestOpenAI;
+    if (a && b) {
+      $('buildNote').textContent = a.name + ' vs ' + b.name;
+      var rows = [
+        ['Model', SR.escapeHtml(a.name), SR.escapeHtml(b.name)],
+        ['Effective input / 1M', SR.fmtUSD(a.inputRate), SR.fmtUSD(b.inputRate)],
+        ['Effective output / 1M', SR.fmtUSD(a.outputRate), SR.fmtUSD(b.outputRate)],
+        ['Rate applied', SR.escapeHtml(a.period), SR.escapeHtml(b.period)],
+        ['Prompt tokens / request', SR.fmtInt(r.promptTok), SR.fmtInt(r.promptTok)],
+        ['Output tokens / request', SR.fmtInt(r.outTok), SR.fmtInt(r.outTok)],
+        ['Input cost / request', SR.fmtUSD(a.inputCostPerReq), SR.fmtUSD(b.inputCostPerReq)],
+        ['Output cost / request', SR.fmtUSD(a.outputCostPerReq), SR.fmtUSD(b.outputCostPerReq)],
+        ['Cost per request', SR.fmtUSD(a.costPerRequest), SR.fmtUSD(b.costPerRequest)],
+        ['Requests / month', SR.fmtInt(r.reqs), SR.fmtInt(r.reqs)],
+        ['Monthly burn', SR.fmtUSD(a.monthly), SR.fmtUSD(b.monthly)]
+      ];
+      $('buildBody').innerHTML = rows.map(function (row, i) {
+        return '<tr' + (i === rows.length - 1 ? ' class="is-total"' : '') + '><td data-label="Line"><span class="nm">' + row[0] + '</span></td><td data-label="Google Gemini"><span class="num-cell">' + row[1] + '</span></td><td data-label="OpenAI"><span class="num-cell">' + row[2] + '</span></td></tr>';
+      }).join('');
+      var diff = Math.abs(a.monthly - b.monthly);
+      $('buildHint').innerHTML = (a.monthly <= b.monthly ? 'Gemini' : 'OpenAI') + ' is cheaper by <strong>' + SR.fmtUSD(diff) + '/mo</strong> (' + SR.fmtUSD(diff * 12) + '/yr) at this prompt length. ' + (state.batch ? 'Batch −50% applied to both.' : 'Batch not applied.') + ' Gemini 3.8 Flash priced at ' + (state.gem38 === 'post' ? 'post-promo rates (from Jan 1, 2027)' : 'promo rates (through Dec 31, 2026)') + '.';
+    }
+  }
+
+  function boot() {
+    SR.loadPricing(['google-gemini', 'openai']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms['google-gemini'] || !res.data.platforms.openai) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'promptK', num: 'promptNum', range: 'promptRange', min: 32, max: 1000, step: 4, int: true, def: 128 },
+        { key: 'requests', num: 'reqNum', range: 'reqRange', min: 0, max: 10000000, int: true, log: true, def: 10000 },
+        { key: 'outTokens', num: 'outNum', range: 'outRange', min: 0, max: 100000, step: 100, int: true, def: 1000 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved) {
+        if (typeof saved.batch === 'boolean') state.batch = saved.batch;
+        if (saved.gem38 === 'post' || saved.gem38 === 'promo') state.gem38 = saved.gem38;
+      }
+      $('batchChk').checked = state.batch;
+      SR.setSeg('flash', state.gem38);
+      wire.sync();
+
+      $('batchChk').addEventListener('change', function () { state.batch = $('batchChk').checked; SR.saveState(STORAGE, state); render(); });
+      SR.bindSeg('flash', function (v) { state.gem38 = v; SR.setSeg('flash', v); SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          chat32: { promptK: 32, requests: 100000, outTokens: 1000, batch: false, gem38: 'promo' },
+          doc272: { promptK: 272, requests: 10000, outTokens: 2000, batch: false, gem38: 'promo' },
+          code1m: { promptK: 1000, requests: 2000, outTokens: 4000, batch: false, gem38: 'post' }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.promptK = pk.promptK; state.requests = pk.requests; state.outTokens = pk.outTokens;
+        state.batch = pk.batch; state.gem38 = pk.gem38;
+        $('batchChk').checked = state.batch; SR.setSeg('flash', state.gem38);
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -62,7 +62,9 @@
           "output": 40.0,
           "cached_input": 0.4,
           "context": "272K short / Long",
-          "notes": "Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80"
+          "notes": "Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80",
+          "long_input": 16.0,
+          "long_output": 60.0
         },
         {
           "id": "gpt-6.2-sol",
@@ -72,7 +74,9 @@
           "output": 10.0,
           "cached_input": 0.1,
           "context": "272K short / Long",
-          "notes": "Short $2 / $10 · Long $4 / $15 · Batch $1 / $5"
+          "notes": "Short $2 / $10 · Long $4 / $15 · Batch $1 / $5",
+          "long_input": 4.0,
+          "long_output": 15.0
         },
         {
           "id": "gpt-6.1-terra",
@@ -82,7 +86,9 @@
           "output": 5.0,
           "cached_input": 0.05,
           "context": "272K short / Long",
-          "notes": "Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50"
+          "notes": "Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50",
+          "long_input": 2.0,
+          "long_output": 7.5
         },
         {
           "id": "gpt-6-luna",
@@ -92,7 +98,9 @@
           "output": 0.5,
           "cached_input": 0.01,
           "context": "272K short / Long",
-          "notes": "Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25"
+          "notes": "Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25",
+          "long_input": 0.2,
+          "long_output": 0.75
         }
       ],
       "watch": {
@@ -124,6 +132,11 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
+      },
+      "calc": {
+        "batch_discount_pct": 50,
+        "long_context_threshold_tokens": 272000,
+        "long_context_rule": "Requests above 272,000 input tokens pay the Long rate on all tokens in the request."
       }
     },
     {
@@ -177,7 +190,11 @@
           "output": 0.5,
           "cached_input": 0.01,
           "context": "—",
-          "notes": "Prompts ≤100K tokens: $0.10 / $0.50 (hits $0.01). Prompts >100K: $0.50 / $2.50 (hits $0.05). Batch $0.05 / $0.25 (≤100K)."
+          "notes": "Prompts ≤100K tokens: $0.10 / $0.50 (hits $0.01). Prompts >100K: $0.50 / $2.50 (hits $0.05). Batch $0.05 / $0.25 (≤100K).",
+          "long_threshold_tokens": 100000,
+          "long_input": 0.5,
+          "long_output": 2.5,
+          "long_cached_input": 0.05
         }
       ],
       "watch": {
@@ -209,6 +226,12 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
+      },
+      "calc": {
+        "batch_discount_pct": 50,
+        "cache_write_5m_multiplier": 1.25,
+        "cache_write_1h_multiplier": 2.0,
+        "cache_note": "Cache reads bill at each model's cached_input price; 5-minute cache writes bill at 1.25x input."
       }
     },
     {
@@ -272,7 +295,13 @@
           "output": 3.75,
           "cached_input": 0.075,
           "context": "1M",
-          "notes": "Promotional rate through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027. Free tier available."
+          "notes": "Promotional rate through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027. Free tier available.",
+          "promo_input": 0.75,
+          "promo_output": 3.75,
+          "promo_until": "2026-12-31",
+          "post_promo_input": 1.5,
+          "post_promo_output": 7.5,
+          "post_promo_from": "2027-01-01"
         },
         {
           "id": "gemini-3.5-flash-lite",
@@ -322,6 +351,10 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
+      },
+      "calc": {
+        "batch_discount_pct": 50,
+        "long_context_note": "All listed Gemini models include a 1M-token context window at their listed per-token rates."
       }
     },
     {
@@ -432,6 +465,11 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
+      },
+      "calc": {
+        "off_peak_multiplier": 0.5,
+        "peak_hours_utc": "01:00-04:00 and 06:00-10:00 UTC, Monday-Friday (excluding Chinese public holidays)",
+        "off_peak_rule": "All other hours, including weekends and Chinese public holidays, are off-peak at half the peak price."
       }
     },
     {
@@ -1180,7 +1218,8 @@
           "annual": 0,
           "price_unit": "per month",
           "included": "50K workload units/month · 500 AI credits/month · API connector · development version only",
-          "notes": ""
+          "notes": "",
+          "wu_included": 50000
         },
         {
           "name": "Starter",
@@ -1188,7 +1227,8 @@
           "annual": 32,
           "price_unit": "per month",
           "included": "175K WU/month · 1,000 AI credits/month · live website + custom domain · 2 days of server logs",
-          "notes": ""
+          "notes": "",
+          "wu_included": 175000
         },
         {
           "name": "Growth",
@@ -1196,7 +1236,8 @@
           "annual": 119,
           "price_unit": "per month",
           "included": "250K WU/month · 2,000 AI credits/month · 2 app editors · 14 days of server logs · two-factor auth",
-          "notes": ""
+          "notes": "",
+          "wu_included": 250000
         },
         {
           "name": "Team",
@@ -1204,7 +1245,8 @@
           "annual": 349,
           "price_unit": "per month",
           "included": "500K WU/month · 4,000 AI credits/month · 5 app editors · 25 custom branches · sub apps · scheduled deployments",
-          "notes": ""
+          "notes": "",
+          "wu_included": 500000
         },
         {
           "name": "Enterprise",
@@ -1212,7 +1254,8 @@
           "annual": null,
           "price_unit": "custom",
           "included": "Unlimited AI credits · dedicated support · SSO · SOC2 report · custom workload units · choice of hosting location",
-          "notes": ""
+          "notes": "",
+          "wu_included": null
         }
       ],
       "watch": {
@@ -1231,6 +1274,20 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "manual",
         "http": 200
+      },
+      "calc": {
+        "wu_overage_per_1000": 0.3,
+        "wu_overage_source": "https://manual.bubble.io/account-and-marketplace/account-and-billing/pricing-plans/pricing-faq",
+        "wu_weights": {
+          "page_load": 0.15,
+          "db_search_base": 0.3,
+          "db_search_per_record": 0.015,
+          "db_write": 0.5,
+          "workflow_action": 0.6,
+          "external_api_call": 0.1,
+          "scheduled_job": 0.6
+        },
+        "wu_weights_note": "Default per-activity WU weights are Bubble's published workload activity costs (entry costs); real consumption also depends on records returned, characters and app design, so adjust them to match your app's workload tab."
       }
     },
     {
@@ -1252,7 +1309,13 @@
           "annual": 0,
           "price_unit": "per seat / month",
           "included": "1,000 records/base · up to 5 editors · 100 automation runs/month · 1 GB attachments/base · 500 AI credits/editor/month",
-          "notes": ""
+          "notes": "",
+          "caps": {
+            "max_editors": 5,
+            "records_per_base": 1000,
+            "storage_gb": 1,
+            "automation_runs_month": 100
+          }
         },
         {
           "name": "Team",
@@ -1260,7 +1323,13 @@
           "annual": 20,
           "price_unit": "per seat / month (annual $20)",
           "included": "50,000 records/base · 25,000 automation runs/month · 20 GB attachments/base · 15,000 AI credits/paid user/month",
-          "notes": ""
+          "notes": "",
+          "caps": {
+            "max_editors": null,
+            "records_per_base": 50000,
+            "storage_gb": 20,
+            "automation_runs_month": 25000
+          }
         },
         {
           "name": "Business",
@@ -1268,7 +1337,13 @@
           "annual": 45,
           "price_unit": "per seat / month (annual $45)",
           "included": "125,000 records/base · 100,000 automation runs/month · 100 GB attachments/base · 20,000 AI credits/paid user/month · SSO · admin panel",
-          "notes": ""
+          "notes": "",
+          "caps": {
+            "max_editors": null,
+            "records_per_base": 125000,
+            "storage_gb": 100,
+            "automation_runs_month": 100000
+          }
         },
         {
           "name": "Enterprise Scale",
@@ -1276,7 +1351,13 @@
           "annual": null,
           "price_unit": "custom",
           "included": "500,000 records/base · 500,000 automation runs/month · 1,000 GB attachments/base · HyperDB · audit logs & DLP",
-          "notes": ""
+          "notes": "",
+          "caps": {
+            "max_editors": null,
+            "records_per_base": 500000,
+            "storage_gb": 1000,
+            "automation_runs_month": 500000
+          }
         }
       ],
       "watch": {
@@ -1369,6 +1450,27 @@
         "at": "2026-12-19T23:03:41Z",
         "status": "verified",
         "http": 200
+      },
+      "calc": {
+        "pro": {
+          "base": 25,
+          "mau_included": 100000,
+          "mau_overage_per_mau": 0.00325,
+          "disk_included_gb": 8,
+          "disk_overage_per_gb": 0.125,
+          "egress_included_gb": 250,
+          "egress_overage_per_gb": 0.09,
+          "file_storage_gb": 100,
+          "compute_credit": 10
+        },
+        "free": {
+          "db_gb": 0.5,
+          "mau_included": 50000,
+          "egress_gb": 5,
+          "file_storage_gb": 1
+        },
+        "team_base": 599,
+        "team_note": "Team includes everything in Pro plus SSO, SOC 2 & ISO 27001, 14-day backups, 28-day logs and priority support."
       }
     }
   ],

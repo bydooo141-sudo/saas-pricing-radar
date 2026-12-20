@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>DeepSeek vs OpenAI API Cost &amp; Margin Calculator (Dec 2026) — StackFee</title>
+<meta name="description" content="Free DeepSeek vs OpenAI API unit-cost calculator: active users, requests per day, tokens per request, cache hit rate and DeepSeek off-peak share → API spend per 1,000 users, cache-hit savings and gross margin at your SaaS price. Verified Dec 2026 rates.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/deepseek-vs-openai">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/deepseek-vs-openai">
+<meta property="og:title" content="DeepSeek vs OpenAI API Unit Cost &amp; Margin Calculator">
+<meta property="og:description" content="See API spend per 1,000 active users, cache-hit savings and gross margin at your target SaaS price for DeepSeek vs OpenAI models.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek vs OpenAI API Cost &amp; Margin Calculator — StackFee">
+<meta name="twitter:description" content="API spend per 1,000 active users, DeepSeek off-peak and cache savings, gross margin at your SaaS price.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"DeepSeek vs OpenAI API Unit Cost & Margin Calculator","url":"https://saas-pricing-radar.vercel.app/deepseek-vs-openai","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate monthly DeepSeek and OpenAI API spend from active users, requests per day, input/output tokens, cache hit rate and DeepSeek off-peak share, then see spend per 1,000 active users, cache-hit savings and gross margin at a target SaaS price.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"DeepSeek vs OpenAI API Cost & Margin Calculator","item":"https://saas-pricing-radar.vercel.app/deepseek-vs-openai"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is API spend per 1,000 active users calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly requests = active users × requests per user per day × 30.4 days. Input millions = requests × average input tokens ÷ 1,000,000, and output millions = requests × average output tokens ÷ 1,000,000. Input cost applies the cache hit rate (cache reads at the cached-input price, the rest at standard input), output is billed at the output price, and DeepSeek's off-peak share gets 50% off. Monthly spend ÷ active users × 1,000 gives the spend per 1,000 active users."}},{"@type":"Question","name":"How does DeepSeek's off-peak pricing work?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek bills by time of day: peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays. All other hours — including weekends and Chinese public holidays — are off-peak at half the peak price. The calculator's off-peak share slider is the estimated share of requests that run in off-peak hours; that share is discounted 50%."}},{"@type":"Question","name":"How cheap are DeepSeek cache hits?","acceptedAnswer":{"@type":"Answer","text":"DeepSeek V4.1 Flash cache hits cost $0.006 per 1M tokens (peak) vs $0.30 standard input — a 98% discount; V4 Pro hits cost $0.044 vs $1.32 input. Off-peak halves those as well. Cache-hit savings in the calculator = input millions × hit rate × (input price − cached-input price), adjusted for off-peak."}},{"@type":"Question","name":"What is the gross margin shown and what does it exclude?","acceptedAnswer":{"@type":"Answer","text":"Gross margin = (price per active user − API cost per active user) ÷ price per active user. It covers only model API spend. It excludes payment processing fees (see the LLM SaaS unit economics calculator), hosting, vector database, support, free-tier users who pay nothing, and taxes."}},{"@type":"Question","name":"Is OpenAI always more expensive than DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"No. It depends on the models you choose and your usage pattern. OpenAI's budget model GPT-6 Luna lists $0.10 input / $0.50 output per 1M, which is cheaper per uncached token than DeepSeek V4.1 Flash at peak ($0.30 / $1.20), while DeepSeek's cache hits ($0.006 vs $0.01) and 50% off-peak discount can make it cheaper for cache-heavy or off-peak workloads. Pick the models and inputs that match your app to see the actual comparison."}},{"@type":"Question","name":"Does OpenAI offer time-of-day discounts like DeepSeek?","acceptedAnswer":{"@type":"Answer","text":"No. OpenAI's standard API rates do not change by time of day. It offers a 50% Batch API discount for asynchronous jobs, but this calculator shows standard synchronous rates for OpenAI and only applies DeepSeek's off-peak discount."}},{"@type":"Question","name":"Are long-context rates included?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator assumes short prompts below each model's long-context threshold (272,000 input tokens for OpenAI; DeepSeek's listed rates are flat across its 1M context). Taxes and server-side tools are excluded."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. DeepSeek and OpenAI links go to their official pricing pages with rel=noopener. Other StackFee pages contain one Make affiliate link (rel=sponsored); commissions never affect these prices."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai" aria-current="page">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>DeepSeek vs OpenAI API: Unit Cost &amp; Gross Margin Calculator</h1>
+    <p class="lede">Enter your active users, usage per user and target subscription price to see what DeepSeek and OpenAI cost per 1,000 active users — including DeepSeek's cache hits and off-peak discount — and the gross margin each leaves you at your price. <span class="quiet">Peak list prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The DeepSeek and OpenAI links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your app usage</h2>
+        <span class="total-pill" id="userPill"><strong>1,000</strong> users</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="usersNum">Active users per month</label>
+          <div class="num-wrap"><input id="usersNum" type="number" inputmode="numeric" min="0" max="1000000" step="50" value="1000" aria-label="Active users per month"><span class="suffix">users</span></div>
+        </div>
+        <input id="usersRange" type="range" min="0" max="100" step="1" value="50" aria-label="Active users slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="rpdNum">Requests per user per day</label>
+          <div class="num-wrap"><input id="rpdNum" type="number" inputmode="decimal" min="0" max="1000" step="1" value="8" aria-label="Requests per user per day"><span class="suffix">/day</span></div>
+        </div>
+        <input id="rpdRange" type="range" min="0" max="200" step="1" value="8" aria-label="Requests per user per day slider">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <p class="mini-label">Avg input tokens / request</p>
+          <div class="num-wrap mini"><input id="inTokNum" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="1500" aria-label="Average input tokens per request"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">Avg output tokens / request</p>
+          <div class="num-wrap mini"><input id="outTokNum" type="number" inputmode="numeric" min="0" max="1000000" step="50" value="400" aria-label="Average output tokens per request"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <p class="mini-label">Cache hit rate</p>
+          <div class="num-wrap mini"><input id="hitNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="40" aria-label="Cache hit rate percent"><span class="suffix">%</span></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">DeepSeek off-peak share</p>
+          <div class="num-wrap mini"><input id="offNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="30" aria-label="DeepSeek off-peak share percent"><span class="suffix">%</span></div>
+        </div>
+      </div>
+      <p class="hint">Off-peak = all hours outside 01:00–04:00 and 06:00–10:00 UTC Mon–Fri (weekends and Chinese holidays included). Off-peak bills at 50% off; this share is discounted accordingly.</p>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="priceNum">Target SaaS price per user</label>
+          <div class="num-wrap"><span class="aff">$</span><input id="priceNum" type="number" inputmode="decimal" min="0" max="10000" step="1" value="9" aria-label="Target SaaS price per active user per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="priceRange" type="range" min="0" max="200" step="1" value="9" aria-label="Target SaaS price per user slider">
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="dsSel">DeepSeek model</label></div>
+        <select id="dsSel" class="sel" aria-label="DeepSeek model"></select>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="oaSel">OpenAI model</label></div>
+        <select id="oaSel" class="sel" aria-label="OpenAI model"></select>
+      </div>
+
+      <p class="hint">30.4 days per month. Standard synchronous rates, short context. OpenAI Batch (−50%) is not applied.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap" id="mainCap">API spend per 1,000 active users</div>
+          <div class="big"><span id="mainBig">—</span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cost per active user</div>
+          <div class="big"><span id="perUserBig">—</span></div>
+          <div class="sub" id="perUserSub">—</div>
+          <div><span class="tag tag-quiet" id="perUserTag">per month</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap" id="marginCap">Gross margin at your price</div>
+          <div class="big"><span id="marginBig">—</span></div>
+          <div class="sub" id="marginSub">—</div>
+          <div><span class="tag tag-quiet" id="marginTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly API spend — selected models</h2>
+          <span class="card-note" id="chartNote">lower is cheaper</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Breakdown — DeepSeek vs OpenAI</h2>
+          <span class="card-note" id="modelNote">—</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Metric</th><th scope="col">DeepSeek</th><th scope="col">OpenAI</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="allTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="allTitle">All DeepSeek &amp; OpenAI models at this volume</h2>
+          <span class="card-note">before payment and hosting costs</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Model</th><th scope="col">In / Out per 1M</th><th scope="col">Monthly spend</th><th scope="col">Per 1,000 users</th><th scope="col">Margin at your price</th></tr></thead>
+            <tbody id="allBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Sorted by monthly spend. DeepSeek rows include the off-peak share discount; cache hit rate applies to input on both providers.</p>
+      </section>
+
+      <section class="card" aria-labelledby="sensTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="sensTitle">Gross margin at other subscription prices</h2>
+          <span class="card-note">selected models</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Price / user / mo</th><th scope="col">DeepSeek margin</th><th scope="col">OpenAI margin</th><th scope="col">DeepSeek gross profit</th><th scope="col">OpenAI gross profit</th></tr></thead>
+            <tbody id="sensBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Gross margin = (price − API cost per user) ÷ price. Excludes Stripe fees, hosting, free users and taxes.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Monthly requests</strong> = active users × requests per user per day × 30.4. <strong>Input M tokens</strong> = requests × average input tokens ÷ 1,000,000; same for output.</li>
+          <li><strong>Input cost</strong> = input M × [ (1 − hit rate) × input price + hit rate × cached-input price ]. Output cost = output M × output price. DeepSeek's whole bill is then multiplied by (1 − off-peak share × 50%).</li>
+          <li><strong>Cache-hit savings</strong> = input M × hit rate × (input price − cached-input price), after the off-peak factor for DeepSeek.</li>
+          <li><strong>Cost per active user</strong> = monthly spend ÷ active users. <strong>Per 1,000 users</strong> = per-user cost × 1,000.</li>
+          <li><strong>Gross margin</strong> = (target price − API cost per user) ÷ target price. Gross profit = users × price − monthly API spend. Excludes payment fees, hosting, free-tier users and taxes.</li>
+          <li><strong>DeepSeek rates</strong> are peak rates (01:00–04:00 and 06:00–10:00 UTC Mon–Fri); off-peak is half price. <strong>OpenAI rates</strong> are standard short-context (≤272K input). Data comes from <code>data/pricing.json</code>, updated by the daily pricing check.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How is API spend per 1,000 active users calculated?</summary>
+        <div class="faq-body"><p>Monthly requests = active users × requests per user per day × 30.4 days. Input millions = requests × average input tokens ÷ 1,000,000, and output millions = requests × average output tokens ÷ 1,000,000. Input cost applies the cache hit rate (cache reads at the cached-input price, the rest at standard input), output is billed at the output price, and DeepSeek's off-peak share gets 50% off. Monthly spend ÷ active users × 1,000 gives the spend per 1,000 active users.</p></div>
+      </details>
+      <details>
+        <summary>How does DeepSeek's off-peak pricing work?</summary>
+        <div class="faq-body"><p>DeepSeek bills by time of day: peak hours are 01:00–04:00 and 06:00–10:00 UTC, Monday to Friday, excluding Chinese public holidays. All other hours — including weekends and Chinese public holidays — are off-peak at half the peak price. The calculator's off-peak share slider is the estimated share of requests that run in off-peak hours; that share is discounted 50%.</p></div>
+      </details>
+      <details>
+        <summary>How cheap are DeepSeek cache hits?</summary>
+        <div class="faq-body"><p>DeepSeek V4.1 Flash cache hits cost $0.006 per 1M tokens (peak) vs $0.30 standard input — a 98% discount; V4 Pro hits cost $0.044 vs $1.32 input. Off-peak halves those as well. Cache-hit savings in the calculator = input millions × hit rate × (input price − cached-input price), adjusted for off-peak.</p></div>
+      </details>
+      <details>
+        <summary>What is the gross margin shown and what does it exclude?</summary>
+        <div class="faq-body"><p>Gross margin = (price per active user − API cost per active user) ÷ price per active user. It covers only model API spend. It excludes payment processing fees (see the <a href="/llm-saas-unit-economics">LLM SaaS unit economics calculator</a>), hosting, vector database, support, free-tier users who pay nothing, and taxes.</p></div>
+      </details>
+      <details>
+        <summary>Is OpenAI always more expensive than DeepSeek?</summary>
+        <div class="faq-body"><p>No. It depends on the models you choose and your usage pattern. OpenAI's budget model GPT-6 Luna lists $0.10 input / $0.50 output per 1M, which is cheaper per uncached token than DeepSeek V4.1 Flash at peak ($0.30 / $1.20), while DeepSeek's cache hits ($0.006 vs $0.01) and 50% off-peak discount can make it cheaper for cache-heavy or off-peak workloads. Pick the models and inputs that match your app to see the actual comparison.</p></div>
+      </details>
+      <details>
+        <summary>Does OpenAI offer time-of-day discounts like DeepSeek?</summary>
+        <div class="faq-body"><p>No. OpenAI's standard API rates do not change by time of day. It offers a 50% Batch API discount for asynchronous jobs, but this calculator shows standard synchronous rates for OpenAI and only applies DeepSeek's off-peak discount.</p></div>
+      </details>
+      <details>
+        <summary>Are long-context rates included?</summary>
+        <div class="faq-body"><p>No. The calculator assumes short prompts below each model's long-context threshold (272,000 input tokens for OpenAI; DeepSeek's listed rates are flat across its 1M context). Taxes and server-side tools are excluded.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. DeepSeek and OpenAI links go to their official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect these prices.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>DeepSeek — <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">API models &amp; pricing</a> (peak / off-peak table, cache-hit rates)</li>
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a> (standard short-context rates, cached input)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee AI API calculators</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/openai-vs-claude-api">
+        <span class="tag tag-quiet">Tokens</span>
+        <h3>OpenAI vs Claude API Calculator</h3>
+        <p>Prompt cache hit rate and 50% batch discount across all 8 OpenAI and Claude models.</p>
+        <span class="go">Open OpenAI vs Claude →</span>
+      </a>
+      <a class="tool-card" href="/llm-saas-unit-economics">
+        <span class="tag tag-quiet">Unit economics</span>
+        <h3>AI SaaS Per-Seat Margin Calculator</h3>
+        <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
+        <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_deepseek_vs_openai_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links: the DeepSeek and OpenAI links go to their official pricing pages with <code>rel="noopener"</code>. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of DeepSeek and OpenAI and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are USD list prices per 1M tokens from DeepSeek's and OpenAI's official pricing pages and exclude taxes, batch discounts, long-context surcharges and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by DeepSeek or OpenAI. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/openai-vs-claude-api">OpenAI vs Claude</a><a href="/llm-saas-unit-economics">LLM SaaS Margin</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"deepseek","name":"DeepSeek API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens (peak rates)","verified_date":"2026-12-19","source_url":"https://api-docs.deepseek.com/quick_start/pricing","source_label":"DeepSeek API models & pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Time-of-day pricing: PEAK hours are 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, excluding Chinese public holidays; all other hours (including weekends and holidays) are OFF-PEAK at half the peak price. Prices below are the PEAK (standard) rates. Context 1M tokens; max output 384K. Prices are per 1M tokens of the named model.","models":[{"id":"deepseek-flash","name":"DeepSeek V4.1 Flash","role":"Fast / cheap","input":0.3,"output":1.2,"cached_input":0.006,"context":"1M","notes":"Peak $0.30 / $1.20 · Off-peak $0.15 / $0.60 · Cache hit $0.006 peak / $0.003 off-peak"},{"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","role":"Pro","input":1.32,"output":3.96,"cached_input":0.044,"context":"1M","notes":"Peak $1.32 / $3.96 · Off-peak $0.66 / $1.98 · Cache hit $0.044 peak / $0.022 off-peak"}],"watch":{"url":"https://api-docs.deepseek.com/quick_start/pricing","render":"server","markers":[{"label":"DeepSeek Flash / V4 Pro peak & off-peak table","pattern":"1M INPUT TOKENS \\(CACHE MISS\\) OFF-PEAK \\$0\\.15 \\$0\\.66 PEAK \\$0\\.3 \\$1\\.32 1M OUTPUT TOKENS OFF-PEAK \\$0\\.6 \\$1\\.98 PEAK \\$1\\.2 \\$3\\.96"}],"last_fingerprint":"c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"off_peak_multiplier":0.5,"peak_hours_utc":"01:00-04:00 and 06:00-10:00 UTC, Monday-Friday (excluding Chinese public holidays)","off_peak_rule":"All other hours, including weekends and Chinese public holidays, are off-peak at half the peak price."}},{"id":"openai","name":"OpenAI API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://developers.openai.com/api/docs/pricing","source_label":"OpenAI API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Standard tier, short context (requests up to 272,000 input tokens). Above 272K, Long rates apply to all tokens in the request (GPT-6.3 Astra $16 / $60; GPT-6.2 Sol $4 / $15; GPT-6.1 Terra $2 / $7.50; GPT-6 Luna $0.20 / $0.75). Batch API: 50% of Standard. Fast mode: 2× Standard. Regional processing (models released on/after Mar 5, 2026): +10%; Private Inference (alpha): +40%. Background requests on eligible models: −30% (2-hour window) or −40% (8-hour window).","models":[{"id":"gpt-6.3-astra","name":"GPT-6.3 Astra","role":"Flagship","input":8.0,"output":40.0,"cached_input":0.4,"context":"272K short / Long","notes":"Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80","long_input":16.0,"long_output":60.0},{"id":"gpt-6.2-sol","name":"GPT-6.2 Sol","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"272K short / Long","notes":"Short $2 / $10 · Long $4 / $15 · Batch $1 / $5","long_input":4.0,"long_output":15.0},{"id":"gpt-6.1-terra","name":"GPT-6.1 Terra","role":"Workhorse","input":1.0,"output":5.0,"cached_input":0.05,"context":"272K short / Long","notes":"Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50","long_input":2.0,"long_output":7.5},{"id":"gpt-6-luna","name":"GPT-6 Luna","role":"Budget","input":0.1,"output":0.5,"cached_input":0.01,"context":"272K short / Long","notes":"Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25","long_input":0.2,"long_output":0.75}],"watch":{"url":"https://developers.openai.com/api/docs/pricing","render":"server","markers":[{"label":"GPT-6.3 Astra Standard short: $8.00 in / $40.00 out","pattern":"gpt-6\\.3-astra Short \\$8\\.00 Long \\$16\\.00 Short \\$40\\.00 Long \\$60\\.00"},{"label":"GPT-6.2 Sol Standard short: $2.00 in / $10.00 out","pattern":"gpt-6\\.2-sol Short \\$2\\.00 Long \\$4\\.00 Short \\$10\\.00 Long \\$15\\.00"},{"label":"GPT-6.1 Terra Standard short: $1.00 in / $5.00 out","pattern":"gpt-6\\.1-terra Short \\$1\\.00 Long \\$2\\.00 Short \\$5\\.00 Long \\$7\\.50"},{"label":"GPT-6 Luna Standard short: $0.10 in / $0.50 out","pattern":"gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"}],"last_fingerprint":"cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_threshold_tokens":272000,"long_context_rule":"Requests above 272,000 input tokens pay the Long rate on all tokens in the request."}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.SENS_PRICES = [5, 9, 19, 29, 49];
+  M.calc = function (data, inp) {
+    var ds = data.platforms.deepseek, oa = data.platforms.openai;
+    var users = SR.clamp(inp.users, 0, 1e9, 0);
+    var rpd = SR.clamp(inp.reqPerUserDay, 0, 1e6, 0);
+    var inTok = SR.clamp(inp.inTokens, 0, 1e8, 0);
+    var outTok = SR.clamp(inp.outTokens, 0, 1e8, 0);
+    var hit = SR.clamp(inp.cacheHit, 0, 100, 0) / 100;
+    var off = SR.clamp(inp.offPeak, 0, 100, 0) / 100;
+    var price = SR.clamp(inp.price, 0, 1e8, 0);
+    var reqs = users * rpd * 30.4;
+    var inM = reqs * inTok / 1e6;
+    var outM = reqs * outTok / 1e6;
+    var offMult = 1 - off * (1 - (Number(ds.calc && ds.calc.off_peak_multiplier) || 0.5));
+
+    function findModel(platform, id) {
+      var list = platform.models || [];
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+      return list[0];
+    }
+    function bill(m, platformId) {
+      var cached = (m.cached_input === null || m.cached_input === undefined) ? Number(m.input) : Number(m.cached_input);
+      var inMix = (1 - hit) * Number(m.input) + hit * cached;
+      var factor = platformId === 'deepseek' ? offMult : 1;
+      var inCost = inM * inMix * factor;
+      var outCost = outM * Number(m.output) * factor;
+      var total = inCost + outCost;
+      var noCache = (inM * Number(m.input) + outM * Number(m.output)) * factor;
+      var perUser = users > 0 ? total / users : 0;
+      var margin = price > 0 ? (price - perUser) / price : null;
+      return {
+        platformId: platformId, id: m.id, name: m.name, role: m.role || '',
+        input: Number(m.input), output: Number(m.output), cached: cached,
+        factor: factor, inCost: inCost, outCost: outCost, total: total,
+        cacheSavings: noCache - total, perUser: perUser, per1k: perUser * 1000,
+        margin: margin, grossProfit: users * price - total
+      };
+    }
+    var dsm = findModel(ds, inp.dsModel), oam = findModel(oa, inp.oaModel);
+    var dsBill = bill(dsm, 'deepseek'), oaBill = bill(oam, 'openai');
+    var all = [];
+    (ds.models || []).forEach(function (m) { all.push(bill(m, 'deepseek')); });
+    (oa.models || []).forEach(function (m) { all.push(bill(m, 'openai')); });
+    all.sort(function (a, b) { if (a.total !== b.total) return a.total - b.total; return a.name < b.name ? -1 : 1; });
+    var cheaper = null, savingsMo = null, savingsYr = null;
+    if (users > 0) {
+      cheaper = dsBill.total <= oaBill.total ? 'deepseek' : 'openai';
+      savingsMo = Math.abs(dsBill.total - oaBill.total);
+      savingsYr = savingsMo * 12;
+    }
+    var sens = [];
+    var pricePoints = M.SENS_PRICES.slice();
+    if (pricePoints.indexOf(price) < 0 && price > 0) pricePoints.push(price);
+    pricePoints.sort(function (a, b) { return a - b; }).forEach(function (p) {
+      sens.push({
+        price: p,
+        dsMargin: p > 0 ? (p - dsBill.perUser) / p : null,
+        oaMargin: p > 0 ? (p - oaBill.perUser) / p : null,
+        dsProfit: users * p - dsBill.total,
+        oaProfit: users * p - oaBill.total
+      });
+    });
+    return {
+      users: users, reqs: reqs, inM: inM, outM: outM, hit: hit, offPeak: off, offMult: offMult,
+      price: price, deepseek: dsBill, openai: oaBill, all: all,
+      cheaper: cheaper, savingsMo: savingsMo, savingsYr: savingsYr, sensitivity: sens
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_deepseekVsOpenai = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_deepseek_vs_openai_v1';
+  var state = { users: 1000, reqPerUserDay: 8, inTokens: 1500, outTokens: 400, cacheHit: 40, offPeak: 30, price: 9, dsModel: 'deepseek-flash', oaModel: 'gpt-6-luna' };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function modelLabel(m) {
+    return m.name + ' — $' + m.input + ' in / $' + m.output + ' out · ' + (m.role || '');
+  }
+  function populateModels() {
+    var ds = data.platforms.deepseek, oa = data.platforms.openai;
+    $('dsSel').innerHTML = (ds.models || []).map(function (m) {
+      return '<option value="' + SR.escapeHtml(m.id) + '">' + SR.escapeHtml(modelLabel(m)) + '</option>';
+    }).join('');
+    $('oaSel').innerHTML = (oa.models || []).map(function (m) {
+      return '<option value="' + SR.escapeHtml(m.id) + '">' + SR.escapeHtml(modelLabel(m)) + '</option>';
+    }).join('');
+    if (!(ds.models || []).some(function (m) { return m.id === state.dsModel; })) state.dsModel = ds.models[0].id;
+    if (!(oa.models || []).some(function (m) { return m.id === state.oaModel; })) state.oaModel = oa.models[0].id;
+    $('dsSel').value = state.dsModel;
+    $('oaSel').value = state.oaModel;
+  }
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    var d = r.deepseek, o = r.openai;
+    $('userPill').innerHTML = '<strong>' + SR.fmtInt(r.users) + '</strong> users';
+    $('modelNote').textContent = d.name + ' vs ' + o.name;
+
+    if (r.users > 0) {
+      var lowName = r.cheaper === 'deepseek' ? 'DeepSeek' : 'OpenAI';
+      var low = r.cheaper === 'deepseek' ? d : o;
+      $('mainCap').textContent = 'API spend per 1,000 active users — ' + lowName + ' lower';
+      $('mainBig').textContent = SR.fmtUSD(low.per1k);
+      $('mainSub').textContent = 'DeepSeek ' + SR.fmtUSD(d.per1k) + ' vs OpenAI ' + SR.fmtUSD(o.per1k) + ' per 1,000 users · monthly spend ' + SR.fmtUSD(low.total) + ' for ' + SR.fmtInt(r.users) + ' users';
+      $('mainTag').textContent = lowName + ' saves ' + SR.fmtUSD(r.savingsMo) + '/mo (' + SR.fmtUSD(r.savingsYr) + '/yr)';
+      $('mainTag').className = 'tag tag-best';
+      $('perUserBig').textContent = SR.fmtUSD(low.perUser) + '/user';
+      $('perUserSub').textContent = 'DeepSeek ' + SR.fmtUSD(d.perUser) + ' vs OpenAI ' + SR.fmtUSD(o.perUser) + ' per active user per month at ' + SR.fmtInt(r.reqs) + ' requests/mo';
+      $('marginCap').textContent = 'Gross margin at ' + SR.fmtUSD(r.price) + '/user — ' + lowName;
+      $('marginBig').textContent = low.margin === null ? '—' : SR.fmtPct(low.margin, 1);
+      $('marginSub').textContent = 'DeepSeek ' + (d.margin === null ? '—' : SR.fmtPct(d.margin, 1)) + ' vs OpenAI ' + (o.margin === null ? '—' : SR.fmtPct(o.margin, 1)) + ' · monthly gross profit ' + SR.fmtUSD(low.grossProfit) + ' on ' + SR.fmtUSD(r.users * r.price) + ' revenue';
+      if (low.margin === null) { $('marginTag').textContent = 'set a price above $0'; $('marginTag').className = 'tag tag-quiet'; }
+      else if (low.margin >= 0.8) { $('marginTag').textContent = '80%+ gross margin'; $('marginTag').className = 'tag tag-best'; }
+      else if (low.margin >= 0) { $('marginTag').textContent = 'positive gross margin'; $('marginTag').className = 'tag tag-quiet'; }
+      else { $('marginTag').textContent = 'API costs exceed the price'; $('marginTag').className = 'tag tag-warn'; }
+    } else {
+      $('mainCap').textContent = 'API spend per 1,000 active users';
+      $('mainBig').textContent = 'Enter active users';
+      $('mainSub').textContent = 'Set at least one active user to see spend and margin.';
+      $('mainTag').textContent = '0 users';
+      $('mainTag').className = 'tag tag-quiet';
+      $('perUserBig').textContent = '—'; $('perUserSub').textContent = '—';
+      $('marginBig').textContent = '—'; $('marginSub').textContent = '—';
+      $('marginTag').textContent = '—';
+    }
+
+    /* chart */
+    var max = Math.max(d.total, o.total, 1);
+    var html = '';
+    [['DeepSeek', d, 'deepseek', 'var(--key)'], ['OpenAI', o, 'openai', 'var(--warn-bar)']].forEach(function (row) {
+      var name = row[0], b = row[1], key = row[2];
+      var pct = Math.max(1.5, Math.min(100, (b.total / max) * 100));
+      var best = r.cheaper === key;
+      html += '<div class="bar-row' + (best ? ' is-best' : '') + '">';
+      html += '<div class="bar-head"><span class="bar-name">' + SR.escapeHtml(b.name) + ' <span class="prov">' + name + '</span>' + (best ? ' <span class="tag tag-best">Lowest</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(b.total) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtInt(r.reqs) + ' requests → ' + SR.fmtNum(r.inM, 1) + 'M input, ' + SR.fmtNum(r.outM, 2) + 'M output · cache saves ' + SR.fmtUSD(b.cacheSavings) + '/mo' + (key === 'deepseek' ? ' · off-peak ' + SR.fmtPct(r.offPeak, 0) + ' at 50% off (×' + SR.fmtNum(r.offMult, 3) + ')' : '') + '</div></div>';
+    });
+    $('chart').innerHTML = html;
+    $('chartHint').innerHTML = 'Input mix: ' + SR.fmtPct(r.hit, 0) + ' cache hits at the cached price, ' + SR.fmtPct(1 - r.hit, 0) + ' at standard input. ' + SR.fmtInt(r.users) + ' active users × ' + SR.fmtNum(state.reqPerUserDay, 1) + ' requests/day × 30.4 days = ' + SR.fmtInt(r.reqs) + ' requests/month.';
+
+    /* breakdown */
+    var rows = [
+      ['Model', SR.escapeHtml(d.name), SR.escapeHtml(o.name)],
+      ['List input / 1M · output / 1M', SR.fmtUSD(d.input) + ' · ' + SR.fmtUSD(d.output), SR.fmtUSD(o.input) + ' · ' + SR.fmtUSD(o.output)],
+      ['Cached input / 1M', SR.fmtUSD(d.cached), SR.fmtUSD(o.cached)],
+      ['Price adjustment', '×' + SR.fmtNum(r.offMult, 3) + ' (off-peak ' + SR.fmtInt(state.offPeak) + '% at 50% off)', 'none (standard rates)'],
+      ['Monthly input tokens', SR.fmtNum(r.inM, 2) + 'M', SR.fmtNum(r.inM, 2) + 'M'],
+      ['Monthly output tokens', SR.fmtNum(r.outM, 2) + 'M', SR.fmtNum(r.outM, 2) + 'M'],
+      ['Input cost / month', SR.fmtUSD(d.inCost), SR.fmtUSD(o.inCost)],
+      ['Output cost / month', SR.fmtUSD(d.outCost), SR.fmtUSD(o.outCost)],
+      ['Monthly API spend', SR.fmtUSD(d.total), SR.fmtUSD(o.total)],
+      ['Cost per active user', SR.fmtUSD(d.perUser), SR.fmtUSD(o.perUser)],
+      ['Cost per 1,000 active users', SR.fmtUSD(d.per1k), SR.fmtUSD(o.per1k)],
+      ['Cache-hit savings / month', SR.fmtUSD(d.cacheSavings), SR.fmtUSD(o.cacheSavings)],
+      ['Gross margin at ' + SR.fmtUSD(r.price) + '/user', d.margin === null ? '—' : SR.fmtPct(d.margin, 1), o.margin === null ? '—' : SR.fmtPct(o.margin, 1)],
+      ['Monthly gross profit at ' + SR.fmtInt(r.users) + ' users', SR.fmtUSD(d.grossProfit), SR.fmtUSD(o.grossProfit)]
+    ];
+    $('compareBody').innerHTML = rows.map(function (row, i) {
+      return '<tr' + (row[0] === 'Monthly API spend' ? ' class="is-total"' : '') + '><td data-label="Metric"><span class="nm">' + row[0] + '</span></td><td data-label="DeepSeek"><span class="num-cell">' + row[1] + '</span></td><td data-label="OpenAI"><span class="num-cell">' + row[2] + '</span></td></tr>';
+    }).join('');
+    $('tableHint').innerHTML = 'DeepSeek off-peak share: ' + SR.fmtInt(state.offPeak) + '% (peak hours 01:00–04:00 and 06:00–10:00 UTC Mon–Fri). Cache hit rate: ' + SR.fmtInt(state.cacheHit) + '%. Gross profit = users × price − monthly API spend. Payment fees, hosting and free users excluded.';
+
+    /* all models */
+    $('allBody').innerHTML = r.all.map(function (m) {
+      return '<tr><td data-label="Model"><span class="nm">' + SR.escapeHtml(m.name) + ' <span class="role">' + (m.platformId === 'deepseek' ? 'DeepSeek' : 'OpenAI') + '</span></span><div class="cell-sub">' + SR.escapeHtml(m.role) + '</div></td><td data-label="In / Out per 1M"><span class="num-cell">' + SR.fmtUSD(m.input) + ' / ' + SR.fmtUSD(m.output) + '</span><div class="cell-sub">cached ' + SR.fmtUSD(m.cached) + '</div></td><td data-label="Monthly spend"><span class="num-cell">' + SR.fmtUSD(m.total) + '</span></td><td data-label="Per 1,000 users"><span class="num-cell">' + (r.users > 0 ? SR.fmtUSD(m.per1k) : '—') + '</span></td><td data-label="Margin at your price"><span class="num-cell">' + (m.margin === null ? '—' : SR.fmtPct(m.margin, 1)) + '</span></td></tr>';
+    }).join('');
+
+    /* sensitivity */
+    $('sensBody').innerHTML = r.sensitivity.map(function (s) {
+      var isCur = s.price === r.price;
+      return '<tr' + (isCur ? ' class="is-best"' : '') + '><td data-label="Price / user / mo"><span class="nm">' + SR.fmtUSD(s.price) + (isCur ? ' <span class="tag tag-best">You</span>' : '') + '</span></td><td data-label="DeepSeek margin"><span class="num-cell">' + (s.dsMargin === null ? '—' : SR.fmtPct(s.dsMargin, 1)) + '</span></td><td data-label="OpenAI margin"><span class="num-cell">' + (s.oaMargin === null ? '—' : SR.fmtPct(s.oaMargin, 1)) + '</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">' + SR.fmtUSD(s.dsProfit) + '</span></td><td data-label="OpenAI gross profit"><span class="num-cell">' + SR.fmtUSD(s.oaProfit) + '</span></td></tr>';
+    }).join('');
+  }
+
+  function boot() {
+    SR.loadPricing(['deepseek', 'openai']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.deepseek || !res.data.platforms.openai) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'users', num: 'usersNum', range: 'usersRange', min: 0, max: 1000000, int: true, log: true, def: 1000 },
+        { key: 'reqPerUserDay', num: 'rpdNum', range: 'rpdRange', min: 0, max: 1000, step: 1, def: 8 },
+        { key: 'inTokens', num: 'inTokNum', min: 0, max: 1000000, step: 100, int: true, def: 1500 },
+        { key: 'outTokens', num: 'outTokNum', min: 0, max: 1000000, step: 50, int: true, def: 400 },
+        { key: 'cacheHit', num: 'hitNum', min: 0, max: 100, step: 1, int: true, def: 40 },
+        { key: 'offPeak', num: 'offNum', min: 0, max: 100, step: 1, int: true, def: 30 },
+        { key: 'price', num: 'priceNum', range: 'priceRange', min: 0, max: 10000, step: 1, def: 9 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved) {
+        if (typeof saved.dsModel === 'string') state.dsModel = saved.dsModel;
+        if (typeof saved.oaModel === 'string') state.oaModel = saved.oaModel;
+      }
+      populateModels();
+      wire.sync();
+
+      $('dsSel').addEventListener('change', function () { state.dsModel = $('dsSel').value; SR.saveState(STORAGE, state); render(); });
+      $('oaSel').addEventListener('change', function () { state.oaModel = $('oaSel').value; SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { users: 100, reqPerUserDay: 5, inTokens: 800, outTokens: 250, cacheHit: 30, offPeak: 20, price: 9, dsModel: 'deepseek-flash', oaModel: 'gpt-6-luna' },
+          agency: { users: 500, reqPerUserDay: 10, inTokens: 2000, outTokens: 400, cacheHit: 40, offPeak: 30, price: 19, dsModel: 'deepseek-flash', oaModel: 'gpt-6.1-terra' },
+          saas: { users: 20000, reqPerUserDay: 12, inTokens: 3000, outTokens: 600, cacheHit: 55, offPeak: 35, price: 29, dsModel: 'deepseek-v4-pro', oaModel: 'gpt-6.2-sol' }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.users = pk.users; state.reqPerUserDay = pk.reqPerUserDay; state.inTokens = pk.inTokens; state.outTokens = pk.outTokens;
+        state.cacheHit = pk.cacheHit; state.offPeak = pk.offPeak; state.price = pk.price;
+        state.dsModel = pk.dsModel; state.oaModel = pk.oaModel;
+        populateModels(); wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

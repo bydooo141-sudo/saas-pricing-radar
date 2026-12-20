@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Make vs Zapier Cost Calculator (Dec 2026): Credits, Tasks &amp; 12-Month Total — StackFee</title>
+<meta name="description" content="Free Make vs Zapier calculator: enter your workflows, daily runs and modules per run to see monthly credits vs tasks, the cheapest plan for each, a 12-month cost curve and annual-billing savings using verified December 2026 list prices.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/make-vs-zapier">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/make-vs-zapier">
+<meta property="og:title" content="Make vs Zapier Cost Calculator — Credits, Tasks &amp; 12-Month Cost">
+<meta property="og:description" content="See what your automation really costs on Make (credits) vs Zapier (tasks): monthly plan, 12-month cost curve and annual billing savings from verified Dec 2026 list prices.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Make vs Zapier Cost Calculator — StackFee">
+<meta name="twitter:description" content="Multi-step workflow calculator: Make credits vs Zapier tasks, cheapest published plan, 12-month cost curve. Verified Dec 2026 prices.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Make vs Zapier Cost Calculator","url":"https://saas-pricing-radar.vercel.app/make-vs-zapier","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate monthly Make credits and Zapier tasks from workflows, daily runs and steps per run, pick the cheapest published plan for each vendor and project the 12-month cost using verified December 2026 list prices.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Make vs Zapier Cost Calculator","item":"https://saas-pricing-radar.vercel.app/make-vs-zapier"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Make count credits compared with Zapier tasks?","acceptedAnswer":{"@type":"Answer","text":"Make charges one credit per module action, which is usually one per step including the trigger module. Zapier charges one task per successful action, and triggers do not count. For a 5-step workflow, each run uses about 5 Make credits but 4 Zapier tasks."}},{"@type":"Question","name":"How does this calculator choose a plan?","acceptedAnswer":{"@type":"Answer","text":"It multiplies active workflows by daily runs and 30 days, then multiplies by steps per run (Make, including the trigger) or steps minus one (Zapier, triggers free). For each vendor it picks the cheapest published tier that covers the volume from Make's 43-row credit ladder and Zapier's 21-row task ladder, using the monthly or annual-billed list price you select."}},{"@type":"Question","name":"Why does Zapier sometimes show a monthly price when annual billing is selected?","acceptedAnswer":{"@type":"Answer","text":"Zapier publishes yearly-billed prices only for some entry tiers: Professional at 750 tasks ($19.99/month billed annually) and Team at 2,000 tasks ($69/month billed annually) were verified on the official pricing page. Higher tiers are published monthly only in our snapshot, so the calculator falls back to the monthly price and notes it."}},{"@type":"Question","name":"What happens if my volume is above the largest published tier?","acceptedAnswer":{"@type":"Answer","text":"Make's published slider stops at 8,000,000 credits/month (Pro / Teams) and Zapier's task ladder stops at 2,000,000 tasks/month; above those, both vendors quote custom Enterprise pricing. The calculator marks that vendor as Contact sales instead of guessing a price."}},{"@type":"Question","name":"Does Zapier really not count triggers?","acceptedAnswer":{"@type":"Answer","text":"Correct. Zapier's pricing counts each successful action in a Zap, AI step, MCP call or SDK call as one task; triggers are free. The calculator assumes one trigger step per workflow, so a workflow with N steps uses N minus 1 tasks per run."}},{"@type":"Question","name":"What about unused credits and overages?","acceptedAnswer":{"@type":"Answer","text":"Make credits expire at the end of the billing term, and extra credits are sold in 1,000 or 10,000 bundles; Core, Pro and Teams can auto-buy 10,000 credits when running low. Zapier pauses workflows when tasks run out unless pay-per-task billing is enabled. Both vendors' list prices exclude taxes, add-ons and API overage fees."}},{"@type":"Question","name":"Does annual billing save money on Make and Zapier?","acceptedAnswer":{"@type":"Answer","text":"Make's annual billing saves 25% at every published credit tier ($12 vs $16/month at 10,000 credits on Core, $21 vs $28 on Pro, $38 vs $51 on Teams). Zapier advertises roughly 33% savings billed yearly, but only the entry tiers have verified annual prices in our data, so the calculator uses those and falls back to monthly elsewhere."}},{"@type":"Question","name":"Is this page affiliated with Make or Zapier?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent calculator. The Make link on this page is an affiliate link marked rel=sponsored; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are the same official list prices and are not affected. The Zapier link is a plain link to Zapier's official pricing page."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier" aria-current="page">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>Make vs Zapier Operations &amp; Task Cost Calculator</h1>
+    <p class="lede">Enter your workflows, daily runs and steps per run to see how many Make credits and Zapier tasks you actually use each month, which published plan covers it, and what the next 12 months cost — including annual-billing savings. <span class="quiet">Official list prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. The Zapier link is a plain link to Zapier's official pricing page. <a href="#privacy">Privacy policy</a></p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your automations</h2>
+        <span class="total-pill" id="runsPill"><strong>4,500</strong> runs/mo</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="workflowsNum">Active workflows (scenarios)</label>
+          <div class="num-wrap"><input id="workflowsNum" type="number" inputmode="numeric" min="0" max="200" step="1" value="5" aria-label="Active workflows"><span class="suffix">flows</span></div>
+        </div>
+        <input id="workflowsRange" type="range" min="0" max="200" step="1" value="5" aria-label="Active workflows slider">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="runsNum">Runs per workflow per day</label>
+          <div class="num-wrap"><input id="runsNum" type="number" inputmode="numeric" min="0" max="5000" step="1" value="30" aria-label="Runs per workflow per day"><span class="suffix">/day</span></div>
+        </div>
+        <input id="runsRange" type="range" min="0" max="5000" step="5" value="30" aria-label="Runs per workflow per day slider">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="stepsNum">Steps (modules) per run</label>
+          <div class="num-wrap"><input id="stepsNum" type="number" inputmode="numeric" min="1" max="20" step="1" value="5" aria-label="Steps or modules per run"><span class="suffix">steps</span></div>
+        </div>
+        <input id="stepsRange" type="range" min="1" max="20" step="1" value="5" aria-label="Steps per run slider">
+        <p class="hint">A 5-step workflow = 5 Make credits per run (one per module, trigger included) but 4 Zapier tasks (triggers are free).</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label" id="billLabel">Billing</span></div>
+        <div class="seg" role="group" aria-labelledby="billLabel">
+          <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (−25% Make)</button>
+        </div>
+      </div>
+
+      <p class="hint">Monthly runs = workflows × runs/day × 30. Uses Make's published credit ladder (1K–8M credits) and Zapier's task ladder (100–2M tasks). Taxes, add-ons and overage bundles are excluded.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap" id="mainCap">Cheaper option</div>
+          <div class="big"><span id="mainBig">—</span><span class="unit" id="mainUnit"></span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Make · monthly cost</div>
+          <div class="big"><span id="makeBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="makeSub">—</div>
+          <div><span class="tag tag-quiet" id="makeTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Zapier · monthly cost</div>
+          <div class="big"><span id="zapBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="zapSub">—</div>
+          <div><span class="tag tag-quiet" id="zapTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly cost at your volume</h2>
+          <span class="card-note" id="chartNote">cheapest published plan per vendor</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" id="chartHint">Bars compare each vendor's cheapest published plan that covers this month's volume under the billing option selected.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Breakdown — Make vs Zapier</h2>
+          <span class="card-note" id="billingNote">Monthly billing</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">Make</th><th scope="col">Zapier</th></tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="curveTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="curveTitle">12-month cost curve</h2>
+          <span class="card-note">cumulative spend at this volume</span>
+        </div>
+        <div id="curve"></div>
+        <details class="data-table">
+          <summary>Show the 12-month numbers</summary>
+          <div class="table-scroll">
+            <table class="cmp">
+              <thead><tr><th scope="col">Month</th><th scope="col">Make cumulative</th><th scope="col">Zapier cumulative</th><th scope="col">Difference</th></tr></thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="hint">Assumes the same monthly volume all year. Annual billing uses the annual-billed monthly-equivalent list price. Make credits expire at the end of the term; Zapier pauses workflows when tasks run out unless pay-per-task billing is on.</p>
+      </section>
+
+      <section class="card cta-card is-sponsor" aria-labelledby="ctaTitle">
+        <div>
+          <h2 id="ctaTitle">Try Make on your workflows</h2>
+          <p>Make starts free with 1,000 credits/month; Core at 10,000 credits is $16/mo monthly or $12/mo billed annually, Pro is $28 / $21 and Teams $51 / $38. Every plan includes unlimited active scenarios on Core and above, and annual billing saves 25%.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-key" href="https://www.make.com/en/register?pc=stackfee" target="_blank" rel="sponsored noopener">Start on Make (affiliate) ↗</a>
+          <a class="btn btn-fill" href="https://zapier.com/pricing" target="_blank" rel="noopener">Zapier official pricing ↗</a>
+        </div>
+        <p class="hint">Make link is an affiliate link (code <code>stackfee</code>, rel="sponsored noopener"): if you sign up, we may earn a 35% commission for 12 months at no extra cost to you. Prices are Make's official US list prices and are not affected by the commission.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Monthly runs</strong> = active workflows × runs per workflow per day × 30 days.</li>
+          <li><strong>Make credits</strong> = monthly runs × steps per run. Make bills one credit per module action (usually one per step, including the trigger module).</li>
+          <li><strong>Zapier tasks</strong> = monthly runs × (steps per run − 1), because triggers are free on Zapier and only successful actions consume tasks.</li>
+          <li><strong>Plan chosen</strong> = cheapest published ladder row that covers the volume. Make: US list prices from the 1,000–8,000,000 credit slider. Zapier: 100–2,000,000 task tiers. Enterprise/custom tiers are never guessed.</li>
+          <li><strong>Annual billing</strong> uses the annual-billed monthly price where published. Zapier's yearly price was verified only for Professional 750 tasks ($19.99/mo) and Team 2,000 tasks ($69/mo); other Zapier tiers fall back to the monthly rate and are marked in the table.</li>
+          <li>Excludes taxes, extra credit bundles (1,000 / 10,000), pay-per-task billing, premium app fees and negotiated pricing. Rates come from <code>data/pricing.json</code>, updated by the daily pricing check.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How does Make count credits compared with Zapier tasks?</summary>
+        <div class="faq-body"><p>Make charges one credit per module action, which is usually one per step including the trigger module. Zapier charges one task per successful action, and triggers do not count. For a 5-step workflow, each run uses about 5 Make credits but 4 Zapier tasks.</p></div>
+      </details>
+      <details>
+        <summary>How does this calculator choose a plan?</summary>
+        <div class="faq-body"><p>It multiplies active workflows by daily runs and 30 days, then multiplies by steps per run (Make, including the trigger) or steps minus one (Zapier, triggers free). For each vendor it picks the cheapest published tier that covers the volume from Make's 43-row credit ladder and Zapier's 21-row task ladder, using the monthly or annual-billed list price you select.</p></div>
+      </details>
+      <details>
+        <summary>Why does Zapier sometimes show a monthly price when annual billing is selected?</summary>
+        <div class="faq-body"><p>Zapier publishes yearly-billed prices only for some entry tiers: Professional at 750 tasks ($19.99/month billed annually) and Team at 2,000 tasks ($69/month billed annually) were verified on the official pricing page. Higher tiers are published monthly only in our snapshot, so the calculator falls back to the monthly price and notes it.</p></div>
+      </details>
+      <details>
+        <summary>What happens if my volume is above the largest published tier?</summary>
+        <div class="faq-body"><p>Make's published slider stops at 8,000,000 credits/month (Pro / Teams) and Zapier's task ladder stops at 2,000,000 tasks/month; above those, both vendors quote custom Enterprise pricing. The calculator marks that vendor as <em>Contact sales</em> instead of guessing a price.</p></div>
+      </details>
+      <details>
+        <summary>Does Zapier really not count triggers?</summary>
+        <div class="faq-body"><p>Correct. Zapier's pricing counts each successful action in a Zap, AI step, MCP call or SDK call as one task; triggers are free. The calculator assumes one trigger step per workflow, so a workflow with N steps uses N − 1 tasks per run.</p></div>
+      </details>
+      <details>
+        <summary>What about unused credits and overages?</summary>
+        <div class="faq-body"><p>Make credits expire at the end of the billing term, and extra credits are sold in 1,000 or 10,000 bundles; Core, Pro and Teams can auto-buy 10,000 credits when running low. Zapier pauses workflows when tasks run out unless pay-per-task billing is enabled. Both vendors' list prices exclude taxes, add-ons and overage fees.</p></div>
+      </details>
+      <details>
+        <summary>Does annual billing save money on Make and Zapier?</summary>
+        <div class="faq-body"><p>Make's annual billing saves 25% at every published credit tier ($12 vs $16/month at 10,000 credits on Core, $21 vs $28 on Pro, $38 vs $51 on Teams). Zapier advertises roughly 33% savings billed yearly, but only the entry tiers have verified annual prices in our data, so the calculator uses those and falls back to monthly elsewhere.</p></div>
+      </details>
+      <details>
+        <summary>Is this page affiliated with Make or Zapier?</summary>
+        <div class="faq-body"><p>No. This is an independent calculator. The Make link on this page is an affiliate link marked <code>rel="sponsored"</code>; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are the same official list prices and are not affected. The Zapier link is a plain link to Zapier's official pricing page.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Make — <a href="https://www.make.com/pricing" target="_blank" rel="noopener">make.com/pricing</a> (US list prices, 1,000–8,000,000 credit ladder)</li>
+      <li>Zapier — <a href="https://zapier.com/pricing" target="_blank" rel="noopener">zapier.com/pricing</a> (task ladder and annual entry tiers)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee calculators for this decision</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/make-vs-n8n">
+        <span class="tag tag-quiet">Next</span>
+        <h3>Make vs n8n Calculator</h3>
+        <p>n8n bills per execution whatever the number of steps. Drag the steps-per-workflow slider to see where the crossover is.</p>
+        <span class="go">Open Make vs n8n →</span>
+      </a>
+      <a class="tool-card" href="/automation-roi-calculator">
+        <span class="tag tag-quiet">ROI</span>
+        <h3>Automation ROI &amp; Break-Even</h3>
+        <p>Hours saved per week × hourly rate vs platform cost — see payback days and 12-month return.</p>
+        <span class="go">Open Automation ROI →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_make_vs_zapier_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Cookies and third-party technology from affiliate links</h3>
+    <p>Some outbound links on this page are affiliate links (currently the Make link, marked <code>rel="sponsored"</code>). If you click one, the partner — Make (Celonis) and the services that track the referral — may place a cookie or similar third-party technology in your browser to record that you came from this site and, if you sign up, to credit the referral. Make's affiliate cookie lasts 30 days. That cookie is set by the partner, not by this site; we do not receive your personal information through it.</p>
+    <p>You can stop or remove these cookies at any time: block third-party cookies or clear cookies in your browser settings, use a private browsing window, or use your browser's cookie controls. Blocking cookies does not stop the link from opening the partner's page — you still land on the same official site.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of Make and Zapier and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (Make affiliate code <code>stackfee</code>) and is marked <code>rel="sponsored noopener"</code>: if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Every other vendor link goes to the vendor's official pricing page with <code>rel="noopener"</code>. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are USD list prices from Make's and Zapier's official pricing pages and exclude taxes, extra credit bundles, add-ons and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Make or Zapier. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/make-vs-n8n">Make vs n8n</a><a href="/automation-roi-calculator">Automation ROI</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"make","name":"Make","category":"automation","kind":"plans","pricing_unit":"USD per month · credit-based","verified_date":"2026-12-19","source_url":"https://www.make.com/pricing","source_label":"Make pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Make's billing unit is the credit — one module action usually consumes 1 credit (since Aug 27). Prices scale with monthly credits: the plans below are the official US list prices at the default 10,000 credits/month. Annual billing saves 25% at 10,000 credits. Extra credits can be bought in bundles of 1,000 or 10,000 and expire at the end of the term; Core, Pro and Teams can auto-buy 10,000 credits when running low. Free plan: 2 active scenarios, 15-minute minimum interval between runs.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"1,000 credits/month · 2 active scenarios · 15-minute minimum interval","notes":""},{"name":"Core","monthly":16,"annual":12,"price_unit":"per month · 10,000 credits","included":"Unlimited active scenarios · 1-minute scheduling · Make API","notes":""},{"name":"Pro","monthly":28,"annual":21,"price_unit":"per month · 10,000 credits","included":"Everything in Core + priority execution · custom variables · full-text execution log search","notes":""},{"name":"Teams","monthly":51,"annual":38,"price_unit":"per month · 10,000 credits","included":"Everything in Pro + teams and team roles","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Custom functions · enterprise app integrations · 24/7 support · overage protection · SSO","notes":""}],"ladder":[{"ops":1000,"plan":"Free","monthly":0,"annual":0},{"ops":10000,"plan":"Core","monthly":16,"annual":12},{"ops":10000,"plan":"Pro","monthly":28,"annual":21},{"ops":10000,"plan":"Teams","monthly":51,"annual":38},{"ops":20000,"plan":"Core","monthly":28,"annual":21},{"ops":20000,"plan":"Pro","monthly":51,"annual":38},{"ops":20000,"plan":"Teams","monthly":94,"annual":69},{"ops":40000,"plan":"Core","monthly":51,"annual":38},{"ops":40000,"plan":"Pro","monthly":94,"annual":69},{"ops":40000,"plan":"Teams","monthly":175,"annual":129},{"ops":80000,"plan":"Core","monthly":97,"annual":72},{"ops":80000,"plan":"Pro","monthly":161,"annual":118},{"ops":80000,"plan":"Teams","monthly":305,"annual":225},{"ops":150000,"plan":"Core","monthly":175,"annual":129},{"ops":150000,"plan":"Pro","monthly":271,"annual":199},{"ops":150000,"plan":"Teams","monthly":515,"annual":379},{"ops":300000,"plan":"Core","monthly":321,"annual":237},{"ops":300000,"plan":"Pro","monthly":474,"annual":349},{"ops":300000,"plan":"Teams","monthly":900,"annual":663},{"ops":500000,"plan":"Pro","monthly":724,"annual":533},{"ops":500000,"plan":"Teams","monthly":1376,"annual":1013},{"ops":750000,"plan":"Pro","monthly":1018,"annual":750},{"ops":750000,"plan":"Teams","monthly":1934,"annual":1425},{"ops":1000000,"plan":"Pro","monthly":1321,"annual":973},{"ops":1000000,"plan":"Teams","monthly":2472,"annual":1821},{"ops":1500000,"plan":"Pro","monthly":1903,"annual":1402},{"ops":1500000,"plan":"Teams","monthly":3476,"annual":2561},{"ops":2000000,"plan":"Pro","monthly":2431,"annual":1791},{"ops":2000000,"plan":"Teams","monthly":4326,"annual":3187},{"ops":2500000,"plan":"Pro","monthly":3002,"annual":2211},{"ops":2500000,"plan":"Teams","monthly":5310,"annual":3912},{"ops":3000000,"plan":"Pro","monthly":3501,"annual":2579},{"ops":3000000,"plan":"Teams","monthly":6083,"annual":4481},{"ops":4000000,"plan":"Pro","monthly":4543,"annual":3347},{"ops":4000000,"plan":"Teams","monthly":7773,"annual":5726},{"ops":5000000,"plan":"Pro","monthly":5566,"annual":4100},{"ops":5000000,"plan":"Teams","monthly":9412,"annual":6934},{"ops":6000000,"plan":"Pro","monthly":6542,"annual":4820},{"ops":6000000,"plan":"Teams","monthly":11193,"annual":8245},{"ops":7000000,"plan":"Pro","monthly":7543,"annual":5556},{"ops":7000000,"plan":"Teams","monthly":12755,"annual":9396},{"ops":8000000,"plan":"Pro","monthly":8491,"annual":6255},{"ops":8000000,"plan":"Teams","monthly":14525,"annual":10700}],"watch":{"url":"https://www.make.com/pricing","render":"server","markers":[{"label":"Core at 10,000 credits: $12/mo annual ($1.20 / 1,000 credits)","pattern":"Core Save 25% \\$12 /mo"},{"label":"Pro at 10,000 credits: $21/mo annual","pattern":"Pro Save 25% Popular \\$21 /mo"},{"label":"Teams at 10,000 credits: $38/mo annual","pattern":"Teams Save 25% \\$38 /mo"}],"note":"Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.","last_fingerprint":"90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":true,"program":"Make Affiliate Program","url":"https://www.make.com/en/register?pc=stackfee","code":"stackfee","commission":"35% of eligible subscription payments for the first 12 months (first 12 subscription payments made within 12 months of sign-up), up to $10,000 per referral","joined_date":"2026-12-19","payout":"Wise only; payout can be requested at $100+ with 3 unique paying users","terms_url":"https://www.make.com/affiliate","note":"Make affiliate link is connected (affiliate code stackfee, joined Dec 19, 2026) — the link above is marked rel=\"sponsored noopener\". If you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected."},"ladder_note":"Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.","ladder_unit":"credits / month","last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}},{"id":"zapier","name":"Zapier","category":"automation","kind":"plans","pricing_unit":"USD per month · task-based","verified_date":"2026-12-19","source_url":"https://zapier.com/pricing","source_label":"Zapier pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Zapier counts tasks: each successful action in a Zap, AI step, MCP call or SDK call uses tasks from one shared pool (triggers do not count). Paid plans are a sliding ladder of task tiers; the prices below are the starting tier of each plan. Yearly billing saves about 33% — Zapier lists Professional from $19.99/mo (750 tasks) and Team from $69/mo (2,000 tasks) billed yearly. When the task limit is reached, workflows pause, or you can turn on pay-per-task billing at a higher per-task rate.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"100 tasks/month · two-step Zaps · 1 seat · 15-minute polling","notes":""},{"name":"Professional","monthly":29.99,"annual":19.99,"price_unit":"per month · from 750 tasks","included":"Multi-step Zaps · webhooks · unlimited premium apps · 1 seat · 2-minute polling","notes":""},{"name":"Team","monthly":103.5,"annual":69,"price_unit":"per month · from 2,000 tasks","included":"25 users · shared Zaps and folders · shared app connections · SAML SSO","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Unlimited users · advanced admin controls · annual task limits · technical account manager","notes":""}],"ladder":[{"ops":100,"plan":"Free","monthly":0,"annual":0},{"ops":750,"plan":"Professional","monthly":29.99,"annual":19.99},{"ops":1500,"plan":"Professional","monthly":58.5,"annual":null},{"ops":2000,"plan":"Professional","monthly":73.5,"annual":null},{"ops":2000,"plan":"Team","monthly":103.5,"annual":69},{"ops":5000,"plan":"Professional","monthly":133.5,"annual":null},{"ops":5000,"plan":"Team","monthly":178.5,"annual":null},{"ops":10000,"plan":"Professional","monthly":193.5,"annual":null},{"ops":10000,"plan":"Team","monthly":253.5,"annual":null},{"ops":50000,"plan":"Professional","monthly":433.5,"annual":null},{"ops":50000,"plan":"Team","monthly":598.5,"annual":null},{"ops":100000,"plan":"Professional","monthly":733.5,"annual":null},{"ops":100000,"plan":"Team","monthly":898.5,"annual":null},{"ops":200000,"plan":"Professional","monthly":1149.0,"annual":null},{"ops":200000,"plan":"Team","monthly":1499.0,"annual":null},{"ops":400000,"plan":"Professional","monthly":1899.0,"annual":null},{"ops":400000,"plan":"Team","monthly":2099.0,"annual":null},{"ops":750000,"plan":"Professional","monthly":2999.0,"annual":null},{"ops":750000,"plan":"Team","monthly":3299.0,"annual":null},{"ops":2000000,"plan":"Professional","monthly":5099.0,"annual":null},{"ops":2000000,"plan":"Team","monthly":5999.0,"annual":null}],"watch":{"url":"https://zapier.com/pricing","render":"server","markers":[{"label":"Professional yearly: $19.99/mo at 750 tasks","pattern":"Professional Starting from \\$19\\.99 /month, billed annually 750 tasks"},{"label":"Team yearly: $69/mo at 2,000 tasks","pattern":"Team Starting from \\$69 /month, billed annually 2,000 tasks"}],"note":"Markers read the yearly-billed prices that the page renders by default. Annual prices are only published by tier; entries without an annual value above were not verified.","last_fingerprint":"07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":false,"note":"Zapier runs an affiliate program. No affiliate ID is connected yet — the link is Zapier's plain official pricing page."},"ladder_note":"Task tiers from Zapier's pricing slider (monthly billing, USD). Annual column is filled only where the yearly-billed price was verified on the page.","ladder_unit":"tasks / month","last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.calc = function (data, inp) {
+    var make = data.platforms.make, zap = data.platforms.zapier;
+    var wf = SR.clamp(inp.workflows, 0, 100000, 0);
+    var rpd = SR.clamp(inp.runsPerDay, 0, 1000000, 0);
+    var steps = SR.clamp(inp.steps, 0, 200, 0);
+    var billing = inp.billing === 'annual' ? 'annual' : 'monthly';
+    var runs = wf * rpd * 30;
+    var makeCredits = runs * steps;
+    var zapTasks = runs * Math.max(0, steps - 1);
+    var makePick = SR.pickPlan(make.ladder, makeCredits, billing, 1);
+    var zapPick = SR.pickPlan(zap.ladder, zapTasks, billing, 1);
+    var makeMo = SR.pickPlan(make.ladder, makeCredits, 'monthly', 1);
+    var zapMo = SR.pickPlan(zap.ladder, zapTasks, 'monthly', 1);
+    var makeAn = SR.pickPlan(make.ladder, makeCredits, 'annual', 1);
+    var zapAn = SR.pickPlan(zap.ladder, zapTasks, 'annual', 1);
+    var makeCost = makePick.found ? makePick.price : null;
+    var zapCost = zapPick.found ? zapPick.price : null;
+    var cheaper = null, savingsMo = null, savingsYr = null, savingsPct = null;
+    if (makeCost !== null && zapCost !== null) {
+      cheaper = makeCost <= zapCost ? 'make' : 'zapier';
+      savingsMo = Math.abs(zapCost - makeCost);
+      savingsYr = savingsMo * 12;
+      var hi = Math.max(makeCost, zapCost);
+      savingsPct = hi > 0 ? savingsMo / hi : 0;
+    } else if (makeCost !== null) {
+      cheaper = 'make';
+    } else if (zapCost !== null) {
+      cheaper = 'zapier';
+    }
+    var make12 = makeCost !== null ? makeCost * 12 : null;
+    var zap12 = zapCost !== null ? zapCost * 12 : null;
+    var makeAnnualSave = (makeMo.found && makeAn.found) ? (makeMo.price - makeAn.price) * 12 : null;
+    var zapAnnualSave = (zapMo.found && zapAn.found) ? (zapMo.price - zapAn.price) * 12 : null;
+    return {
+      runs: runs, makeCredits: makeCredits, zapTasks: zapTasks, billing: billing,
+      make: makePick, zapier: zapPick, makeCost: makeCost, zapCost: zapCost,
+      cheaper: cheaper, savingsMo: savingsMo, savingsYr: savingsYr, savingsPct: savingsPct,
+      make12: make12, zap12: zap12,
+      makeAnnualSave: makeAnnualSave, zapAnnualSave: zapAnnualSave,
+      makePer1kRuns: (makeCost !== null && runs > 0) ? makeCost / runs * 1000 : null,
+      zapPer1kRuns: (zapCost !== null && runs > 0) ? zapCost / runs * 1000 : null,
+      makePer1kUnits: (makeCost !== null && makeCredits > 0) ? makeCost / makeCredits * 1000 : null,
+      zapPer1kUnits: (zapCost !== null && zapTasks > 0) ? zapCost / zapTasks * 1000 : null
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_makeVsZapier = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_make_vs_zapier_v1';
+  var state = { workflows: 5, runsPerDay: 30, steps: 5, billing: 'monthly' };
+  var data = null;
+  var wire;
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    var billTxt = state.billing === 'annual' ? 'Annual billing' : 'Monthly billing';
+    $('runsPill').innerHTML = '<strong>' + SR.fmtInt(r.runs) + '</strong> runs/mo';
+    $('billingNote').textContent = billTxt;
+    $('chartHint').textContent = state.billing === 'annual'
+      ? 'Annual-billed monthly-equivalent prices where published; Zapier tiers without a published annual price fall back to monthly.'
+      : 'Monthly billing prices. Switch billing to Annual to see the yearly-billed monthly equivalents.';
+
+    var makeFound = r.make.found, zapFound = r.zapier.found;
+    if (makeFound && zapFound) {
+      var lowName = r.cheaper === 'make' ? 'Make' : 'Zapier';
+      var lowCost = r.cheaper === 'make' ? r.makeCost : r.zapCost;
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = lowName;
+      $('mainUnit').textContent = SR.fmtUSD(lowCost) + '/mo';
+      $('mainSub').textContent = lowName + ' saves ' + SR.fmtUSD(r.savingsMo) + '/mo (' + SR.fmtUSD(r.savingsYr) + '/yr) — ' + SR.fmtPct(r.savingsPct, 0) + ' less than ' + (r.cheaper === 'make' ? 'Zapier' : 'Make') + '.';
+      $('mainTag').textContent = 'Saves ' + SR.fmtUSD(r.savingsYr) + '/yr';
+      $('mainTag').className = 'tag tag-best';
+    } else if (r.cheaper) {
+      var nm = r.cheaper === 'make' ? 'Make' : 'Zapier';
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = nm;
+      $('mainUnit').textContent = SR.fmtUSD(r.cheaper === 'make' ? r.makeCost : r.zapCost) + '/mo';
+      $('mainSub').textContent = 'The other vendor has no published tier at this volume (custom plan).';
+      $('mainTag').textContent = 'Other vendor: custom';
+      $('mainTag').className = 'tag tag-warn';
+    } else {
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = 'Custom';
+      $('mainUnit').textContent = '';
+      $('mainSub').textContent = r.runs > 0 ? 'Both vendors are above their largest published tier — contact sales for a quote.' : 'Enter at least one workflow and one run per day.';
+      $('mainTag').textContent = 'Enterprise quote';
+      $('mainTag').className = 'tag tag-warn';
+    }
+
+    if (makeFound) {
+      $('makeBig').textContent = SR.fmtUSD(r.make.price);
+      $('makeSub').textContent = r.make.plan + ' · covers ' + SR.fmtInt(r.make.ops) + ' credits · needed ' + SR.fmtInt(r.makeCredits) + ' credits (' + SR.fmtCompact(r.makeCredits) + ')';
+      $('makeTag').textContent = r.make.usedMonthlyFallback ? 'annual price not published — monthly shown' : (state.billing === 'annual' ? 'annual-billed monthly price' : 'monthly billing');
+      $('makeTag').className = 'tag ' + (r.make.usedMonthlyFallback ? 'tag-warn' : 'tag-quiet');
+    } else {
+      $('makeBig').textContent = 'Custom';
+      $('makeSub').textContent = 'Above Make\'s largest published credit tier (' + SR.fmtInt(r.makeCredits) + ' credits needed).';
+      $('makeTag').textContent = 'contact sales';
+      $('makeTag').className = 'tag tag-warn';
+    }
+    if (zapFound) {
+      $('zapBig').textContent = SR.fmtUSD(r.zapier.price);
+      $('zapSub').textContent = r.zapier.plan + ' · covers ' + SR.fmtInt(r.zapier.ops) + ' tasks · needed ' + SR.fmtInt(r.zapTasks) + ' tasks (' + SR.fmtCompact(r.zapTasks) + ')';
+      $('zapTag').textContent = r.zapier.usedMonthlyFallback ? 'annual price not published — monthly shown' : (state.billing === 'annual' ? 'annual-billed monthly price' : 'monthly billing');
+      $('zapTag').className = 'tag ' + (r.zapier.usedMonthlyFallback ? 'tag-warn' : 'tag-quiet');
+    } else {
+      $('zapBig').textContent = 'Custom';
+      $('zapSub').textContent = 'Above Zapier\'s largest published task tier (' + SR.fmtInt(r.zapTasks) + ' tasks needed).';
+      $('zapTag').textContent = 'contact sales';
+      $('zapTag').className = 'tag tag-warn';
+    }
+
+    /* chart */
+    var max = Math.max(r.makeCost || 0, r.zapCost || 0, 1);
+    var html = '';
+    [['Make', r.make, r.makeCost, r.makeCredits, 'credits'], ['Zapier', r.zapier, r.zapCost, r.zapTasks, 'tasks']].forEach(function (row) {
+      var name = row[0], pick = row[1], cost = row[2], units = row[3], unitName = row[4];
+      if (pick.found) {
+        var pct = Math.max(1.5, Math.min(100, (cost / max) * 100));
+        var isBest = r.cheaper === (name === 'Make' ? 'make' : 'zapier');
+        html += '<div class="bar-row' + (isBest ? ' is-best' : '') + '">';
+        html += '<div class="bar-head"><span class="bar-name">' + name + ' <span class="prov">' + SR.escapeHtml(pick.plan) + '</span>' + (isBest ? ' <span class="tag tag-best">Lowest</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(cost) + '/mo</span></div>';
+        html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+        html += '<div class="bar-sub">' + SR.fmtInt(units) + ' ' + unitName + ' → covers up to ' + SR.fmtInt(pick.ops) + ' ' + unitName;
+        if (pick.next) html += ' · next tier ' + SR.fmtCompact(pick.next.ops) + ' ' + unitName + ' at ' + SR.fmtUSD(pick.next.price) + '/mo';
+        html += '</div></div>';
+      } else {
+        html += '<div class="bar-row is-warn"><div class="bar-head"><span class="bar-name">' + name + ' <span class="prov">custom</span></span><span class="bar-val">Contact sales</span></div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="bar-sub">' + SR.fmtInt(units) + ' ' + unitName + '/mo exceeds the largest published tier.</div></div>';
+      }
+    });
+    $('chart').innerHTML = html;
+
+    /* breakdown table */
+    function cell(v) { return v === null || v === undefined ? '—' : v; }
+    var rows = [
+      ['Billing unit', '1 credit per module action (trigger included)', '1 task per successful action (trigger free)'],
+      ['Monthly runs', SR.fmtInt(r.runs), SR.fmtInt(r.runs)],
+      ['Units needed / month', SR.fmtInt(r.makeCredits) + ' credits', SR.fmtInt(r.zapTasks) + ' tasks'],
+      ['Plan chosen', makeFound ? SR.escapeHtml(r.make.plan) + ' <span class="cell-sub">covers ' + SR.fmtInt(r.make.ops) + ' credits</span>' : '<span class="tag tag-warn">Custom</span>', zapFound ? SR.escapeHtml(r.zapier.plan) + ' <span class="cell-sub">covers ' + SR.fmtInt(r.zapier.ops) + ' tasks</span>' : '<span class="tag tag-warn">Custom</span>'],
+      ['Cost per month (' + (state.billing === 'annual' ? 'annual billing' : 'monthly billing') + ')', makeFound ? SR.fmtUSD(r.make.price) + (r.make.usedMonthlyFallback ? ' <span class="cell-sub">monthly rate used (no annual price published)</span>' : '') : '<span class="tag tag-warn">Contact sales</span>', zapFound ? SR.fmtUSD(r.zapier.price) + (r.zapier.usedMonthlyFallback ? ' <span class="cell-sub">monthly rate used (no annual price published)</span>' : '') : '<span class="tag tag-warn">Contact sales</span>'],
+      ['Monthly rate if billed monthly', r.make.found ? SR.fmtUSD(SR.pickPlan(data.platforms.make.ladder, r.makeCredits, 'monthly', 1).price) : '—', SR.pickPlan(data.platforms.zapier.ladder, r.zapTasks, 'monthly', 1).found ? SR.fmtUSD(SR.pickPlan(data.platforms.zapier.ladder, r.zapTasks, 'monthly', 1).price) : '—'],
+      ['12-month total at this billing', r.make12 !== null ? SR.fmtUSD(r.make12) : '—', r.zap12 !== null ? SR.fmtUSD(r.zap12) : '—'],
+      ['Annual-billing saving (vs monthly)', r.makeAnnualSave !== null ? SR.fmtUSD(r.makeAnnualSave) + '/yr' : '—', r.zapAnnualSave !== null ? SR.fmtUSD(r.zapAnnualSave) + '/yr' : '—'],
+      ['Effective cost per 1,000 runs', r.makePer1kRuns !== null ? SR.fmtUSD(r.makePer1kRuns) : '—', r.zapPer1kRuns !== null ? SR.fmtUSD(r.zapPer1kRuns) : '—'],
+      ['Effective cost per 1,000 units', r.makePer1kUnits !== null ? SR.fmtUSD(r.makePer1kUnits) : '—', r.zapPer1kUnits !== null ? SR.fmtUSD(r.zapPer1kUnits) : '—']
+    ];
+    $('compareBody').innerHTML = rows.map(function (row) {
+      return '<tr><td data-label="Metric"><span class="nm">' + row[0] + '</span></td><td data-label="Make"><span class="num-cell">' + cell(row[1]) + '</span></td><td data-label="Zapier"><span class="num-cell">' + cell(row[2]) + '</span></td></tr>';
+    }).join('');
+
+    $('tableHint').innerHTML = 'At <strong>' + SR.fmtInt(r.runs) + ' runs/month</strong> × ' + SR.fmtInt(state.steps) + ' steps: Make needs <strong>' + SR.fmtInt(r.makeCredits) + ' credits</strong> and Zapier needs <strong>' + SR.fmtInt(r.zapTasks) + ' tasks</strong>. Effective cost = chosen plan price ÷ units × 1,000. ' + (state.billing === 'annual' ? 'Annual billing selected.' : 'Monthly billing selected — switch to Annual to compare.');
+
+    /* 12-month curve */
+    var labels = SR.curveLabels();
+    var series = [];
+    if (r.makeCost !== null) series.push({ name: 'Make (' + r.make.plan + ')', color: 'var(--key)', values: labels.map(function (_, i) { return r.makeCost * (i + 1); }) });
+    if (r.zapCost !== null) series.push({ name: 'Zapier (' + r.zapier.plan + ')', color: 'var(--warn-bar)', values: labels.map(function (_, i) { return r.zapCost * (i + 1); }) });
+    $('curve').innerHTML = series.length
+      ? SR.lineChart({ series: series, xLabels: labels, yFormat: SR.fmtAxisUSD, ariaLabel: '12-month cumulative cost for Make and Zapier at the current monthly volume' })
+      : '<div class="callout">No published plan covers both vendors at this volume — contact sales for a quote.</div>';
+    var curveRows = '';
+    for (var i = 0; i < 12; i++) {
+      var mc = r.makeCost !== null ? r.makeCost * (i + 1) : null;
+      var zc = r.zapCost !== null ? r.zapCost * (i + 1) : null;
+      var diff = (mc !== null && zc !== null) ? (zc - mc) : null;
+      curveRows += '<tr><td data-label="Month"><span class="nm">Month ' + (i + 1) + '</span></td><td data-label="Make cumulative"><span class="num-cell">' + (mc !== null ? SR.fmtUSD(mc) : 'Custom') + '</span></td><td data-label="Zapier cumulative"><span class="num-cell">' + (zc !== null ? SR.fmtUSD(zc) : 'Custom') + '</span></td><td data-label="Difference"><span class="num-cell">' + (diff !== null ? (diff >= 0 ? 'Make cheaper by ' : 'Zapier cheaper by ') + SR.fmtUSD(Math.abs(diff)) : '—') + '</span></td></tr>';
+    }
+    $('curveBody').innerHTML = curveRows;
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function saveExtra() { SR.saveState(STORAGE, state); }
+
+  function boot() {
+    SR.loadPricing(['make', 'zapier']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.make || !res.data.platforms.zapier) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'workflows', num: 'workflowsNum', range: 'workflowsRange', min: 0, max: 200, step: 1, int: true, def: 5 },
+        { key: 'runsPerDay', num: 'runsNum', range: 'runsRange', min: 0, max: 5000, step: 1, int: true, def: 30 },
+        { key: 'steps', num: 'stepsNum', range: 'stepsRange', min: 1, max: 20, step: 1, int: true, def: 5 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved && (saved.billing === 'annual' || saved.billing === 'monthly')) state.billing = saved.billing;
+      if (state.billing === 'monthly' && saved === null) state.billing = 'monthly';
+      SR.setSeg('billing', state.billing);
+      wire.sync();
+
+      SR.bindSeg('billing', function (v) {
+        state.billing = v; SR.setSeg('billing', v); saveExtra(); render();
+      });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { workflows: 2, runsPerDay: 20, steps: 4 },
+          agency: { workflows: 15, runsPerDay: 60, steps: 6 },
+          saas: { workflows: 25, runsPerDay: 200, steps: 8 }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.workflows = pk.workflows; state.runsPerDay = pk.runsPerDay; state.steps = pk.steps;
+        wire.sync(); saveExtra(); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

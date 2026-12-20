@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Automation ROI Calculator (Dec 2026): Payback Days &amp; 12-Month Net ROI — StackFee</title>
+<meta name="description" content="Free no-code automation ROI calculator: team hours saved per week × hourly rate minus platform cost and maintenance, with payback days, 12-month cumulative net benefit and ROI %. Uses verified Make plan prices (Dec 2026).">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/automation-roi-calculator">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/automation-roi-calculator">
+<meta property="og:title" content="Automation ROI &amp; Break-Even Calculator">
+<meta property="og:description" content="Hours saved per week × hourly rate vs Make platform cost — monthly net benefit, payback days, 12-month net ROI.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Automation ROI Calculator — StackFee">
+<meta name="twitter:description" content="Team hours saved per week × hourly rate vs platform cost: payback days, 12-month cumulative net benefit and ROI %.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"No-Code Automation ROI & Break-Even Calculator","url":"https://saas-pricing-radar.vercel.app/automation-roi-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate the return on a no-code automation: team hours saved per week times blended hourly rate, minus maintenance hours, platform cost and one-time setup, with payback days, 12-month cumulative net benefit and ROI %.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Automation ROI & Break-Even Calculator","item":"https://saas-pricing-radar.vercel.app/automation-roi-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this automation ROI calculator work?","acceptedAnswer":{"@type":"Answer","text":"Hours saved per week are multiplied by 52 divided by 12 (4.33 weeks per month) to get gross monthly hours; maintenance hours per month are subtracted. The net hours are multiplied by your blended hourly rate to get monthly labor value saved. Subtract the monthly platform cost to get monthly net benefit. The 12-month net subtracts the one-time setup cost: 12 × monthly net benefit − setup cost. Payback days is setup cost divided by the daily net benefit (monthly net ÷ 30.44), rounded up."}},{"@type":"Question","name":"What hourly rate should I enter?","acceptedAnswer":{"@type":"Answer","text":"Use the fully loaded cost of the person whose time is saved: salary plus benefits, taxes and overhead, divided by the hours they work. As a rule of thumb, annual salary ÷ 2,080 working hours × 1.25–1.4 for benefits and overhead. For an agency, a client-billable rate (what you could charge for that hour) can be the better measure."}},{"@type":"Question","name":"Which platform cost shows up by default?","acceptedAnswer":{"@type":"Answer","text":"The plan selector uses Make's verified December 2026 list prices: Free $0 (1,000 credits), Core $16/month ($12 annual) at 10,000 credits, Pro $28 ($21 annual) and Teams $51 ($38 annual). Choose Custom to enter any other tool's monthly cost."}},{"@type":"Question","name":"How are maintenance hours counted?","acceptedAnswer":{"@type":"Answer","text":"Every automation needs occasional fixes when an app changes or an error occurs. Enter the hours per month your team spends maintaining, monitoring and fixing automations; they are subtracted from the gross hours saved before valuing the time. Leaving this at 0 gives a best-case ROI."}},{"@type":"Question","name":"What do payback days mean?","acceptedAnswer":{"@type":"Answer","text":"Payback days is how long it takes for cumulative monthly net benefit to repay the one-time setup cost. For example, with a $600 setup cost and $45/month net benefit, daily net is $45 ÷ 30.44 ≈ $1.48, so payback is $600 ÷ $1.48 ≈ 406 days. The calculator shows 0 days when setup cost is 0, and Never when monthly net benefit is zero or negative."}},{"@type":"Question","name":"How is 12-month net ROI calculated?","acceptedAnswer":{"@type":"Answer","text":"12-month net ROI = (12 × monthly net benefit − setup cost) ÷ (setup cost + 12 × monthly platform cost). It compares the net benefit over the first year with everything the automation cost in that year (setup plus subscription). A negative ROI means the platform and setup cost more than the time saved in year one."}},{"@type":"Question","name":"What if my ROI is negative?","acceptedAnswer":{"@type":"Answer","text":"If monthly net benefit is negative, either the time saved is too small, the hourly rate is too low, or the plan is bigger than you need. Try a smaller plan (for example Make Core instead of Teams), cut maintenance time, or automate a higher-cost workflow. The 12-month cumulative chart shows the month where cumulative net benefit turns positive."}},{"@type":"Question","name":"Is this page affiliated with Make?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent calculator. The Make link on this page is an affiliate link marked rel=sponsored; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are Make's official list prices and are not affected by the commission."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator" aria-current="page">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>No-Code Automation ROI &amp; Break-Even Calculator</h1>
+    <p class="lede">How much is the time your automation saves actually worth? Enter team hours saved per week, your blended hourly cost, the platform plan and one-time setup, and see monthly net benefit, payback days, the 12-month cumulative return curve and net ROI %. <span class="quiet">Make plan prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. <a href="#privacy">Privacy policy</a></p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your automation case</h2>
+        <span class="total-pill" id="hoursPill"><strong>10</strong> net h/mo</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="hoursNum">Team hours saved per week</label>
+          <div class="num-wrap"><input id="hoursNum" type="number" inputmode="decimal" min="0" max="500" step="1" value="12" aria-label="Team hours saved per week"><span class="suffix">h/wk</span></div>
+        </div>
+        <input id="hoursRange" type="range" min="0" max="200" step="1" value="12" aria-label="Team hours saved per week slider">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="rateNum">Blended hourly cost</label>
+          <div class="num-wrap"><span class="aff">$</span><input id="rateNum" type="number" inputmode="decimal" min="0" max="1000" step="1" value="45" aria-label="Blended hourly cost"><span class="suffix">/h</span></div>
+        </div>
+        <input id="rateRange" type="range" min="0" max="300" step="1" value="45" aria-label="Blended hourly cost slider">
+        <p class="hint">Fully loaded cost: salary + benefits + overhead ÷ hours worked. For an agency, the client-billable rate works too.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="maintNum">Maintenance hours</label>
+          <div class="num-wrap"><input id="maintNum" type="number" inputmode="decimal" min="0" max="500" step="1" value="2" aria-label="Maintenance hours per month"><span class="suffix">h/mo</span></div>
+        </div>
+        <input id="maintRange" type="range" min="0" max="100" step="1" value="2" aria-label="Maintenance hours per month slider">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="setupNum">One-time setup cost</label>
+          <div class="num-wrap"><span class="aff">$</span><input id="setupNum" type="number" inputmode="decimal" min="0" max="1000000" step="10" value="200" aria-label="One-time setup cost"><span class="suffix">once</span></div>
+        </div>
+        <input id="setupRange" type="range" min="0" max="10000" step="10" value="200" aria-label="One-time setup cost slider">
+        <p class="hint">Build time (hours × rate) plus any template or consultant fee. Repaid before net ROI turns positive.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="planSel">Platform plan (Make)</label></div>
+        <select id="planSel" class="sel" aria-label="Platform plan"></select>
+        <div class="seg" role="group" aria-label="Billing" style="margin-top:8px">
+          <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (Make −25%)</button>
+        </div>
+        <div id="customWrap" hidden>
+          <div class="field-head" style="margin-top:8px">
+            <label for="customNum">Custom platform cost</label>
+            <div class="num-wrap"><span class="aff">$</span><input id="customNum" type="number" inputmode="decimal" min="0" max="100000" step="1" value="100" aria-label="Custom monthly platform cost"><span class="suffix">/mo</span></div>
+          </div>
+        </div>
+        <p class="hint" id="planHint">Make Core: $16/mo monthly or $12/mo billed annually (10,000 credits, unlimited active scenarios).</p>
+      </div>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap">Monthly net benefit</div>
+          <div class="big"><span id="netBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="netSub">—</div>
+          <div><span class="tag tag-best" id="netTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Payback period</div>
+          <div class="big"><span id="payBig">—</span><span class="unit" id="payUnit"></span></div>
+          <div class="sub" id="paySub">—</div>
+          <div><span class="tag tag-quiet" id="payTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">12-month net ROI</div>
+          <div class="big"><span id="roiBig">—</span></div>
+          <div class="sub" id="roiSub">—</div>
+          <div><span class="tag tag-quiet" id="roiTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">12-month cumulative net benefit</h2>
+          <span class="card-note">after setup and platform cost</span>
+        </div>
+        <div id="curve"></div>
+        <p class="hint" id="curveHint">Cumulative net = months × monthly net benefit − one-time setup cost. The point where the line crosses $0 is your payback.</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Breakdown</h2>
+          <span class="card-note" id="billingNote">Monthly billing</span>
+        </div>
+        <div class="rows" id="rows"></div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card cta-card is-sponsor" aria-labelledby="ctaTitle">
+        <div>
+          <h2 id="ctaTitle">Start small with Make</h2>
+          <p>Make's Free plan includes 1,000 credits/month so you can build and test a workflow before paying. Core ($16/mo, or $12/mo billed annually) adds unlimited active scenarios, 1-minute scheduling and 10,000 credits — enough for most first automations.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-key" href="https://www.make.com/en/register?pc=stackfee" target="_blank" rel="sponsored noopener">Start on Make (affiliate) ↗</a>
+          <a class="btn btn-fill" href="https://www.make.com/pricing" target="_blank" rel="noopener">Make official pricing ↗</a>
+        </div>
+        <p class="hint">Make link is an affiliate link (code <code>stackfee</code>, rel="sponsored noopener"): if you sign up, we may earn a 35% commission for 12 months at no extra cost to you. Prices are Make's official US list prices and are not affected by the commission.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Monthly gross hours saved</strong> = hours saved per week × 52 ÷ 12 (4.33 weeks per month). <strong>Net hours</strong> = gross − maintenance hours per month (never below 0).</li>
+          <li><strong>Monthly labor value</strong> = net hours × blended hourly cost. <strong>Monthly net benefit</strong> = monthly labor value − platform cost.</li>
+          <li><strong>Payback</strong> = one-time setup cost ÷ (monthly net benefit ÷ 30.44) days, rounded up. Shown as 0 days when setup is 0; <em>Never</em> when monthly net benefit is 0 or negative.</li>
+          <li><strong>12-month net</strong> = 12 × monthly net benefit − setup cost. <strong>12-month ROI</strong> = 12-month net ÷ (setup cost + 12 × monthly platform cost).</li>
+          <li><strong>Platform cost</strong> uses Make's verified list prices: Free $0 · Core $16/mo ($12 annual) · Pro $28 ($21) · Teams $51 ($38) at 10,000 credits; Custom lets you enter any other monthly cost. Make's Enterprise plan is custom-priced and not listed.</li>
+          <li>Hourly cost and hours saved are your estimates. Excludes taxes and the value of faster response times or fewer errors.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>How does this automation ROI calculator work?</summary>
+        <div class="faq-body"><p>Hours saved per week are multiplied by 52 divided by 12 (4.33 weeks per month) to get gross monthly hours; maintenance hours per month are subtracted. The net hours are multiplied by your blended hourly rate to get monthly labor value saved. Subtract the monthly platform cost to get monthly net benefit. The 12-month net subtracts the one-time setup cost: 12 × monthly net benefit − setup cost. Payback days is setup cost divided by the daily net benefit (monthly net ÷ 30.44), rounded up.</p></div>
+      </details>
+      <details>
+        <summary>What hourly rate should I enter?</summary>
+        <div class="faq-body"><p>Use the fully loaded cost of the person whose time is saved: salary plus benefits, taxes and overhead, divided by the hours they work. As a rule of thumb, annual salary ÷ 2,080 working hours, then × 1.25–1.4 for benefits and overhead. For an agency, a client-billable rate (what you could charge for that hour) can be the better measure.</p></div>
+      </details>
+      <details>
+        <summary>Which platform cost shows up by default?</summary>
+        <div class="faq-body"><p>The plan selector uses Make's verified December 2026 list prices: Free $0 (1,000 credits), Core $16/month ($12 annual) at 10,000 credits, Pro $28 ($21 annual) and Teams $51 ($38 annual). Choose Custom to enter any other tool's monthly cost.</p></div>
+      </details>
+      <details>
+        <summary>How are maintenance hours counted?</summary>
+        <div class="faq-body"><p>Every automation needs occasional fixes when an app changes or an error occurs. Enter the hours per month your team spends maintaining, monitoring and fixing automations; they are subtracted from the gross hours saved before valuing the time. Leaving this at 0 gives a best-case ROI.</p></div>
+      </details>
+      <details>
+        <summary>What do payback days mean?</summary>
+        <div class="faq-body"><p>Payback days is how long it takes for cumulative monthly net benefit to repay the one-time setup cost. With a $600 setup cost and $45/month net benefit, daily net is $45 ÷ 30.44 ≈ $1.48, so payback is $600 ÷ $1.48 ≈ 406 days. The calculator shows 0 days when setup cost is 0, and <em>Never</em> when monthly net benefit is zero or negative.</p></div>
+      </details>
+      <details>
+        <summary>How is 12-month net ROI calculated?</summary>
+        <div class="faq-body"><p>12-month net ROI = (12 × monthly net benefit − setup cost) ÷ (setup cost + 12 × monthly platform cost). It compares the net benefit over the first year with everything the automation cost in that year (setup plus subscription). A negative ROI means the platform and setup cost more than the time saved in year one.</p></div>
+      </details>
+      <details>
+        <summary>What if my ROI is negative?</summary>
+        <div class="faq-body"><p>If monthly net benefit is negative, either the time saved is too small, the hourly rate is too low, or the plan is bigger than you need. Try a smaller plan (for example Make Core instead of Teams), cut maintenance time, or automate a higher-cost workflow. The 12-month cumulative chart shows the month where cumulative net benefit turns positive.</p></div>
+      </details>
+      <details>
+        <summary>Is this page affiliated with Make?</summary>
+        <div class="faq-body"><p>No. This is an independent calculator. The Make link on this page is an affiliate link marked <code>rel="sponsored"</code>; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are Make's official list prices and are not affected by the commission.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Make — <a href="https://www.make.com/pricing" target="_blank" rel="noopener">make.com/pricing</a> (Free, Core, Pro, Teams and the credit ladder)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee calculators for this decision</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/make-vs-zapier">
+        <span class="tag tag-quiet">Compare</span>
+        <h3>Make vs Zapier Calculator</h3>
+        <p>Credits vs tasks with multi-step workflows and a 12-month cost curve.</p>
+        <span class="go">Open Make vs Zapier →</span>
+      </a>
+      <a class="tool-card" href="/make-vs-n8n">
+        <span class="tag tag-quiet">Compare</span>
+        <h3>Make vs n8n Calculator</h3>
+        <p>Operations vs executions — find the step count where costs cross over.</p>
+        <span class="go">Open Make vs n8n →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_automation_roi_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Cookies and third-party technology from affiliate links</h3>
+    <p>Some outbound links on this page are affiliate links (currently the Make link, marked <code>rel="sponsored"</code>). If you click one, the partner — Make (Celonis) and the services that track the referral — may place a cookie or similar third-party technology in your browser to record that you came from this site and, if you sign up, to credit the referral. Make's affiliate cookie lasts 30 days. That cookie is set by the partner, not by this site; we do not receive your personal information through it.</p>
+    <p>You can stop or remove these cookies at any time: block third-party cookies or clear cookies in your browser settings, use a private browsing window, or use your browser's cookie controls. Blocking cookies does not stop the link from opening the partner's page — you still land on the same official site.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to Make's official pricing page and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (Make affiliate code <code>stackfee</code>) and is marked <code>rel="sponsored noopener"</code>: if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Every other vendor link goes to the vendor's official pricing page with <code>rel="noopener"</code>. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Make prices are USD list prices from make.com/pricing and exclude taxes, extra credit bundles, add-ons and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. ROI estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Make. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/make-vs-zapier">Make vs Zapier</a><a href="/make-vs-n8n">Make vs n8n</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"make","name":"Make","category":"automation","kind":"plans","pricing_unit":"USD per month · credit-based","verified_date":"2026-12-19","source_url":"https://www.make.com/pricing","source_label":"Make pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Make's billing unit is the credit — one module action usually consumes 1 credit (since Aug 27). Prices scale with monthly credits: the plans below are the official US list prices at the default 10,000 credits/month. Annual billing saves 25% at 10,000 credits. Extra credits can be bought in bundles of 1,000 or 10,000 and expire at the end of the term; Core, Pro and Teams can auto-buy 10,000 credits when running low. Free plan: 2 active scenarios, 15-minute minimum interval between runs.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"1,000 credits/month · 2 active scenarios · 15-minute minimum interval","notes":""},{"name":"Core","monthly":16,"annual":12,"price_unit":"per month · 10,000 credits","included":"Unlimited active scenarios · 1-minute scheduling · Make API","notes":""},{"name":"Pro","monthly":28,"annual":21,"price_unit":"per month · 10,000 credits","included":"Everything in Core + priority execution · custom variables · full-text execution log search","notes":""},{"name":"Teams","monthly":51,"annual":38,"price_unit":"per month · 10,000 credits","included":"Everything in Pro + teams and team roles","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Custom functions · enterprise app integrations · 24/7 support · overage protection · SSO","notes":""}],"ladder":[{"ops":1000,"plan":"Free","monthly":0,"annual":0},{"ops":10000,"plan":"Core","monthly":16,"annual":12},{"ops":10000,"plan":"Pro","monthly":28,"annual":21},{"ops":10000,"plan":"Teams","monthly":51,"annual":38},{"ops":20000,"plan":"Core","monthly":28,"annual":21},{"ops":20000,"plan":"Pro","monthly":51,"annual":38},{"ops":20000,"plan":"Teams","monthly":94,"annual":69},{"ops":40000,"plan":"Core","monthly":51,"annual":38},{"ops":40000,"plan":"Pro","monthly":94,"annual":69},{"ops":40000,"plan":"Teams","monthly":175,"annual":129},{"ops":80000,"plan":"Core","monthly":97,"annual":72},{"ops":80000,"plan":"Pro","monthly":161,"annual":118},{"ops":80000,"plan":"Teams","monthly":305,"annual":225},{"ops":150000,"plan":"Core","monthly":175,"annual":129},{"ops":150000,"plan":"Pro","monthly":271,"annual":199},{"ops":150000,"plan":"Teams","monthly":515,"annual":379},{"ops":300000,"plan":"Core","monthly":321,"annual":237},{"ops":300000,"plan":"Pro","monthly":474,"annual":349},{"ops":300000,"plan":"Teams","monthly":900,"annual":663},{"ops":500000,"plan":"Pro","monthly":724,"annual":533},{"ops":500000,"plan":"Teams","monthly":1376,"annual":1013},{"ops":750000,"plan":"Pro","monthly":1018,"annual":750},{"ops":750000,"plan":"Teams","monthly":1934,"annual":1425},{"ops":1000000,"plan":"Pro","monthly":1321,"annual":973},{"ops":1000000,"plan":"Teams","monthly":2472,"annual":1821},{"ops":1500000,"plan":"Pro","monthly":1903,"annual":1402},{"ops":1500000,"plan":"Teams","monthly":3476,"annual":2561},{"ops":2000000,"plan":"Pro","monthly":2431,"annual":1791},{"ops":2000000,"plan":"Teams","monthly":4326,"annual":3187},{"ops":2500000,"plan":"Pro","monthly":3002,"annual":2211},{"ops":2500000,"plan":"Teams","monthly":5310,"annual":3912},{"ops":3000000,"plan":"Pro","monthly":3501,"annual":2579},{"ops":3000000,"plan":"Teams","monthly":6083,"annual":4481},{"ops":4000000,"plan":"Pro","monthly":4543,"annual":3347},{"ops":4000000,"plan":"Teams","monthly":7773,"annual":5726},{"ops":5000000,"plan":"Pro","monthly":5566,"annual":4100},{"ops":5000000,"plan":"Teams","monthly":9412,"annual":6934},{"ops":6000000,"plan":"Pro","monthly":6542,"annual":4820},{"ops":6000000,"plan":"Teams","monthly":11193,"annual":8245},{"ops":7000000,"plan":"Pro","monthly":7543,"annual":5556},{"ops":7000000,"plan":"Teams","monthly":12755,"annual":9396},{"ops":8000000,"plan":"Pro","monthly":8491,"annual":6255},{"ops":8000000,"plan":"Teams","monthly":14525,"annual":10700}],"watch":{"url":"https://www.make.com/pricing","render":"server","markers":[{"label":"Core at 10,000 credits: $12/mo annual ($1.20 / 1,000 credits)","pattern":"Core Save 25% \\$12 /mo"},{"label":"Pro at 10,000 credits: $21/mo annual","pattern":"Pro Save 25% Popular \\$21 /mo"},{"label":"Teams at 10,000 credits: $38/mo annual","pattern":"Teams Save 25% \\$38 /mo"}],"note":"Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.","last_fingerprint":"90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":true,"program":"Make Affiliate Program","url":"https://www.make.com/en/register?pc=stackfee","code":"stackfee","commission":"35% of eligible subscription payments for the first 12 months (first 12 subscription payments made within 12 months of sign-up), up to $10,000 per referral","joined_date":"2026-12-19","payout":"Wise only; payout can be requested at $100+ with 3 unique paying users","terms_url":"https://www.make.com/affiliate","note":"Make affiliate link is connected (affiliate code stackfee, joined Dec 19, 2026) — the link above is marked rel=\"sponsored noopener\". If you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected."},"ladder_note":"Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.","ladder_unit":"credits / month","last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.PLAN_KEYS = ['free', 'core', 'pro', 'teams', 'custom'];
+  M.planPrice = function (data, planKey, billing, customCost) {
+    if (planKey === 'custom') {
+      var c = SR.clamp(customCost, 0, 1e9, 0);
+      return { label: 'Custom plan', price: c, found: true };
+    }
+    var plans = (data.platforms.make && data.platforms.make.plans) || [];
+    var match = null;
+    plans.forEach(function (p) {
+      if (String(p.name).toLowerCase() === String(planKey).toLowerCase()) match = p;
+    });
+    if (!match || match.monthly === null || match.monthly === undefined) return { label: 'Custom plan', price: null, found: false };
+    var price = (billing === 'annual' && match.annual !== null && match.annual !== undefined) ? Number(match.annual) : Number(match.monthly);
+    var usedMonthly = billing === 'annual' && (match.annual === null || match.annual === undefined);
+    return { label: 'Make ' + match.name, price: price, found: true, usedMonthlyFallback: usedMonthly };
+  };
+  M.calc = function (data, inp) {
+    var hours = SR.clamp(inp.hoursPerWeek, 0, 10000, 0);
+    var rate = SR.clamp(inp.hourlyRate, 0, 100000, 0);
+    var maint = SR.clamp(inp.maintenanceHours, 0, 10000, 0);
+    var setup = SR.clamp(inp.setupCost, 0, 1e12, 0);
+    var billing = inp.billing === 'annual' ? 'annual' : 'monthly';
+    var plan = M.planPrice(data, inp.plan || 'core', billing, inp.customCost);
+    var planPrice = plan.found ? plan.price : 0;
+    var grossHours = hours * 52 / 12;
+    var netHours = Math.max(0, grossHours - maint);
+    var monthlyValue = netHours * rate;
+    var monthlyNet = monthlyValue - planPrice;
+    var annualNet = monthlyNet * 12 - setup;
+    var totalCost12 = setup + planPrice * 12;
+    var roi12 = totalCost12 > 0 ? annualNet / totalCost12 : null;
+    var paybackDays = null;
+    if (setup <= 0) paybackDays = monthlyNet >= 0 ? 0 : null;
+    else if (monthlyNet > 0) paybackDays = Math.ceil(setup / (monthlyNet / 30.44));
+    var cum = [];
+    for (var m = 1; m <= 12; m++) cum.push(m * monthlyNet - setup);
+    var paybackMonth = null;
+    for (var i = 0; i < 12; i++) { if (cum[i] >= 0) { paybackMonth = i + 1; break; } }
+    return {
+      grossHours: grossHours, netHours: netHours, monthlyValue: monthlyValue,
+      planPrice: planPrice, planLabel: plan.label, planFound: plan.found, planUsedMonthlyFallback: !!plan.usedMonthlyFallback,
+      monthlyNet: monthlyNet, annualNet: annualNet, setup: setup,
+      totalCost12: totalCost12, roi12: roi12,
+      paybackDays: paybackDays, paybackMonth: paybackMonth,
+      cumulative: cum, billing: billing
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_automationRoi = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('netBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_automation_roi_v1';
+  var state = { hoursPerWeek: 12, hourlyRate: 45, maintenanceHours: 2, setupCost: 200, plan: 'core', billing: 'monthly', customCost: 100 };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function planHint(r) {
+    var mk = data.platforms.make;
+    var parts = [];
+    (mk.plans || []).forEach(function (p) {
+      if (p.monthly === null || p.monthly === undefined) return;
+      if (p.name === 'Enterprise') return;
+      var mo = SR.fmtUSD(p.monthly), an = (p.annual === null || p.annual === undefined) ? null : SR.fmtUSD(p.annual);
+      parts.push(p.name + ' ' + mo + (an ? ' (' + an + ' annual)' : ''));
+    });
+    return 'Make list prices: ' + parts.join(' · ') + '. Yearly billing shows the monthly equivalent. Enterprise is custom-priced.';
+  }
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('hoursPill').innerHTML = '<strong>' + SR.fmtNum(r.netHours, 1) + '</strong> net h/mo';
+    $('billingNote').textContent = state.billing === 'annual' ? 'Annual billing' : 'Monthly billing';
+    $('planHint').textContent = planHint(r);
+    $('customWrap').hidden = state.plan !== 'custom';
+
+    /* summary */
+    $('netBig').textContent = SR.fmtUSD(r.monthlyNet);
+    $('netSub').textContent = 'Labor saved ' + SR.fmtUSD(r.monthlyValue) + '/mo − platform ' + SR.fmtUSD(r.planPrice) + '/mo' + (r.planUsedMonthlyFallback ? ' (monthly rate: no annual price)' : '');
+    if (r.monthlyNet > 0) { $('netTag').textContent = 'Positive monthly return'; $('netTag').className = 'tag tag-best'; }
+    else if (r.monthlyNet === 0) { $('netTag').textContent = 'Break-even'; $('netTag').className = 'tag tag-quiet'; }
+    else { $('netTag').textContent = 'Negative — platform costs more than time saved'; $('netTag').className = 'tag tag-warn'; }
+
+    if (r.paybackDays === null) {
+      $('payBig').textContent = 'Never';
+      $('payUnit').textContent = '';
+      $('paySub').textContent = r.monthlyNet <= 0 ? 'Monthly net benefit is zero or negative, so setup cost is never repaid.' : '—';
+      $('payTag').textContent = 'no payback at this rate';
+      $('payTag').className = 'tag tag-warn';
+    } else if (r.paybackDays === 0) {
+      $('payBig').textContent = '0';
+      $('payUnit').textContent = 'days';
+      $('paySub').textContent = 'No one-time setup cost — net benefit starts in month 1.';
+      $('payTag').textContent = 'immediate';
+      $('payTag').className = 'tag tag-best';
+    } else {
+      $('payBig').textContent = SR.fmtInt(r.paybackDays);
+      $('payUnit').textContent = 'days';
+      $('paySub').textContent = SR.fmtUSD(r.setup) + ' setup ÷ ' + SR.fmtUSD(r.monthlyNet / 30.44) + '/day net ≈ ' + SR.fmtNum(r.paybackDays / 30.44, 1) + ' months' + (r.paybackMonth ? ' (within month ' + r.paybackMonth + ')' : ' (after month 12)');
+      $('payTag').textContent = r.paybackMonth && r.paybackMonth <= 12 ? 'repays within month ' + r.paybackMonth : 'payback after month 12';
+      $('payTag').className = 'tag ' + (r.paybackMonth && r.paybackMonth <= 12 ? 'tag-best' : 'tag-warn');
+    }
+
+    if (r.roi12 === null) {
+      $('roiBig').textContent = '—';
+      $('roiSub').textContent = 'No cost to compare against.';
+    } else {
+      $('roiBig').textContent = SR.fmtPct(r.roi12, 0);
+      $('roiSub').textContent = '12-mo net ' + SR.fmtUSD(r.annualNet) + ' on ' + SR.fmtUSD(r.totalCost12) + ' total cost (setup + 12 × platform)';
+    }
+    if (r.roi12 !== null && r.roi12 >= 3) { $('roiTag').textContent = '3×+ return in year 1'; $('roiTag').className = 'tag tag-best'; }
+    else if (r.roi12 !== null && r.roi12 >= 0) { $('roiTag').textContent = 'positive but under 3×'; $('roiTag').className = 'tag tag-quiet'; }
+    else if (r.roi12 !== null) { $('roiTag').textContent = 'negative year-one ROI'; $('roiTag').className = 'tag tag-warn'; }
+
+    /* chart: 12-month cumulative net */
+    var labels = SR.curveLabels();
+    $('curve').innerHTML = SR.lineChart({
+      series: [{ name: 'Cumulative net benefit (after setup)', color: 'var(--key)', values: r.cumulative }],
+      xLabels: labels, yFormat: SR.fmtAxisUSD,
+      ariaLabel: 'Cumulative net benefit over 12 months after setup cost and platform subscription'
+    });
+    $('curveHint').textContent = 'Month 1 starts at ' + SR.fmtUSD(r.cumulative[0]) + ' (one month of net benefit minus ' + SR.fmtUSD(r.setup) + ' setup); month 12 cumulative net is ' + SR.fmtUSD(r.cumulative[11]) + '.';
+
+    /* breakdown rows */
+    var rows = [
+      ['Gross hours saved', SR.fmtNum(r.grossHours, 1) + ' h/mo', 'hours saved/week × 52 ÷ 12'],
+      ['Maintenance hours', '− ' + SR.fmtNum(state.maintenanceHours, 1) + ' h/mo', 'monitoring and fixes'],
+      ['Net hours saved', SR.fmtNum(r.netHours, 1) + ' h/mo', 'gross − maintenance'],
+      ['Blended hourly cost', SR.fmtUSD(state.hourlyRate) + '/h', 'salary + benefits + overhead'],
+      ['Monthly labor value saved', SR.fmtUSD(r.monthlyValue), 'net hours × hourly cost'],
+      ['Platform cost (' + r.planLabel + ')', '− ' + SR.fmtUSD(r.planPrice) + '/mo', state.billing === 'annual' ? 'annual-billed monthly equivalent' : 'monthly billing'],
+      ['Monthly net benefit', SR.fmtUSD(r.monthlyNet), 'labor value − platform'],
+      ['One-time setup cost', SR.fmtUSD(r.setup), 'paid once before payback'],
+      ['12-month net benefit', SR.fmtUSD(r.annualNet), '12 × monthly net − setup'],
+      ['12-month total cost', SR.fmtUSD(r.totalCost12), 'setup + 12 × platform'],
+      ['12-month net ROI', r.roi12 === null ? '—' : SR.fmtPct(r.roi12, 1), '12-mo net ÷ 12-mo total cost']
+    ];
+    $('rows').innerHTML = rows.map(function (row, i) {
+      var total = (row[0] === 'Monthly net benefit' || row[0] === '12-month net benefit');
+      return '<div class="row-item' + (total ? ' is-total' : '') + '"><span class="k">' + row[0] + '<span class="sub">' + row[2] + '</span></span><span class="v">' + row[1] + '</span></div>';
+    }).join('');
+    $('tableHint').innerHTML = 'All figures in USD. Platform plan: <strong>' + SR.escapeHtml(r.planLabel) + '</strong> at ' + SR.fmtUSD(r.planPrice) + '/mo. 12-month ROI uses total cost of ' + SR.fmtUSD(r.totalCost12) + '.';
+  }
+
+  function populatePlans() {
+    var mk = data.platforms.make;
+    var sel = $('planSel');
+    var html = '';
+    (mk.plans || []).forEach(function (p) {
+      if (p.monthly === null || p.monthly === undefined) return;
+      if (p.name === 'Enterprise') return;
+      var key = String(p.name).toLowerCase();
+      var mo = SR.fmtUSD(p.monthly);
+      var an = (p.annual === null || p.annual === undefined) ? '' : ' · ' + SR.fmtUSD(p.annual) + ' annual';
+      html += '<option value="' + key + '">' + SR.escapeHtml(p.name) + ' — ' + mo + '/mo' + an + ' · ' + SR.escapeHtml(p.price_unit || '') + '</option>';
+    });
+    html += '<option value="custom">Custom monthly cost…</option>';
+    sel.innerHTML = html;
+  }
+
+  function boot() {
+    SR.loadPricing(['make']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.make) {
+        $('curve').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      populatePlans();
+      wire = SR.wire(state, [
+        { key: 'hoursPerWeek', num: 'hoursNum', range: 'hoursRange', min: 0, max: 500, step: 1, def: 12 },
+        { key: 'hourlyRate', num: 'rateNum', range: 'rateRange', min: 0, max: 1000, step: 1, def: 45 },
+        { key: 'maintenanceHours', num: 'maintNum', range: 'maintRange', min: 0, max: 500, step: 1, def: 2 },
+        { key: 'setupCost', num: 'setupNum', range: 'setupRange', min: 0, max: 1000000, step: 10, def: 200 },
+        { key: 'customCost', num: 'customNum', min: 0, max: 100000, step: 1, def: 100 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved) {
+        if (typeof saved.plan === 'string' && M.PLAN_KEYS.indexOf(saved.plan) >= 0) state.plan = saved.plan;
+        if (saved.billing === 'annual' || saved.billing === 'monthly') state.billing = saved.billing;
+      }
+      SR.setSeg('billing', state.billing);
+      $('planSel').value = state.plan;
+      wire.sync();
+
+      $('planSel').addEventListener('change', function () {
+        state.plan = $('planSel').value;
+        SR.saveState(STORAGE, state); render();
+      });
+      SR.bindSeg('billing', function (v) { state.billing = v; SR.setSeg('billing', v); SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { hoursPerWeek: 5, hourlyRate: 50, maintenanceHours: 1, setupCost: 100, plan: 'core', billing: 'monthly' },
+          agency: { hoursPerWeek: 30, hourlyRate: 45, maintenanceHours: 5, setupCost: 600, plan: 'pro', billing: 'annual' },
+          saas: { hoursPerWeek: 120, hourlyRate: 60, maintenanceHours: 15, setupCost: 2000, plan: 'teams', billing: 'annual' }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.hoursPerWeek = pk.hoursPerWeek; state.hourlyRate = pk.hourlyRate;
+        state.maintenanceHours = pk.maintenanceHours; state.setupCost = pk.setupCost;
+        state.plan = pk.plan; state.billing = pk.billing;
+        $('planSel').value = state.plan; SR.setSeg('billing', state.billing);
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

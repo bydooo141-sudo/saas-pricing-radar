@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Make vs n8n Cost Calculator (Dec 2026): Operations vs Executions &amp; Step Break-Even — StackFee</title>
+<meta name="description" content="Free Make vs n8n calculator: n8n bills per workflow execution whatever its steps while Make bills per operation. Enter monthly executions and steps per workflow to see the cheapest plan for each, the step count where the costs cross over and the 12-month curve.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/make-vs-n8n">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/make-vs-n8n">
+<meta property="og:title" content="Make vs n8n Cost Calculator — Operations vs Executions">
+<meta property="og:description" content="Make bills per operation, n8n bills per execution regardless of steps. Drag the steps-per-workflow slider to see monthly cost, the crossover step count and the 12-month total.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Make vs n8n Cost Calculator — StackFee">
+<meta name="twitter:description" content="Operations vs executions: monthly cost for the cheapest published Make and n8n Cloud plans, crossover steps and 12-month curve. Verified Dec 2026 prices.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Make vs n8n Cost Calculator","url":"https://saas-pricing-radar.vercel.app/make-vs-n8n","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare Make credits (billed per module operation) with n8n Cloud executions (billed per workflow run regardless of steps). Enter monthly executions and steps per workflow to see the cheapest plan, crossover step count and 12-month cost.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Make vs n8n Cost Calculator","item":"https://saas-pricing-radar.vercel.app/make-vs-n8n"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the architectural difference between Make and n8n billing?","acceptedAnswer":{"@type":"Answer","text":"Make bills per operation: one credit per module action, so a 10-step workflow consumes about 10 credits per run. n8n Cloud bills per workflow execution: a run from start to finish counts once however many steps it has. The more steps a workflow has, the more favourable n8n's execution model becomes."}},{"@type":"Question","name":"When does Make become more expensive than n8n?","acceptedAnswer":{"@type":"Answer","text":"It depends on your monthly executions and the plan tiers. At 20,000 executions/month, Make credits grow by 20,000 per step while n8n stays at one execution per run. The calculator sweeps steps 1 to 60 at your volume and reports the smallest step count at which Make's cheapest published plan costs as much as n8n Cloud's."}},{"@type":"Question","name":"n8n prices are in euros. How are they converted to US dollars?","acceptedAnswer":{"@type":"Answer","text":"n8n bills in EUR. For comparison the calculator converts n8n's EUR list price at the mid-market rate of 1 EUR = 1.0667 USD (xe.com, December 19, 2026). Your card issuer's exchange rate on the day you are billed will differ slightly."}},{"@type":"Question","name":"Does the comparison include n8n's free self-hosted Community Edition?","acceptedAnswer":{"@type":"Answer","text":"No. The comparison is n8n Cloud's published plans (Starter, Pro 10K and Pro 50K executions) against Make's cloud credit ladder. n8n's Community Edition is free but self-hosted (you pay for a server and maintenance), and Business is self-hosted only with a cloud waitlist, so both are excluded from the cloud ladder."}},{"@type":"Question","name":"What happens above 50,000 n8n executions per month?","acceptedAnswer":{"@type":"Answer","text":"The largest published n8n Cloud tier is Pro at 50,000 executions per month (€144 monthly / €120 annual). Above that, n8n is Enterprise / custom (contact sales). Make's published credit ladder continues to 8,000,000 credits per month, so at high volume only Make has a published price in this calculator."}},{"@type":"Question","name":"How much does annual billing save?","acceptedAnswer":{"@type":"Answer","text":"Make's annual billing saves 25% at every published credit tier (for example Pro at 10,000 credits is $21/month annual vs $28 monthly). n8n Cloud's annual billing saves 17% (Starter €20 vs €24, Pro 10K €50 vs €60, Pro 50K €120 vs €144)."}},{"@type":"Question","name":"What about overages on n8n and Make?","acceptedAnswer":{"@type":"Answer","text":"n8n overage fees are capped on Starter and Pro. Make sells extra credits in 1,000 or 10,000 bundles that expire at the end of the term, and Core, Pro and Teams can auto-buy 10,000 credits when running low. This calculator picks the cheapest published plan that covers the volume, so you do not need to rely on overages."}},{"@type":"Question","name":"Is this page affiliated with Make or n8n?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent calculator. The Make link on this page is an affiliate link marked rel=sponsored; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings use the same official list prices and are not affected. The n8n link is a plain link to n8n's official pricing page."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n" aria-current="page">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>Make vs n8n Cloud: Execution vs Operation Cost Calculator</h1>
+    <p class="lede">Make bills one credit per module action. n8n Cloud bills one execution per workflow run — however many steps it has. Set your monthly executions and drag the steps-per-workflow slider to see the cheapest published plan for each, the step count where the costs cross over, and the 12-month difference. <span class="quiet">Official list prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. The n8n link is a plain link to n8n's official pricing page. <a href="#privacy">Privacy policy</a></p>
+    <p class="meta-line">
+      <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your workflows</h2>
+        <span class="total-pill" id="execPill"><strong>20,000</strong> runs/mo</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="execNum">Monthly workflow executions</label>
+          <div class="num-wrap"><input id="execNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="20000" aria-label="Monthly workflow executions"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="execRange" type="range" min="0" max="100" step="1" value="50" aria-label="Monthly workflow executions slider (log scale)">
+        <p class="hint">Each workflow run = 1 n8n execution. On Make it costs as many credits as the workflow has steps.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="stepsNum">Steps (modules) per workflow</label>
+          <div class="num-wrap"><input id="stepsNum" type="number" inputmode="numeric" min="1" max="60" step="1" value="6" aria-label="Steps per workflow"><span class="suffix">steps</span></div>
+        </div>
+        <input id="stepsRange" type="range" min="1" max="60" step="1" value="6" aria-label="Steps per workflow slider">
+        <p class="hint">Drag this to see the architectural difference: Make credits = executions × steps, while n8n executions stay flat.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label" id="billLabel">Billing</span></div>
+        <div class="seg" role="group" aria-labelledby="billLabel">
+          <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (Make −25% · n8n −17%)</button>
+        </div>
+      </div>
+
+      <p class="hint">Make credits use the published 1K–8M credit ladder (US list prices). n8n Cloud uses Starter 2,500, Pro 10,000 and Pro 50,000 executions in EUR, converted at 1 EUR = 1.0667 USD for ranking. n8n's self-hosted Business plan is excluded.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap" id="mainCap">Cheaper option</div>
+          <div class="big"><span id="mainBig">—</span><span class="unit" id="mainUnit"></span></div>
+          <div class="sub" id="mainSub">—</div>
+          <div><span class="tag tag-best" id="mainTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Make · monthly cost</div>
+          <div class="big"><span id="makeBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="makeSub">—</div>
+          <div><span class="tag tag-quiet" id="makeTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">n8n Cloud · monthly cost</div>
+          <div class="big"><span id="n8nBig">—</span><span class="unit">/mo</span></div>
+          <div class="sub" id="n8nSub">—</div>
+          <div><span class="tag tag-quiet" id="n8nTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Monthly cost at your volume</h2>
+          <span class="card-note" id="chartNote">cheapest published plan per vendor</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <div class="callout info" id="crossoverCallout">—</div>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Breakdown — Make vs n8n Cloud</h2>
+          <span class="card-note" id="billingNote">Monthly billing</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Metric</th><th scope="col">Make</th><th scope="col">n8n Cloud</th></tr>
+            </thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="stepsTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="stepsTitle">Cost by steps per workflow</h2>
+          <span class="card-note">at the same monthly executions</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Steps</th><th scope="col">Make credits</th><th scope="col">Make plan · $/mo</th><th scope="col">n8n plan · $/mo</th><th scope="col">Cheaper</th></tr>
+            </thead>
+            <tbody id="stepsBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Make cost rises with every step (more credits); n8n Cloud stays the same at a given execution volume because one run counts once whatever its length.</p>
+      </section>
+
+      <section class="card" aria-labelledby="curveTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="curveTitle">12-month cost curve</h2>
+          <span class="card-note">cumulative spend at this volume</span>
+        </div>
+        <div id="curve"></div>
+        <details class="data-table">
+          <summary>Show the 12-month numbers</summary>
+          <div class="table-scroll">
+            <table class="cmp">
+              <thead><tr><th scope="col">Month</th><th scope="col">Make cumulative</th><th scope="col">n8n cumulative (USD equiv.)</th><th scope="col">Difference</th></tr></thead>
+              <tbody id="curveBody"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="hint">Assumes the same monthly executions all year. n8n is billed in EUR and converted at 1 EUR = 1.0667 USD (xe.com, Dec 19, 2026).</p>
+      </section>
+
+      <section class="card cta-card is-sponsor" aria-labelledby="ctaTitle">
+        <div>
+          <h2 id="ctaTitle">Try Make on your workflows</h2>
+          <p>Make starts free with 1,000 credits/month; Core at 10,000 credits is $16/mo monthly or $12/mo annual, Pro is $28 / $21 and Teams $51 / $38. Annual billing saves 25%.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-key" href="https://www.make.com/en/register?pc=stackfee" target="_blank" rel="sponsored noopener">Start on Make (affiliate) ↗</a>
+          <a class="btn btn-fill" href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n official pricing ↗</a>
+        </div>
+        <p class="hint">Make link is an affiliate link (code <code>stackfee</code>, rel="sponsored noopener"): if you sign up, we may earn a 35% commission for 12 months at no extra cost to you. Prices are Make's official US list prices and are not affected by the commission.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Make credits</strong> = monthly executions × steps per workflow. Make bills one credit per module action; we treat one step as one module (including the trigger).</li>
+          <li><strong>n8n Cloud executions</strong> = monthly executions. A run from start to finish counts once, however many nodes it contains.</li>
+          <li><strong>Plan chosen</strong> = cheapest published tier that covers the volume. Make: 1,000–8,000,000 credit ladder (Core, Pro, Teams; US list prices). n8n: Starter 2,500 (€24/€20), Pro 10,000 (€60/€50), Pro 50,000 (€144/€120). Business (40,000, self-hosted only) is excluded.</li>
+          <li><strong>Crossover steps</strong> = smallest step count from 1 to 60 where Make's cheapest plan costs the same or more than n8n Cloud at your execution volume (using the selected billing).</li>
+          <li><strong>Currency:</strong> n8n bills in EUR. USD figures convert at the xe.com mid-market rate of 1 EUR = 1.0667 USD (Dec 19, 2026). Your card's rate may differ.</li>
+          <li>Excludes taxes, overage bundles, premium apps and self-hosting costs. Rates come from <code>data/pricing.json</code>, updated by the daily pricing check.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is the architectural difference between Make and n8n billing?</summary>
+        <div class="faq-body"><p>Make bills per operation: one credit per module action, so a 10-step workflow consumes about 10 credits per run. n8n Cloud bills per workflow execution: a run from start to finish counts once however many steps it has. The more steps a workflow has, the more favourable n8n's execution model becomes.</p></div>
+      </details>
+      <details>
+        <summary>When does Make become more expensive than n8n?</summary>
+        <div class="faq-body"><p>It depends on your monthly executions and the plan tiers. At 20,000 executions/month, Make credits grow by 20,000 per step while n8n stays at one execution per run. The calculator sweeps steps 1 to 60 at your volume and reports the smallest step count at which Make's cheapest published plan costs as much as n8n Cloud's.</p></div>
+      </details>
+      <details>
+        <summary>n8n prices are in euros. How are they converted to US dollars?</summary>
+        <div class="faq-body"><p>n8n bills in EUR. For comparison the calculator converts n8n's EUR list price at the mid-market rate of 1 EUR = 1.0667 USD (xe.com, December 19, 2026). Your card issuer's exchange rate on the day you are billed will differ slightly.</p></div>
+      </details>
+      <details>
+        <summary>Does the comparison include n8n's free self-hosted Community Edition?</summary>
+        <div class="faq-body"><p>No. The comparison is n8n Cloud's published plans (Starter, Pro 10K and Pro 50K executions) against Make's cloud credit ladder. n8n's Community Edition is free but self-hosted (you pay for a server and maintenance), and Business is self-hosted only with a cloud waitlist, so both are excluded from the cloud ladder.</p></div>
+      </details>
+      <details>
+        <summary>What happens above 50,000 n8n executions per month?</summary>
+        <div class="faq-body"><p>The largest published n8n Cloud tier is Pro at 50,000 executions per month (€144 monthly / €120 annual). Above that, n8n is Enterprise / custom (contact sales). Make's published credit ladder continues to 8,000,000 credits per month, so at high volume only Make has a published price in this calculator.</p></div>
+      </details>
+      <details>
+        <summary>How much does annual billing save?</summary>
+        <div class="faq-body"><p>Make's annual billing saves 25% at every published credit tier (for example Pro at 10,000 credits is $21/month annual vs $28 monthly). n8n Cloud's annual billing saves 17% (Starter €20 vs €24, Pro 10K €50 vs €60, Pro 50K €120 vs €144).</p></div>
+      </details>
+      <details>
+        <summary>What about overages on n8n and Make?</summary>
+        <div class="faq-body"><p>n8n overage fees are capped on Starter and Pro. Make sells extra credits in 1,000 or 10,000 bundles that expire at the end of the term, and Core, Pro and Teams can auto-buy 10,000 credits when running low. This calculator picks the cheapest published plan that covers the volume, so you do not need to rely on overages.</p></div>
+      </details>
+      <details>
+        <summary>Is this page affiliated with Make or n8n?</summary>
+        <div class="faq-body"><p>No. This is an independent calculator. The Make link on this page is an affiliate link marked <code>rel="sponsored"</code>; if you sign up through it we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings use the same official list prices and are not affected. The n8n link is a plain link to n8n's official pricing page.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Make — <a href="https://www.make.com/pricing" target="_blank" rel="noopener">make.com/pricing</a> (US list prices, 1,000–8,000,000 credit ladder)</li>
+      <li>n8n — <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">n8n.io/pricing</a> (Starter, Pro, Business self-hosted, Enterprise)</li>
+      <li>EUR→USD mid-market rate — <a href="https://www.xe.com/currencyconverter/convert/?Amount=1&amp;From=EUR&amp;To=USD" target="_blank" rel="noopener">xe.com</a> (1 EUR = 1.0667 USD, Dec 19, 2026)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee calculators for this decision</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/make-vs-zapier">
+        <span class="tag tag-quiet">Compare</span>
+        <h3>Make vs Zapier Calculator</h3>
+        <p>Credits vs tasks with multi-step workflows, annual billing and a 12-month cost curve.</p>
+        <span class="go">Open Make vs Zapier →</span>
+      </a>
+      <a class="tool-card" href="/automation-roi-calculator">
+        <span class="tag tag-quiet">ROI</span>
+        <h3>Automation ROI &amp; Break-Even</h3>
+        <p>Hours saved per week × hourly rate vs platform cost — payback days and 12-month return.</p>
+        <span class="go">Open Automation ROI →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_make_vs_n8n_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Cookies and third-party technology from affiliate links</h3>
+    <p>Some outbound links on this page are affiliate links (currently the Make link, marked <code>rel="sponsored"</code>). If you click one, the partner — Make (Celonis) and the services that track the referral — may place a cookie or similar third-party technology in your browser to record that you came from this site and, if you sign up, to credit the referral. Make's affiliate cookie lasts 30 days. That cookie is set by the partner, not by this site; we do not receive your personal information through it.</p>
+    <p>You can stop or remove these cookies at any time: block third-party cookies or clear cookies in your browser settings, use a private browsing window, or use your browser's cookie controls. Blocking cookies does not stop the link from opening the partner's page — you still land on the same official site.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of Make and n8n and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (Make affiliate code <code>stackfee</code>) and is marked <code>rel="sponsored noopener"</code>: if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Every other vendor link goes to the vendor's official pricing page with <code>rel="noopener"</code>. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Prices are list prices from Make's and n8n's official pricing pages (n8n in EUR) and exclude taxes, overage bundles, add-ons and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Make or n8n. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/make-vs-zapier">Make vs Zapier</a><a href="/automation-roi-calculator">Automation ROI</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"make","name":"Make","category":"automation","kind":"plans","pricing_unit":"USD per month · credit-based","verified_date":"2026-12-19","source_url":"https://www.make.com/pricing","source_label":"Make pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Make's billing unit is the credit — one module action usually consumes 1 credit (since Aug 27). Prices scale with monthly credits: the plans below are the official US list prices at the default 10,000 credits/month. Annual billing saves 25% at 10,000 credits. Extra credits can be bought in bundles of 1,000 or 10,000 and expire at the end of the term; Core, Pro and Teams can auto-buy 10,000 credits when running low. Free plan: 2 active scenarios, 15-minute minimum interval between runs.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"1,000 credits/month · 2 active scenarios · 15-minute minimum interval","notes":""},{"name":"Core","monthly":16,"annual":12,"price_unit":"per month · 10,000 credits","included":"Unlimited active scenarios · 1-minute scheduling · Make API","notes":""},{"name":"Pro","monthly":28,"annual":21,"price_unit":"per month · 10,000 credits","included":"Everything in Core + priority execution · custom variables · full-text execution log search","notes":""},{"name":"Teams","monthly":51,"annual":38,"price_unit":"per month · 10,000 credits","included":"Everything in Pro + teams and team roles","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Custom functions · enterprise app integrations · 24/7 support · overage protection · SSO","notes":""}],"ladder":[{"ops":1000,"plan":"Free","monthly":0,"annual":0},{"ops":10000,"plan":"Core","monthly":16,"annual":12},{"ops":10000,"plan":"Pro","monthly":28,"annual":21},{"ops":10000,"plan":"Teams","monthly":51,"annual":38},{"ops":20000,"plan":"Core","monthly":28,"annual":21},{"ops":20000,"plan":"Pro","monthly":51,"annual":38},{"ops":20000,"plan":"Teams","monthly":94,"annual":69},{"ops":40000,"plan":"Core","monthly":51,"annual":38},{"ops":40000,"plan":"Pro","monthly":94,"annual":69},{"ops":40000,"plan":"Teams","monthly":175,"annual":129},{"ops":80000,"plan":"Core","monthly":97,"annual":72},{"ops":80000,"plan":"Pro","monthly":161,"annual":118},{"ops":80000,"plan":"Teams","monthly":305,"annual":225},{"ops":150000,"plan":"Core","monthly":175,"annual":129},{"ops":150000,"plan":"Pro","monthly":271,"annual":199},{"ops":150000,"plan":"Teams","monthly":515,"annual":379},{"ops":300000,"plan":"Core","monthly":321,"annual":237},{"ops":300000,"plan":"Pro","monthly":474,"annual":349},{"ops":300000,"plan":"Teams","monthly":900,"annual":663},{"ops":500000,"plan":"Pro","monthly":724,"annual":533},{"ops":500000,"plan":"Teams","monthly":1376,"annual":1013},{"ops":750000,"plan":"Pro","monthly":1018,"annual":750},{"ops":750000,"plan":"Teams","monthly":1934,"annual":1425},{"ops":1000000,"plan":"Pro","monthly":1321,"annual":973},{"ops":1000000,"plan":"Teams","monthly":2472,"annual":1821},{"ops":1500000,"plan":"Pro","monthly":1903,"annual":1402},{"ops":1500000,"plan":"Teams","monthly":3476,"annual":2561},{"ops":2000000,"plan":"Pro","monthly":2431,"annual":1791},{"ops":2000000,"plan":"Teams","monthly":4326,"annual":3187},{"ops":2500000,"plan":"Pro","monthly":3002,"annual":2211},{"ops":2500000,"plan":"Teams","monthly":5310,"annual":3912},{"ops":3000000,"plan":"Pro","monthly":3501,"annual":2579},{"ops":3000000,"plan":"Teams","monthly":6083,"annual":4481},{"ops":4000000,"plan":"Pro","monthly":4543,"annual":3347},{"ops":4000000,"plan":"Teams","monthly":7773,"annual":5726},{"ops":5000000,"plan":"Pro","monthly":5566,"annual":4100},{"ops":5000000,"plan":"Teams","monthly":9412,"annual":6934},{"ops":6000000,"plan":"Pro","monthly":6542,"annual":4820},{"ops":6000000,"plan":"Teams","monthly":11193,"annual":8245},{"ops":7000000,"plan":"Pro","monthly":7543,"annual":5556},{"ops":7000000,"plan":"Teams","monthly":12755,"annual":9396},{"ops":8000000,"plan":"Pro","monthly":8491,"annual":6255},{"ops":8000000,"plan":"Teams","monthly":14525,"annual":10700}],"watch":{"url":"https://www.make.com/pricing","render":"server","markers":[{"label":"Core at 10,000 credits: $12/mo annual ($1.20 / 1,000 credits)","pattern":"Core Save 25% \\$12 /mo"},{"label":"Pro at 10,000 credits: $21/mo annual","pattern":"Pro Save 25% Popular \\$21 /mo"},{"label":"Teams at 10,000 credits: $38/mo annual","pattern":"Teams Save 25% \\$38 /mo"}],"note":"Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.","last_fingerprint":"90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":true,"program":"Make Affiliate Program","url":"https://www.make.com/en/register?pc=stackfee","code":"stackfee","commission":"35% of eligible subscription payments for the first 12 months (first 12 subscription payments made within 12 months of sign-up), up to $10,000 per referral","joined_date":"2026-12-19","payout":"Wise only; payout can be requested at $100+ with 3 unique paying users","terms_url":"https://www.make.com/affiliate","note":"Make affiliate link is connected (affiliate code stackfee, joined Dec 19, 2026) — the link above is marked rel=\"sponsored noopener\". If you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected."},"ladder_note":"Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.","ladder_unit":"credits / month","last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}},{"id":"n8n","name":"n8n Cloud","category":"automation","kind":"plans","pricing_unit":"EUR per month · workflow-execution based","verified_date":"2026-12-19","source_url":"https://n8n.io/pricing/","source_label":"n8n pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"n8n lists prices in EUR. Every plan includes unlimited users, workflows and integrations; pricing is by monthly workflow executions regardless of complexity — a run from start to finish counts once, however many steps it has. Annual billing saves 17%. Business is self-hosted only (cloud waitlist). Overage fees are capped on Starter and Pro. The Community Edition is free and self-hosted. Pro is sold in tiers: 10K executions €60/mo monthly (€50 annual) or 50K executions €144/mo monthly (€120 annual).","plans":[{"name":"Starter","monthly":24,"annual":20,"price_unit":"per month (EUR) · 2,500 executions","included":"1 shared project · 5 concurrent executions · 1,600 Assistant credits/month · Agents, MCP & AI nodes","notes":""},{"name":"Pro","monthly":60,"annual":50,"price_unit":"per month (EUR) · 10,000 executions","included":"3 shared projects · up to 50 concurrent executions · 7 days of insights · admin roles · workflow history · 50K tier €144/mo (€120 annual)","notes":""},{"name":"Business","monthly":800,"annual":667,"price_unit":"per month (EUR) · 40,000 executions","included":"Self-hosted only · SSO/LDAP · 30 days of insights · multiple environments · Git version control · queue mode","notes":""},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Custom executions · 200+ concurrent executions · hosted or self-hosted · dedicated support with SLA","notes":""},{"name":"Community Edition","monthly":0,"annual":0,"price_unit":"free · self-hosted","included":"Standard self-hosted version available on GitHub (fair-code license)","notes":""}],"ladder":[{"ops":2500,"plan":"Starter","monthly":24,"annual":20},{"ops":10000,"plan":"Pro","monthly":60,"annual":50},{"ops":40000,"plan":"Business","monthly":800,"annual":667,"self_hosted_only":true},{"ops":50000,"plan":"Pro","monthly":144,"annual":120}],"watch":{"url":"https://n8n.io/pricing/","render":"server","markers":[{"label":"Starter annual: €20/mo","pattern":"Starter Build and run your first workflows and agents\\. 20€"},{"label":"Pro (10K) annual: €50/mo","pattern":"Pro For solo builders and small teams running automations in production\\. 50€"},{"label":"Business (40K, self-hosted) annual: €667/mo","pattern":"Business For companies with \u003c 100 employees needing collaboration and scale\\. 667€"}],"note":"Markers read the annual-billed prices rendered in the page's static HTML; the monthly toggle shows Starter €24 / Pro €60 / Business €800.","last_fingerprint":"32bc0637441506399442ff5ad5226d07e797304fdef57168a1b655932b6b8797","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":false,"note":"n8n has an affiliate program (listed in its pricing FAQ). No affiliate ID is connected yet — the link is n8n's plain official pricing page."},"ladder_note":"Cloud execution tiers in EUR. The Business plan is self-hosted only and is excluded from the cloud estimator.","ladder_unit":"executions / month","currency":"EUR","last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.calc = function (data, inp) {
+    var make = data.platforms.make, n8n = data.platforms.n8n;
+    var rate = (data.fx && Number(data.fx.eur_usd) > 0) ? Number(data.fx.eur_usd) : 1;
+    var exec = SR.clamp(inp.executions, 0, 1e12, 0);
+    var steps = SR.clamp(inp.steps, 0, 200, 0);
+    var billing = inp.billing === 'annual' ? 'annual' : 'monthly';
+    var makeCredits = exec * steps;
+    var makePick = SR.pickPlan(make.ladder, makeCredits, billing, 1);
+    var n8nPick = SR.pickPlan(n8n.ladder, exec, billing, rate);
+    var makeCost = makePick.found ? makePick.price : null;
+    var n8nUsd = n8nPick.found ? n8nPick.usd : null;
+    var cheaper = null, savingsMo = null, savingsYr = null, savingsPct = null;
+    if (makeCost !== null && n8nUsd !== null) {
+      cheaper = makeCost <= n8nUsd ? 'make' : 'n8n';
+      savingsMo = Math.abs(n8nUsd - makeCost);
+      savingsYr = savingsMo * 12;
+      var hi = Math.max(makeCost, n8nUsd);
+      savingsPct = hi > 0 ? savingsMo / hi : 0;
+    } else if (makeCost !== null) {
+      cheaper = 'make';
+    } else if (n8nUsd !== null) {
+      cheaper = 'n8n';
+    }
+    /* smallest step count (1..60) where Make >= n8n at this execution volume */
+    var crossover = null;
+    if (n8nPick.found && exec > 0) {
+      for (var s = 1; s <= 60; s++) {
+        var mp = SR.pickPlan(make.ladder, exec * s, billing, 1);
+        if (!mp.found || mp.price >= n8nPick.usd) { crossover = s; break; }
+      }
+    }
+    var stepList = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 60];
+    var stepsTable = stepList.map(function (s) {
+      var m = SR.pickPlan(make.ladder, exec * s, billing, 1);
+      return {
+        steps: s, credits: exec * s,
+        make: m.found ? { plan: m.plan, cost: m.price } : null,
+        n8n: n8nPick.found ? { plan: n8nPick.plan, cost: n8nPick.usd, eur: n8nPick.price } : null
+      };
+    });
+    return {
+      exec: exec, steps: steps, billing: billing,
+      makeCredits: makeCredits, make: makePick, n8n: n8nPick,
+      makeCost: makeCost, n8nUsd: n8nUsd, n8nEur: n8nPick.found ? n8nPick.price : null,
+      cheaper: cheaper, savingsMo: savingsMo, savingsYr: savingsYr, savingsPct: savingsPct,
+      make12: makeCost !== null ? makeCost * 12 : null,
+      n8n12: n8nUsd !== null ? n8nUsd * 12 : null,
+      crossover: crossover,
+      stepsTable: stepsTable
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_makeVsN8n = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('mainBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_make_vs_n8n_v1';
+  var state = { executions: 20000, steps: 6, billing: 'monthly' };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('execPill').innerHTML = '<strong>' + SR.fmtInt(r.exec) + '</strong> runs/mo';
+    $('billingNote').textContent = state.billing === 'annual' ? 'Annual billing' : 'Monthly billing';
+
+    if (r.cheaper && r.savingsMo !== null) {
+      var lowName = r.cheaper === 'make' ? 'Make' : 'n8n Cloud';
+      var lowCost = r.cheaper === 'make' ? r.makeCost : r.n8nUsd;
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = lowName;
+      $('mainUnit').textContent = SR.fmtUSD(lowCost) + '/mo';
+      $('mainSub').textContent = lowName + ' saves ' + SR.fmtUSD(r.savingsMo) + '/mo (' + SR.fmtUSD(r.savingsYr) + '/yr) — ' + SR.fmtPct(r.savingsPct, 0) + ' less than ' + (r.cheaper === 'make' ? 'n8n Cloud' : 'Make') + '.';
+      $('mainTag').textContent = 'Saves ' + SR.fmtUSD(r.savingsYr) + '/yr';
+      $('mainTag').className = 'tag tag-best';
+    } else if (r.cheaper) {
+      var nm = r.cheaper === 'make' ? 'Make' : 'n8n Cloud';
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = nm;
+      $('mainUnit').textContent = SR.fmtUSD(r.cheaper === 'make' ? r.makeCost : r.n8nUsd) + '/mo';
+      $('mainSub').textContent = 'The other vendor has no published cloud tier at this volume (custom plan).';
+      $('mainTag').textContent = 'Other vendor: custom';
+      $('mainTag').className = 'tag tag-warn';
+    } else {
+      $('mainCap').textContent = 'Cheaper option at this volume';
+      $('mainBig').textContent = 'Custom';
+      $('mainUnit').textContent = '';
+      $('mainSub').textContent = r.exec > 0 ? 'Both vendors are above their largest published cloud tier — contact sales for a quote.' : 'Enter monthly executions above 0 to compare plans.';
+      $('mainTag').textContent = 'Enterprise quote';
+      $('mainTag').className = 'tag tag-warn';
+    }
+
+    if (r.make.found) {
+      $('makeBig').textContent = SR.fmtUSD(r.make.price);
+      $('makeSub').textContent = r.make.plan + ' · covers ' + SR.fmtInt(r.make.ops) + ' credits · needed ' + SR.fmtInt(r.makeCredits) + ' credits (' + SR.fmtCompact(r.makeCredits) + ')';
+      $('makeTag').textContent = state.billing === 'annual' ? 'annual-billed monthly price' : 'monthly billing';
+      $('makeTag').className = 'tag tag-quiet';
+    } else {
+      $('makeBig').textContent = 'Custom';
+      $('makeSub').textContent = 'Above Make\'s largest published credit tier (' + SR.fmtInt(r.makeCredits) + ' credits needed).';
+      $('makeTag').textContent = 'contact sales';
+      $('makeTag').className = 'tag tag-warn';
+    }
+    if (r.n8n.found) {
+      $('n8nBig').textContent = SR.fmtUSD(r.n8nUsd);
+      $('n8nSub').textContent = r.n8n.plan + ' · ' + SR.fmtEUR(r.n8n.price) + ' ≈ ' + SR.fmtUSD(r.n8nUsd) + ' · covers ' + SR.fmtInt(r.n8n.ops) + ' executions';
+      $('n8nTag').textContent = 'billed in EUR · ' + (state.billing === 'annual' ? 'annual-billed monthly price' : 'monthly billing');
+      $('n8nTag').className = 'tag tag-quiet';
+    } else {
+      $('n8nBig').textContent = 'Custom';
+      $('n8nSub').textContent = 'Above n8n Cloud\'s largest published tier (50,000 executions).';
+      $('n8nTag').textContent = 'contact sales';
+      $('n8nTag').className = 'tag tag-warn';
+    }
+
+    /* chart */
+    var max = Math.max(r.makeCost || 0, r.n8nUsd || 0, 1);
+    var html = '';
+    if (r.make.found) {
+      var pctM = Math.max(1.5, Math.min(100, (r.makeCost / max) * 100));
+      var bestM = r.cheaper === 'make';
+      html += '<div class="bar-row' + (bestM ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">Make <span class="prov">' + SR.escapeHtml(r.make.plan) + '</span>' + (bestM ? ' <span class="tag tag-best">Lowest</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(r.makeCost) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pctM.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtInt(r.exec) + ' executions × ' + SR.fmtInt(state.steps) + ' steps = ' + SR.fmtInt(r.makeCredits) + ' credits → ' + SR.escapeHtml(r.make.plan) + ' covers ' + SR.fmtInt(r.make.ops) + (r.make.next ? ' · next tier ' + SR.fmtCompact(r.make.next.ops) + ' at ' + SR.fmtUSD(r.make.next.price) + '/mo' : '') + '</div></div>';
+    } else {
+      html += '<div class="bar-row is-warn"><div class="bar-head"><span class="bar-name">Make <span class="prov">custom</span></span><span class="bar-val">Contact sales</span></div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="bar-sub">' + SR.fmtInt(r.makeCredits) + ' credits/month exceeds the largest published tier.</div></div>';
+    }
+    if (r.n8n.found) {
+      var pctN = Math.max(1.5, Math.min(100, (r.n8nUsd / max) * 100));
+      var bestN = r.cheaper === 'n8n';
+      html += '<div class="bar-row' + (bestN ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">n8n Cloud <span class="prov">' + SR.escapeHtml(r.n8n.plan) + '</span>' + (bestN ? ' <span class="tag tag-best">Lowest</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(r.n8nUsd) + '/mo</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pctN.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtInt(r.exec) + ' executions = ' + SR.fmtInt(r.exec) + ' n8n executions (steps do not change the count) → ' + SR.escapeHtml(r.n8n.plan) + ' ' + SR.fmtEUR(r.n8n.price) + ' ≈ ' + SR.fmtUSD(r.n8nUsd) + ' covers ' + SR.fmtInt(r.n8n.ops) + '</div></div>';
+    } else {
+      html += '<div class="bar-row is-warn"><div class="bar-head"><span class="bar-name">n8n Cloud <span class="prov">custom</span></span><span class="bar-val">Contact sales</span></div><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><div class="bar-sub">' + SR.fmtInt(r.exec) + ' executions/month exceeds the largest published n8n Cloud tier (50,000).</div></div>';
+    }
+    $('chart').innerHTML = html;
+
+    /* crossover callout */
+    if (r.exec <= 0) {
+      $('crossoverCallout').textContent = 'Enter monthly executions above 0 to find the crossover step count.';
+    } else if (!r.n8n.found) {
+      $('crossoverCallout').innerHTML = '<strong>No crossover at this volume:</strong> ' + SR.fmtInt(r.exec) + ' executions/month is above n8n Cloud\'s largest published tier (50,000), so only Make has a published cloud price here.';
+    } else if (r.crossover === null) {
+      $('crossoverCallout').innerHTML = '<strong>Make stays cheaper up to 60 steps</strong> at ' + SR.fmtInt(r.exec) + ' executions/month — even a 60-step workflow costs no more on Make than n8n Cloud\'s ' + r.n8n.plan + ' plan.';
+    } else {
+      var cm = SR.pickPlan(data.platforms.make.ladder, r.exec * r.crossover, state.billing, 1);
+      var cn = SR.pickPlan(data.platforms.n8n.ladder, r.exec, state.billing, (data.fx && data.fx.eur_usd) || 1);
+      $('crossoverCallout').innerHTML = '<strong>Crossover at ' + r.crossover + ' steps:</strong> at ' + SR.fmtInt(r.exec) + ' executions/month, Make needs ' + SR.fmtInt(r.exec * r.crossover) + ' credits (' + (cm.found ? SR.escapeHtml(cm.plan) + ' ' + SR.fmtUSD(cm.price) + '/mo' : 'custom') + '), which reaches or passes n8n Cloud\'s ' + SR.escapeHtml(cn.plan) + ' at ' + SR.fmtEUR(cn.price) + ' ≈ ' + SR.fmtUSD(cn.usd) + '/mo. Below ' + r.crossover + ' steps Make is cheaper; at ' + r.crossover + ' steps or more n8n is cheaper or tied.';
+    }
+
+    /* breakdown table */
+    var rows = [
+      ['Billing unit', '1 credit per module action', '1 execution per workflow run (any number of steps)'],
+      ['Monthly executions', SR.fmtInt(r.exec), SR.fmtInt(r.exec)],
+      ['Units billed / month', SR.fmtInt(r.makeCredits) + ' credits,' + (r.make.found ? ' covers ' + SR.fmtInt(r.make.ops) : ''), SR.fmtInt(r.exec) + ' executions' + (r.n8n.found ? ', covers ' + SR.fmtInt(r.n8n.ops) : '')],
+      ['Plan chosen', r.make.found ? SR.escapeHtml(r.make.plan) : '<span class="tag tag-warn">Custom</span>', r.n8n.found ? SR.escapeHtml(r.n8n.plan) : '<span class="tag tag-warn">Custom</span>'],
+      ['Cost per month (' + (state.billing === 'annual' ? 'annual billing' : 'monthly billing') + ')', r.make.found ? SR.fmtUSD(r.make.price) : '<span class="tag tag-warn">Contact sales</span>', r.n8n.found ? SR.fmtEUR(r.n8n.price) + ' ≈ ' + SR.fmtUSD(r.n8nUsd) : '<span class="tag tag-warn">Contact sales</span>'],
+      ['12-month total', r.make12 !== null ? SR.fmtUSD(r.make12) : '—', r.n8n12 !== null ? SR.fmtUSD(r.n8n12) : '—'],
+      ['Effective cost per 1,000 executions', r.make.found && r.exec > 0 ? SR.fmtUSD(r.make.price / r.exec * 1000) : '—', r.n8n.found && r.exec > 0 ? SR.fmtUSD(r.n8n.usd / r.exec * 1000) : '—'],
+      ['Steps per workflow used', SR.fmtInt(state.steps) + ' steps', SR.fmtInt(state.steps) + ' steps (billed once)']
+    ];
+    $('compareBody').innerHTML = rows.map(function (row) {
+      return '<tr><td data-label="Metric"><span class="nm">' + row[0] + '</span></td><td data-label="Make"><span class="num-cell">' + row[1] + '</span></td><td data-label="n8n Cloud"><span class="num-cell">' + row[2] + '</span></td></tr>';
+    }).join('');
+    $('tableHint').innerHTML = 'Make credits = ' + SR.fmtInt(r.exec) + ' executions × ' + SR.fmtInt(state.steps) + ' steps = <strong>' + SR.fmtInt(r.makeCredits) + '</strong>. n8n executions = <strong>' + SR.fmtInt(r.exec) + '</strong> (one per run). n8n prices are in EUR and converted at 1 EUR = ' + SR.fmtNum((data.fx && data.fx.eur_usd) || 1, 4) + ' USD.';
+
+    /* steps table */
+    var sb = '';
+    r.stepsTable.forEach(function (row) {
+      var mk = row.make ? SR.escapeHtml(row.make.plan) + ' · ' + SR.fmtUSD(row.make.cost) : 'Custom';
+      var nn = row.n8n ? SR.escapeHtml(row.n8n.plan) + ' · ' + SR.fmtUSD(row.n8n.cost) : 'Custom';
+      var ch = (row.make && row.n8n) ? (row.make.cost < row.n8n.cost ? 'Make' : (row.make.cost > row.n8n.cost ? 'n8n' : 'Tie')) : (row.make ? 'Make' : (row.n8n ? 'n8n' : '—'));
+      var isCur = row.steps === Number(state.steps);
+      sb += '<tr' + (isCur ? ' class="is-best"' : '') + '><td data-label="Steps"><span class="nm">' + row.steps + ' steps' + (isCur ? ' <span class="tag tag-best">You</span>' : '') + '</span></td><td data-label="Make credits"><span class="num-cell">' + SR.fmtCompact(row.credits) + '</span></td><td data-label="Make plan · $/mo"><span class="num-cell">' + mk + '</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">' + nn + '</span></td><td data-label="Cheaper"><span class="num-cell">' + ch + '</span></td></tr>';
+    });
+    $('stepsBody').innerHTML = sb;
+
+    /* 12-month curve */
+    var labels = SR.curveLabels();
+    var series = [];
+    if (r.makeCost !== null) series.push({ name: 'Make (' + r.make.plan + ')', color: 'var(--key)', values: labels.map(function (_, i) { return r.makeCost * (i + 1); }) });
+    if (r.n8nUsd !== null) series.push({ name: 'n8n Cloud (' + r.n8n.plan + ')', color: 'var(--warn-bar)', values: labels.map(function (_, i) { return r.n8nUsd * (i + 1); }) });
+    $('curve').innerHTML = series.length
+      ? SR.lineChart({ series: series, xLabels: labels, yFormat: SR.fmtAxisUSD, ariaLabel: '12-month cumulative cost for Make and n8n Cloud at the current monthly execution volume' })
+      : '<div class="callout">No published plan covers both vendors at this volume — contact sales for a quote.</div>';
+    var curveRows = '';
+    for (var i = 0; i < 12; i++) {
+      var mc = r.makeCost !== null ? r.makeCost * (i + 1) : null;
+      var nc = r.n8nUsd !== null ? r.n8nUsd * (i + 1) : null;
+      var diff = (mc !== null && nc !== null) ? (nc - mc) : null;
+      curveRows += '<tr><td data-label="Month"><span class="nm">Month ' + (i + 1) + '</span></td><td data-label="Make cumulative"><span class="num-cell">' + (mc !== null ? SR.fmtUSD(mc) : 'Custom') + '</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">' + (nc !== null ? SR.fmtUSD(nc) : 'Custom') + '</span></td><td data-label="Difference"><span class="num-cell">' + (diff !== null ? (diff >= 0 ? 'Make cheaper by ' : 'n8n cheaper by ') + SR.fmtUSD(Math.abs(diff)) : '—') + '</span></td></tr>';
+    }
+    $('curveBody').innerHTML = curveRows;
+  }
+
+  function boot() {
+    SR.loadPricing(['make', 'n8n']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.make || !res.data.platforms.n8n) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'executions', num: 'execNum', range: 'execRange', min: 0, max: 50000000, int: true, log: true, def: 20000 },
+        { key: 'steps', num: 'stepsNum', range: 'stepsRange', min: 1, max: 60, int: true, def: 6 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved && (saved.billing === 'annual' || saved.billing === 'monthly')) state.billing = saved.billing;
+      SR.setSeg('billing', state.billing);
+      wire.sync();
+
+      SR.bindSeg('billing', function (v) { state.billing = v; SR.setSeg('billing', v); SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { executions: 2000, steps: 4 },
+          agency: { executions: 25000, steps: 8 },
+          saas: { executions: 300000, steps: 5 }
+        };
+        var pk = presets[p]; if (!pk) return;
+        state.executions = pk.executions; state.steps = pk.steps;
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

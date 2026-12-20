@@ -21,6 +21,18 @@
       ]
     },
     {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(make-vs-zapier|make-vs-n8n|automation-roi-calculator|openai-vs-claude-api|deepseek-vs-openai|gemini-vs-openai-api|llm-saas-unit-economics|bubble-workload-calculator|supabase-vs-airtable)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }

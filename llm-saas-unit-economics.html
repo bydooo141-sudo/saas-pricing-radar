@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>LLM SaaS Unit Economics Calculator (Dec 2026): Per-Seat Margin, RAG &amp; Stripe Fees — StackFee</title>
+<meta name="description" content="Free AI SaaS per-seat unit economics calculator: blended model routing %, turns per user per day, RAG context overhead, prompt-cache hit rate, Stripe fees and infra cost → gross margin per seat, monthly gross profit and price sensitivity. Verified Dec 2026 API prices.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/llm-saas-unit-economics">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/llm-saas-unit-economics">
+<meta property="og:title" content="AI SaaS Per-Seat Unit Economics &amp; Gross Margin Calculator">
+<meta property="og:description" content="Blended model routing, turns per day, RAG context overhead, cache hit rate, Stripe fees — see net margin per seat and monthly gross profit.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI SaaS Per-Seat Unit Economics Calculator — StackFee">
+<meta name="twitter:description" content="LLM routing blend, RAG overhead, prompt cache and Stripe fees: gross margin per seat and price sensitivity.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AI SaaS Per-Seat Unit Economics & Gross Margin Calculator","url":"https://saas-pricing-radar.vercel.app/llm-saas-unit-economics","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Calculate AI SaaS gross margin per seat from a blended LLM model routing mix, turns per user per day, input/output tokens, RAG context overhead, prompt-cache hit rate, Stripe fees and infrastructure cost per seat.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"AI SaaS Per-Seat Unit Economics Calculator","item":"https://saas-pricing-radar.vercel.app/llm-saas-unit-economics"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is blended model routing in an AI SaaS?","acceptedAnswer":{"@type":"Answer","text":"Most AI products do not send every request to the most expensive model. They route simple requests (classification, formatting, short answers) to a cheap model, everyday requests to a mid-tier model and only hard requests to a frontier model. Enter each tier's share of total turns; the calculator normalises the percentages to 100% and weights each selected model's input and output price by its share."}},{"@type":"Question","name":"How does the RAG context overhead affect margin?","acceptedAnswer":{"@type":"Answer","text":"Retrieved document chunks are added to the prompt on every turn, so they are billed as input tokens. If base input is 1,500 tokens and RAG adds 2,000 tokens per turn, each turn bills 3,500 input tokens (11.7× fewer turns would fit in the same budget at 1,500). The breakdown shows the monthly cost of the RAG tokens on their own so you can see what trimming chunk size or caching would save."}},{"@type":"Question","name":"How is the prompt-cache hit rate applied?","acceptedAnswer":{"@type":"Answer","text":"The cache hit rate is the share of input tokens billed at each model's cached-input price; the rest bill at the standard input price. Cache-write premiums are not modeled here (Claude writes at 1.25× input in the OpenAI vs Claude calculator). Set the hit rate to 0 for the uncached worst case."}},{"@type":"Question","name":"What Stripe fees are used?","acceptedAnswer":{"@type":"Answer","text":"The default is Stripe's standard US card rate of 2.9% plus $0.30 per successful charge. Both fields are editable: use your actual effective rate for international cards, higher-risk categories or Stripe Billing / Connect pricing. Stripe fees are an assumption shown in the methodology and are not part of the vendor pricing data."}},{"@type":"Question","name":"What is a healthy gross margin for an AI SaaS?","acceptedAnswer":{"@type":"Answer","text":"Traditional SaaS often targets 75–85% gross margin. AI products with per-token inference costs frequently run lower (50–70% is common while usage is heavy). As a rule of thumb this calculator tags 75% or more as strong, 50–74% as workable and under 50% as thin — but a deliberate usage-based plan or an expansion revenue path can justify a lower starting margin. This is general guidance, not financial advice."}},{"@type":"Question","name":"Does the calculator include free users, hosting or support costs?","acceptedAnswer":{"@type":"Answer","text":"It includes model API cost per seat, the editable infrastructure cost per seat (hosting, database, vector store) and payment processing. It does not include free-tier users who pay nothing, customer support, sales and marketing, or taxes. Add a per-seat allowance for free users to the infrastructure cost field if they matter."}},{"@type":"Question","name":"How is gross profit per seat calculated?","acceptedAnswer":{"@type":"Answer","text":"Gross profit per seat = monthly price per seat − (blended model cost per seat + Stripe fee + infrastructure cost per seat). Monthly gross profit = gross profit per seat × seats. Gross margin % = gross profit per seat ÷ price per seat."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. Links go to vendor pricing pages and other StackFee tools. Other StackFee pages contain one Make affiliate link (rel=sponsored); commissions never affect these prices."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics" aria-current="page">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>AI SaaS Per-Seat Unit Economics &amp; Gross Margin Calculator</h1>
+    <p class="lede">Sell an AI product by the seat? Model your real cost per seat: blend up to three models by routing share, add turns per user per day, base input and output tokens, RAG context overhead and cache hits, then subtract Stripe fees and infrastructure cost. See gross margin per seat, monthly gross profit and how margin moves with price and routing. <span class="quiet">Model list prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. Links go to official vendor pricing pages and other StackFee tools (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Model prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+    </p>
+    <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your AI SaaS</h2>
+        <span class="total-pill" id="turnPill"><strong>456</strong> turns/user/mo</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <p class="mini-label">Price per seat / month</p>
+          <div class="num-wrap"><span class="aff">$</span><input id="priceNum" type="number" inputmode="decimal" min="0" max="10000" step="1" value="29" aria-label="Monthly price per seat"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">Paying seats</p>
+          <div class="num-wrap mini"><input id="seatsNum" type="number" inputmode="numeric" min="0" max="1000000" step="10" value="100" aria-label="Paying seats"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="turnsNum">Turns per user per day</label>
+          <div class="num-wrap"><input id="turnsNum" type="number" inputmode="decimal" min="0" max="1000" step="1" value="15" aria-label="Turns per user per day"><span class="suffix">/day</span></div>
+        </div>
+        <input id="turnsRange" type="range" min="0" max="200" step="1" value="15" aria-label="Turns per user per day slider">
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <p class="mini-label">Base input tokens / turn</p>
+          <div class="num-wrap mini"><input id="baseInNum" type="number" inputmode="numeric" min="0" max="500000" step="100" value="1500" aria-label="Base input tokens per turn"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">RAG context tokens / turn</p>
+          <div class="num-wrap mini"><input id="ragNum" type="number" inputmode="numeric" min="0" max="500000" step="100" value="2000" aria-label="RAG context overhead tokens per turn"></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:4px">
+        <div class="field">
+          <p class="mini-label">Output tokens / turn</p>
+          <div class="num-wrap mini"><input id="outNum" type="number" inputmode="numeric" min="0" max="200000" step="50" value="500" aria-label="Output tokens per turn"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">Prompt-cache hit rate</p>
+          <div class="num-wrap mini"><input id="hitNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="50" aria-label="Prompt cache hit rate percent"><span class="suffix">%</span></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label">Model routing blend</span><span class="small quiet" id="routePill">—</span></div>
+        <div class="grid-2">
+          <div>
+            <p class="mini-label">Frontier %</p>
+            <div class="num-wrap mini"><input id="frontPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="20" aria-label="Frontier model routing percent"><span class="suffix">%</span></div>
+            <select id="frontSel" class="sel" aria-label="Frontier model" style="margin-top:6px"></select>
+          </div>
+          <div>
+            <p class="mini-label">Mid %</p>
+            <div class="num-wrap mini"><input id="midPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="50" aria-label="Mid-tier model routing percent"><span class="suffix">%</span></div>
+            <select id="midSel" class="sel" aria-label="Mid-tier model" style="margin-top:6px"></select>
+          </div>
+          <div>
+            <p class="mini-label">Budget %</p>
+            <div class="num-wrap mini"><input id="budPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="30" aria-label="Budget model routing percent"><span class="suffix">%</span></div>
+            <select id="budSel" class="sel" aria-label="Budget model" style="margin-top:6px"></select>
+          </div>
+        </div>
+        <p class="hint" id="routeHint">Shares are normalised to 100%. Mix a frontier model for hard requests with a mid model and a budget model for the rest.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top:4px">
+        <div class="field">
+          <p class="mini-label">Infra cost / seat / mo</p>
+          <div class="num-wrap mini"><span class="aff">$</span><input id="infraNum" type="number" inputmode="decimal" min="0" max="10000" step="0.5" value="1.5" aria-label="Infrastructure cost per seat per month"></div>
+        </div>
+        <div class="field">
+          <p class="mini-label">Payment fee</p>
+          <div class="num-wrap mini"><input id="feePctNum" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.9" aria-label="Payment fee percent"><span class="suffix">%</span></div>
+          <div class="num-wrap mini" style="margin-top:6px"><span class="aff">$</span><input id="feeFixedNum" type="number" inputmode="decimal" min="0" max="50" step="0.05" value="0.30" aria-label="Payment fixed fee"></div>
+        </div>
+      </div>
+      <p class="hint">Stripe standard US card rate default: 2.9% + $0.30 per charge (editable). Infra = hosting, database, vector store per paying seat.</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap">Gross margin per seat</div>
+          <div class="big"><span id="marginBig">—</span></div>
+          <div class="sub" id="marginSub">—</div>
+          <div><span class="tag tag-best" id="marginTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Monthly gross profit</div>
+          <div class="big"><span id="profitBig">—</span></div>
+          <div class="sub" id="profitSub">—</div>
+          <div><span class="tag tag-quiet" id="profitTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Model cost per seat</div>
+          <div class="big"><span id="modelBig">—</span></div>
+          <div class="sub" id="modelSub">—</div>
+          <div><span class="tag tag-quiet" id="modelTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Per-seat economics at a glance</h2>
+          <span class="card-note">USD per seat per month</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="tableTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="tableTitle">Cost build-up per seat</h2>
+          <span class="card-note" id="blendNote">—</span>
+        </div>
+        <div class="rows" id="rows"></div>
+        <p class="hint" id="tableHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="routeTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="routeTitle">Routing sensitivity — what if you shift traffic?</h2>
+          <span class="card-note">at your current price</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Routing scenario</th><th scope="col">Model cost / seat</th><th scope="col">Total cost / seat</th><th scope="col">Margin / seat</th><th scope="col">Margin %</th></tr></thead>
+            <tbody id="routeBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Each row fixes all traffic to one of your three selected models (or the current blend) and keeps Stripe, infra and price unchanged.</p>
+      </section>
+
+      <section class="card" aria-labelledby="priceTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="priceTitle">Price sensitivity — margin at other seat prices</h2>
+          <span class="card-note">current routing &amp; costs</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Price / seat / mo</th><th scope="col">Payment fee</th><th scope="col">Cost / seat</th><th scope="col">Gross profit / seat</th><th scope="col">Margin %</th><th scope="col">Monthly profit at seats</th></tr></thead>
+            <tbody id="priceBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Payment fee scales with price (percent + fixed). Model and infra costs are unchanged.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>Turns per user per month</strong> = turns per day × 30.4. <strong>Input tokens per turn</strong> = base input + RAG context tokens. <strong>Output tokens per turn</strong> = output tokens.</li>
+          <li><strong>Effective input price per model</strong> = cache hit rate × cached-input price + (1 − hit rate) × input price. Output price = model list output price. Cache-write premiums are not modeled.</li>
+          <li><strong>Blended price</strong> = Σ (normalised routing share × model price). <strong>Model cost per seat</strong> = turns × [ input tokens ÷ 1M × blended effective input + output tokens ÷ 1M × blended output ].</li>
+          <li><strong>Payment fee</strong> = price per seat × fee % + fixed fee (default Stripe US standard 2.9% + $0.30 — an editable assumption, not from the pricing data).</li>
+          <li><strong>Gross profit per seat</strong> = price − model cost − payment fee − infrastructure cost. <strong>Gross margin %</strong> = gross profit ÷ price. <strong>Monthly gross profit</strong> = gross profit per seat × paying seats.</li>
+          <li>Excludes free-tier users, support, sales and marketing, and taxes. Model rates load from <code>data/pricing.json</code> (verified December 19, 2026), updated by the daily pricing check. Long-context surcharges and batch discounts are not applied.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is blended model routing in an AI SaaS?</summary>
+        <div class="faq-body"><p>Most AI products do not send every request to the most expensive model. They route simple requests (classification, formatting, short answers) to a cheap model, everyday requests to a mid-tier model and only hard requests to a frontier model. Enter each tier's share of total turns; the calculator normalises the percentages to 100% and weights each selected model's input and output price by its share.</p></div>
+      </details>
+      <details>
+        <summary>How does the RAG context overhead affect margin?</summary>
+        <div class="faq-body"><p>Retrieved document chunks are added to the prompt on every turn, so they are billed as input tokens. If base input is 1,500 tokens and RAG adds 2,000 tokens per turn, each turn bills 3,500 input tokens. The breakdown shows the monthly cost of the RAG tokens on their own so you can see what trimming chunk size or caching would save.</p></div>
+      </details>
+      <details>
+        <summary>How is the prompt-cache hit rate applied?</summary>
+        <div class="faq-body"><p>The cache hit rate is the share of input tokens billed at each model's cached-input price; the rest bill at the standard input price. Cache-write premiums are not modeled here (Claude writes at 1.25× input in the <a href="/openai-vs-claude-api">OpenAI vs Claude calculator</a>). Set the hit rate to 0 for the uncached worst case.</p></div>
+      </details>
+      <details>
+        <summary>What Stripe fees are used?</summary>
+        <div class="faq-body"><p>The default is Stripe's standard US card rate of 2.9% plus $0.30 per successful charge. Both fields are editable: use your actual effective rate for international cards, higher-risk categories or Stripe Billing / Connect pricing. Stripe fees are an assumption shown in the methodology and are not part of the vendor pricing data.</p></div>
+      </details>
+      <details>
+        <summary>What is a healthy gross margin for an AI SaaS?</summary>
+        <div class="faq-body"><p>Traditional SaaS often targets 75–85% gross margin. AI products with per-token inference costs frequently run lower (50–70% is common while usage is heavy). As a rule of thumb this calculator tags 75% or more as strong, 50–74% as workable and under 50% as thin — but a deliberate usage-based plan or an expansion revenue path can justify a lower starting margin. This is general guidance, not financial advice.</p></div>
+      </details>
+      <details>
+        <summary>Does the calculator include free users, hosting or support costs?</summary>
+        <div class="faq-body"><p>It includes model API cost per seat, the editable infrastructure cost per seat (hosting, database, vector store) and payment processing. It does not include free-tier users who pay nothing, customer support, sales and marketing, or taxes. Add a per-seat allowance for free users to the infrastructure cost field if they matter.</p></div>
+      </details>
+      <details>
+        <summary>How is gross profit per seat calculated?</summary>
+        <div class="faq-body"><p>Gross profit per seat = monthly price per seat − (blended model cost per seat + Stripe fee + infrastructure cost per seat). Monthly gross profit = gross profit per seat × seats. Gross margin % = gross profit per seat ÷ price per seat.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. Links go to vendor pricing pages and other StackFee tools. Other StackFee pages contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect these prices.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>OpenAI — <a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">API pricing</a></li>
+      <li>Anthropic — <a href="https://docs.claude.com/en/docs/about-claude/pricing" target="_blank" rel="noopener">Claude platform pricing</a></li>
+      <li>Google — <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini Developer API pricing</a></li>
+      <li>xAI — <a href="https://docs.grok.com/developers/pricing" target="_blank" rel="noopener">Grok API pricing</a></li>
+      <li>DeepSeek — <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">API models &amp; pricing</a></li>
+      <li>Mistral — <a href="https://mistral.ai/pricing" target="_blank" rel="noopener">Pricing</a></li>
+      <li>Stripe — <a href="https://stripe.com/pricing" target="_blank" rel="noopener">Pricing</a> (standard US card rate assumption, not part of the Pricing Radar data)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee AI API calculators</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/openai-vs-claude-api">
+        <span class="tag tag-quiet">Tokens</span>
+        <h3>OpenAI vs Claude API Calculator</h3>
+        <p>Prompt cache hit rate and 50% batch across all 8 OpenAI and Claude models.</p>
+        <span class="go">Open OpenAI vs Claude →</span>
+      </a>
+      <a class="tool-card" href="/deepseek-vs-openai">
+        <span class="tag tag-quiet">Unit cost</span>
+        <h3>DeepSeek vs OpenAI Margin Calculator</h3>
+        <p>API spend per 1,000 active users, cache-hit savings and gross margin at your price.</p>
+        <span class="go">Open DeepSeek vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="/gemini-vs-openai-api">
+        <span class="tag tag-quiet">Long context</span>
+        <h3>Gemini vs OpenAI Long-Context Calculator</h3>
+        <p>32K–1M token prompts: OpenAI's 272K Long-rate cliff vs Gemini's flat 1M pricing.</p>
+        <span class="go">Open Gemini vs OpenAI →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_llm_saas_unit_economics_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to the official pricing pages of the AI API providers listed above, Stripe and other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Model prices are USD list prices per 1M tokens from each provider's official pricing page and exclude taxes, prompt caching write premiums, batch discounts, long-context surcharges and negotiated pricing. Providers can change pricing at any time — confirm on the official page before you buy. Unit-economics estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by any provider listed. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/openai-vs-claude-api">OpenAI vs Claude</a><a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"openai","name":"OpenAI API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://developers.openai.com/api/docs/pricing","source_label":"OpenAI API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Standard tier, short context (requests up to 272,000 input tokens). Above 272K, Long rates apply to all tokens in the request (GPT-6.3 Astra $16 / $60; GPT-6.2 Sol $4 / $15; GPT-6.1 Terra $2 / $7.50; GPT-6 Luna $0.20 / $0.75). Batch API: 50% of Standard. Fast mode: 2× Standard. Regional processing (models released on/after Mar 5, 2026): +10%; Private Inference (alpha): +40%. Background requests on eligible models: −30% (2-hour window) or −40% (8-hour window).","models":[{"id":"gpt-6.3-astra","name":"GPT-6.3 Astra","role":"Flagship","input":8.0,"output":40.0,"cached_input":0.4,"context":"272K short / Long","notes":"Short $8 / $40 · Long $16 / $60 · Batch $4 / $20 · Fast $16 / $80","long_input":16.0,"long_output":60.0},{"id":"gpt-6.2-sol","name":"GPT-6.2 Sol","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"272K short / Long","notes":"Short $2 / $10 · Long $4 / $15 · Batch $1 / $5","long_input":4.0,"long_output":15.0},{"id":"gpt-6.1-terra","name":"GPT-6.1 Terra","role":"Workhorse","input":1.0,"output":5.0,"cached_input":0.05,"context":"272K short / Long","notes":"Short $1 / $5 · Long $2 / $7.50 · Batch $0.50 / $2.50","long_input":2.0,"long_output":7.5},{"id":"gpt-6-luna","name":"GPT-6 Luna","role":"Budget","input":0.1,"output":0.5,"cached_input":0.01,"context":"272K short / Long","notes":"Short $0.10 / $0.50 · Long $0.20 / $0.75 · Batch $0.05 / $0.25","long_input":0.2,"long_output":0.75}],"watch":{"url":"https://developers.openai.com/api/docs/pricing","render":"server","markers":[{"label":"GPT-6.3 Astra Standard short: $8.00 in / $40.00 out","pattern":"gpt-6\\.3-astra Short \\$8\\.00 Long \\$16\\.00 Short \\$40\\.00 Long \\$60\\.00"},{"label":"GPT-6.2 Sol Standard short: $2.00 in / $10.00 out","pattern":"gpt-6\\.2-sol Short \\$2\\.00 Long \\$4\\.00 Short \\$10\\.00 Long \\$15\\.00"},{"label":"GPT-6.1 Terra Standard short: $1.00 in / $5.00 out","pattern":"gpt-6\\.1-terra Short \\$1\\.00 Long \\$2\\.00 Short \\$5\\.00 Long \\$7\\.50"},{"label":"GPT-6 Luna Standard short: $0.10 in / $0.50 out","pattern":"gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"}],"last_fingerprint":"cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_threshold_tokens":272000,"long_context_rule":"Requests above 272,000 input tokens pay the Long rate on all tokens in the request."}},{"id":"anthropic","name":"Anthropic Claude API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens (MTok)","verified_date":"2026-12-19","source_url":"https://docs.claude.com/en/docs/about-claude/pricing","source_label":"Claude platform pricing docs","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Prompt caching: 5-minute cache writes at 1.25× input, 1-hour writes at 2× input, cache reads at 0.025×–0.1× input (Fable 5.2 $0.20 = 0.025×; Opus 5.5 $0.20 = 0.05×; Sonnet 5.5 $0.10 = 0.05×; other models 0.1×). Batch API: 50% off input and output (Fable 5.2 $4 / $20 · Opus 5.5 $2 / $10 · Sonnet 5.5 $1 / $5 · Haiku 5.5 $0.05 / $0.25). Fast mode: Fable 5.2 $16 / $80 · Opus 5.5 $8 / $40. Claude 4.6+ (except Haiku 5.5) include the full 1M context at standard pricing; Haiku 5.5 charges higher prices for prompts over 100,000 tokens. Claude 4.7 and later models (and Claude Mythos) use a newer tokenizer that produces about 30% more tokens for the same text than Claude Sonnet 4.6 and earlier. Claude 4.6+ with inference_geo \"us\" is 1.1×; Bedrock / Google Cloud regional endpoints carry a 10% premium.","models":[{"id":"claude-fable-5.2","name":"Claude Fable 5.2","role":"Most capable","input":8.0,"output":40.0,"cached_input":0.2,"context":"—","notes":"5m cache write $10 · 1h write $16 · hits $0.20 (0.025×) · Batch $4 / $20 · Fast mode $16 / $80"},{"id":"claude-opus-5.5","name":"Claude Opus 5.5","role":"Agentic coding","input":4.0,"output":20.0,"cached_input":0.2,"context":"—","notes":"5m write $5 · 1h write $8 · hits $0.20 (0.05×) · Batch $2 / $10 · Fast mode $8 / $40"},{"id":"claude-sonnet-5.5","name":"Claude Sonnet 5.5","role":"Balanced","input":2.0,"output":10.0,"cached_input":0.1,"context":"—","notes":"5m write $2.50 · 1h write $4 · hits $0.10 (0.05×) · Batch $1 / $5"},{"id":"claude-haiku-5.5","name":"Claude Haiku 5.5","role":"Fast / volume","input":0.1,"output":0.5,"cached_input":0.01,"context":"—","notes":"Prompts ≤100K tokens: $0.10 / $0.50 (hits $0.01). Prompts \u003e100K: $0.50 / $2.50 (hits $0.05). Batch $0.05 / $0.25 (≤100K).","long_threshold_tokens":100000,"long_input":0.5,"long_output":2.5,"long_cached_input":0.05}],"watch":{"url":"https://docs.claude.com/en/docs/about-claude/pricing","render":"server","markers":[{"label":"Claude Fable 5.2: $8 / $40 per MTok","pattern":"Claude Fable 5\\.2[^$]{0,120}\\$8 / MTok \\$40 / MTok"},{"label":"Claude Opus 5.5: $4 / $20 per MTok","pattern":"Claude Opus 5\\.5[^$]{0,120}\\$4 / MTok \\$20 / MTok"},{"label":"Claude Sonnet 5.5: $2 / $10 per MTok","pattern":"Claude Sonnet 5\\.5[^$]{0,120}\\$2 / MTok \\$10 / MTok"},{"label":"Claude Haiku 5.5: $0.10 / $0.50 per MTok (≤100K prompt)","pattern":"Claude Haiku 5\\.5[^$]{0,200}\\$0\\.10 / MTok[^$]{0,80}\\$0\\.50 / MTok"}],"last_fingerprint":"cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"cache_write_5m_multiplier":1.25,"cache_write_1h_multiplier":2.0,"cache_note":"Cache reads bill at each model's cached_input price; 5-minute cache writes bill at 1.25x input."}},{"id":"google-gemini","name":"Google Gemini API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://ai.google.dev/gemini-api/docs/pricing","source_label":"Gemini Developer API pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Paid tier, per 1M tokens (USD); every token is billed including thinking tokens. Free tier is available for most models (free of charge; Google may use data to improve its products). Grounding with Google Search: 5,000 free requests/month shared across Gemini 3 and newer models, then $14 / 1,000 requests (1,500/day cap). Batch API: 50% cost reduction.","models":[{"id":"gemini-4-carbon","name":"Gemini Carbon","role":"Most capable reasoning","input":4.0,"output":20.0,"cached_input":0.2,"context":"1M","notes":"No free tier. Implicit caching only (explicit caching not supported)."},{"id":"gemini-4-neon","name":"Gemini Neon","role":"Frontier","input":3.0,"output":15.0,"cached_input":0.15,"context":"1M","notes":"No free tier. Implicit caching only."},{"id":"gemini-helium","name":"Gemini Helium","role":"High-volume","input":1.5,"output":7.5,"cached_input":0.075,"context":"1M","notes":"Free tier available. Five configurable thinking levels."},{"id":"gemini-4-hydrogen","name":"Gemini Hydrogen","role":"Everyday coding & agents","input":1.5,"output":7.5,"cached_input":0.075,"context":"1M","notes":"Free tier available."},{"id":"gemini-3.8-flash","name":"Gemini 3.8 Flash","role":"Flash","input":0.75,"output":3.75,"cached_input":0.075,"context":"1M","notes":"Promotional rate through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027. Free tier available.","promo_input":0.75,"promo_output":3.75,"promo_until":"2026-12-31","post_promo_input":1.5,"post_promo_output":7.5,"post_promo_from":"2027-01-01"},{"id":"gemini-3.5-flash-lite","name":"Gemini 3.5 Flash-Lite","role":"Low-cost","input":0.3,"output":2.5,"cached_input":0.03,"context":"1M","notes":"Free tier available. Cheapest Gemini text tier. Cache storage $1.00 / 1M tokens/hour."}],"watch":{"url":"https://ai.google.dev/gemini-api/docs/pricing","render":"server","markers":[{"label":"Gemini Carbon: $4.00 in / $20.00 out","pattern":"Gemini Carbon \\{[^}]+\\}.{0,900}?Input price Not available \\$4\\.00 Output price \\(including thinking tokens\\) Not available \\$20\\.00"},{"label":"Gemini Neon: $3.00 in / $15.00 out","pattern":"Gemini Neon \\{[^}]+\\}.{0,900}?Input price Not available \\$3\\.00 Output price \\(including thinking tokens\\) Not available \\$15\\.00"},{"label":"Gemini Helium: $1.50 in / $7.50 out","pattern":"Gemini Helium \\{[^}]+\\}.{0,900}?Input price Free of charge \\$1\\.50 Output price \\(including thinking tokens\\) Free of charge \\$7\\.50"},{"label":"Gemini Hydrogen: $1.50 in / $7.50 out","pattern":"Gemini Hydrogen \\{#gemini-4-hydrogen\\}.{0,900}?Input price Free of charge \\$1\\.50 Output price \\(including thinking tokens\\) Free of charge \\$7\\.50"},{"label":"Gemini 3.8 Flash promo: $0.75 → $1.50 on Jan 1, 2027","pattern":"Gemini 3\\.8 Flash \\{#gemini-3\\.8-flash\\}.{0,700}?Input price Free of charge \\$0\\.75 through December 31, 2026\\. \\$1\\.50 starting January 1, 2027\\."},{"label":"Gemini 3.5 Flash-Lite: $0.30 in / $2.50 out","pattern":"Gemini 3\\.5 Flash-Lite \\{#gemini-3\\.5-flash-lite\\}.{0,700}?Input price Free of charge \\$0\\.30 \\(text / image / video / audio\\) Output price \\(including thinking tokens\\) Free of charge \\$2\\.50"}],"last_fingerprint":"ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"batch_discount_pct":50,"long_context_note":"All listed Gemini models include a 1M-token context window at their listed per-token rates."}},{"id":"xai","name":"xAI Grok API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://docs.grok.com/developers/pricing","source_label":"xAI API pricing docs","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Prompts that reach 200K tokens are billed at the long-context rate for all tokens in the request. Batch API: 20% off (grok-4.7, 4.6, 4.5, 4.3 and the 4.20 models). US regional endpoint: 1.1× global rates. Server-side tools are billed separately (Web Search $5 / 1,000 calls; X Search $5 / 1,000 posts).","models":[{"id":"grok-4.7","name":"Grok 4.7","role":"Flagship","input":2.0,"output":6.0,"cached_input":0.5,"context":"500K","notes":"Long context ≥200K: $4 in / $12 out (cached $1.00). Batch −20%."},{"id":"grok-4.3","name":"Grok 4.3","role":"Value","input":1.25,"output":2.5,"cached_input":0.2,"context":"1M","notes":"Long context ≥200K: $2.50 in / $5 out (cached $0.40). Batch −20%."}],"watch":{"url":"https://docs.grok.com/developers/pricing","render":"server","markers":[{"label":"Grok 4.7: $2.00 in / $6.00 out (500K)","pattern":"grok-4\\.7 500k Input \\$2\\.00 Cached \\$0\\.50 Output \\$6\\.00"},{"label":"Grok 4.3: $1.25 in / $2.50 out (1M)","pattern":"grok-4\\.3 1M Input \\$1\\.25 Cached \\$0\\.20 Output \\$2\\.50"}],"last_fingerprint":"67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}},{"id":"deepseek","name":"DeepSeek API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens (peak rates)","verified_date":"2026-12-19","source_url":"https://api-docs.deepseek.com/quick_start/pricing","source_label":"DeepSeek API models & pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Time-of-day pricing: PEAK hours are 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, excluding Chinese public holidays; all other hours (including weekends and holidays) are OFF-PEAK at half the peak price. Prices below are the PEAK (standard) rates. Context 1M tokens; max output 384K. Prices are per 1M tokens of the named model.","models":[{"id":"deepseek-flash","name":"DeepSeek V4.1 Flash","role":"Fast / cheap","input":0.3,"output":1.2,"cached_input":0.006,"context":"1M","notes":"Peak $0.30 / $1.20 · Off-peak $0.15 / $0.60 · Cache hit $0.006 peak / $0.003 off-peak"},{"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","role":"Pro","input":1.32,"output":3.96,"cached_input":0.044,"context":"1M","notes":"Peak $1.32 / $3.96 · Off-peak $0.66 / $1.98 · Cache hit $0.044 peak / $0.022 off-peak"}],"watch":{"url":"https://api-docs.deepseek.com/quick_start/pricing","render":"server","markers":[{"label":"DeepSeek Flash / V4 Pro peak & off-peak table","pattern":"1M INPUT TOKENS \\(CACHE MISS\\) OFF-PEAK \\$0\\.15 \\$0\\.66 PEAK \\$0\\.3 \\$1\\.32 1M OUTPUT TOKENS OFF-PEAK \\$0\\.6 \\$1\\.98 PEAK \\$1\\.2 \\$3\\.96"}],"last_fingerprint":"c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200},"calc":{"off_peak_multiplier":0.5,"peak_hours_utc":"01:00-04:00 and 06:00-10:00 UTC, Monday-Friday (excluding Chinese public holidays)","off_peak_rule":"All other hours, including weekends and Chinese public holidays, are off-peak at half the peak price."}},{"id":"mistral","name":"Mistral AI API","category":"ai-api","kind":"tokens","pricing_unit":"USD per 1M tokens","verified_date":"2026-12-19","source_url":"https://mistral.ai/pricing","source_label":"Mistral pricing & docs","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"USD per 1M tokens (Mistral's docs show USD and EUR). Batch API: 50% off. Cached input tokens: up to 90% off (Mistral Large 4 cached input $0.07). Mistral 5 Flash and Mistral 5 Nano are in public preview without a published per-token list price yet. Mistral Large 4 has 1M context; Mistral Small 4 has 256K context.","models":[{"id":"mistral-large-4","name":"Mistral Large 4","role":"Flagship","input":0.7,"output":2.1,"cached_input":0.07,"context":"1M","notes":"1M context · cached input $0.07 · batch −50%"},{"id":"mistral-small-4","name":"Mistral Small 4","role":"Small","input":0.15,"output":0.6,"context":"256K","notes":"Apache 2.0 open weights · 256K context · batch −50%"}],"watch":{"url":"https://docs.mistral.ai/models/mistral-large-4-0","render":"server","markers":[{"label":"Mistral Large 4: $0.7 in / $2.1 out, cached $0.07","pattern":"Input \\(/M Tokens\\) \\$ 0\\.7 Cached input \\(/M Tokens\\) \\$ 0\\.07 Output \\(/M Tokens\\) \\$ 2\\.1"}],"last_fingerprint":"d2ab6c4a0929cf079a3e96a2950eebd5cb434e5cc304662683b54b33c10942d8","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":null,"last_check":{"at":"2026-12-19T23:03:41Z","status":"verified","http":200}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.PRICE_POINTS = [19, 29, 49, 79, 99];
+  M.calc = function (data, inp) {
+    var price = SR.clamp(inp.pricePerSeat, 0, 1e8, 0);
+    var seats = SR.clamp(inp.seats, 0, 1e9, 0);
+    var turnsDay = SR.clamp(inp.turnsPerDay, 0, 1e6, 0);
+    var baseIn = SR.clamp(inp.baseInputTokens, 0, 1e8, 0);
+    var rag = SR.clamp(inp.ragTokens, 0, 1e8, 0);
+    var outTok = SR.clamp(inp.outputTokens, 0, 1e8, 0);
+    var hit = SR.clamp(inp.cacheHit, 0, 100, 0) / 100;
+    var infra = SR.clamp(inp.infraPerSeat, 0, 1e7, 0);
+    var feePct = SR.clamp(inp.feePct, 0, 100, 0) / 100;
+    var feeFixed = SR.clamp(inp.feeFixed, 0, 1e6, 0);
+    var turnsMonth = turnsDay * 30.4;
+    var inPerTurn = baseIn + rag;
+    var inM = turnsMonth * inPerTurn / 1e6;
+    var outM = turnsMonth * outTok / 1e6;
+    var ragM = turnsMonth * rag / 1e6;
+
+    var all = SR.allModels(data);
+    var map = {};
+    all.forEach(function (m) { map[m.id] = m; });
+    var f = map[inp.frontierModel] || all[0];
+    var m = map[inp.midModel] || all[0];
+    var b = map[inp.budgetModel] || all[0];
+    var fp = SR.clamp(inp.frontierPct, 0, 100, 0), mp = SR.clamp(inp.midPct, 0, 100, 0), bp = SR.clamp(inp.budgetPct, 0, 100, 0);
+    var sum = fp + mp + bp;
+    var wf, wm, wb;
+    if (sum > 0) { wf = fp / sum; wm = mp / sum; wb = bp / sum; }
+    else { wf = 0; wm = 1; wb = 0; sum = 100; }
+
+    function rates(model) {
+      var cached = (model.cached === null || model.cached === undefined) ? model.input : model.cached;
+      return { input: model.input, output: model.output, cached: cached, effInput: hit * cached + (1 - hit) * model.input };
+    }
+    function tier(model) {
+      var r = rates(model);
+      var inputCost = inM * r.effInput;
+      var outputCost = outM * r.output;
+      return { model: model, rates: r, inputCost: inputCost, outputCost: outputCost, total: inputCost + outputCost };
+    }
+    var tf = tier(f), tm = tier(m), tb = tier(b);
+    var modelCost = wf * tf.total + wm * tm.total + wb * tb.total;
+    var blendedIn = wf * tf.rates.effInput + wm * tm.rates.effInput + wb * tb.rates.effInput;
+    var blendedOut = wf * tf.rates.output + wm * tm.rates.output + wb * tb.rates.output;
+    var ragCost = ragM * blendedIn;
+    var stripeFee = price * feePct + feeFixed;
+    var totalCost = modelCost + stripeFee + infra;
+    var marginSeat = price - totalCost;
+    var marginPct = price > 0 ? marginSeat / price : null;
+    var revenue = price * seats;
+    var monthlyProfit = marginSeat * seats;
+
+    function scenario(label, model) {
+      var t = tier(model);
+      var cost = t.total + stripeFee + infra;
+      var pft = price - cost;
+      return {
+        label: label, modelName: model.name, weight: 1,
+        modelCost: t.total, totalCost: cost, marginSeat: pft,
+        marginPct: price > 0 ? pft / price : null,
+        monthlyProfit: pft * seats
+      };
+    }
+    var routeScenarios = [
+      scenario('All budget', b),
+      { label: 'Current blend', modelName: (wf > 0 ? f.name + ' / ' : '') + (wm > 0 ? m.name + ' / ' : '') + (wb > 0 ? b.name : ''), weight: 1, modelCost: modelCost, totalCost: totalCost, marginSeat: marginSeat, marginPct: marginPct, monthlyProfit: monthlyProfit },
+      scenario('All mid', m),
+      scenario('All frontier', f)
+    ];
+    var pricePoints = M.PRICE_POINTS.slice();
+    if (pricePoints.indexOf(price) < 0 && price > 0) pricePoints.push(price);
+    pricePoints.sort(function (a, b) { return a - b; }).forEach(function () {});
+    var priceRows = pricePoints.sort(function (a, b) { return a - b; }).map(function (p) {
+      var fee = p * feePct + feeFixed;
+      var cost = modelCost + fee + infra;
+      var pft = p - cost;
+      return { price: p, fee: fee, cost: cost, profitSeat: pft, marginPct: p > 0 ? pft / p : null, monthlyProfit: pft * seats };
+    });
+
+    return {
+      price: price, seats: seats, turnsMonth: turnsMonth, inPerTurn: inPerTurn, inM: inM, outM: outM, ragM: ragM,
+      weights: { frontier: wf, mid: wm, budget: wb }, rawSum: fp + mp + bp,
+      tiers: { frontier: tf, mid: tm, budget: tb },
+      blendedIn: blendedIn, blendedOut: blendedOut, modelCost: modelCost, ragCost: ragCost,
+      stripeFee: stripeFee, infra: infra, totalCost: totalCost,
+      marginSeat: marginSeat, marginPct: marginPct, revenue: revenue, monthlyProfit: monthlyProfit, annualProfit: monthlyProfit * 12,
+      routeScenarios: routeScenarios, priceRows: priceRows
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_llmSaas = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('marginBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_llm_saas_unit_economics_v1';
+  var state = {
+    pricePerSeat: 29, seats: 100, turnsPerDay: 15, baseInputTokens: 1500, ragTokens: 2000, outputTokens: 500,
+    cacheHit: 50, frontierPct: 20, midPct: 50, budgetPct: 30,
+    frontierModel: 'gpt-6.3-astra', midModel: 'gpt-6.2-sol', budgetModel: 'gpt-6-luna',
+    infraPerSeat: 1.5, feePct: 2.9, feeFixed: 0.30
+  };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function populateModels() {
+    var all = SR.allModels(data);
+    var byProv = {};
+    all.forEach(function (m) { if (!byProv[m.platformId]) byProv[m.platformId] = { name: m.platformName, models: [] }; byProv[m.platformId].models.push(m); });
+    var html = '';
+    Object.keys(byProv).forEach(function (pid) {
+      html += '<optgroup label="' + SR.escapeHtml(byProv[pid].name) + '">';
+      byProv[pid].models.forEach(function (m) {
+        html += '<option value="' + SR.escapeHtml(m.id) + '">' + SR.escapeHtml(m.name) + ' — $' + m.input + ' / $' + m.output + '</option>';
+      });
+      html += '</optgroup>';
+    });
+    ['frontSel', 'midSel', 'budSel'].forEach(function (id) { $(id).innerHTML = html; });
+    var ids = all.map(function (m) { return m.id; });
+    if (ids.indexOf(state.frontierModel) < 0) state.frontierModel = 'gpt-6.3-astra';
+    if (ids.indexOf(state.midModel) < 0) state.midModel = 'gpt-6.2-sol';
+    if (ids.indexOf(state.budgetModel) < 0) state.budgetModel = 'gpt-6-luna';
+    $('frontSel').value = state.frontierModel; $('midSel').value = state.midModel; $('budSel').value = state.budgetModel;
+  }
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('turnPill').innerHTML = '<strong>' + SR.fmtInt(r.turnsMonth) + '</strong> turns/user/mo';
+    var tf = r.tiers.frontier, tm = r.tiers.mid, tb = r.tiers.budget;
+    $('routePill').textContent = 'frontier ' + SR.fmtPct(r.weights.frontier, 0) + ' · mid ' + SR.fmtPct(r.weights.mid, 0) + ' · budget ' + SR.fmtPct(r.weights.budget, 0);
+    $('routeHint').textContent = r.rawSum === 0
+      ? 'All routing shares were 0, so the mid-tier model is used for 100% of turns. Adjust the three percentages to blend.'
+      : (r.rawSum !== 100 ? 'Entered shares sum to ' + SR.fmtInt(r.rawSum) + ' — normalised to 100% (' + SR.fmtPct(r.weights.frontier, 1) + ' / ' + SR.fmtPct(r.weights.mid, 1) + ' / ' + SR.fmtPct(r.weights.budget, 1) + ').' : 'Shares sum to 100%. Route cheap traffic to the budget model to protect margin.');
+    $('blendNote').textContent = 'blended $' + SR.fmtUSD(r.blendedIn).replace('$', '') + ' in / $' + SR.fmtUSD(r.blendedOut).replace('$', '') + ' out per 1M';
+
+    $('marginBig').textContent = r.marginPct === null ? '—' : SR.fmtPct(r.marginPct, 1);
+    $('marginSub').textContent = SR.fmtUSD(r.marginSeat) + ' gross profit per seat at ' + SR.fmtUSD(r.price) + '/seat — model ' + SR.fmtUSD(r.modelCost) + ' + fee ' + SR.fmtUSD(r.stripeFee) + ' + infra ' + SR.fmtUSD(r.infra) + ' = ' + SR.fmtUSD(r.totalCost) + ' cost';
+    if (r.marginPct === null) { $('marginTag').textContent = 'set a price above $0'; $('marginTag').className = 'tag tag-quiet'; }
+    else if (r.marginPct >= 0.75) { $('marginTag').textContent = '75%+ — strong gross margin'; $('marginTag').className = 'tag tag-best'; }
+    else if (r.marginPct >= 0.50) { $('marginTag').textContent = '50–74% — workable, watch usage'; $('marginTag').className = 'tag tag-quiet'; }
+    else if (r.marginPct >= 0) { $('marginTag').textContent = 'under 50% — thin AI SaaS margin'; $('marginTag').className = 'tag tag-warn'; }
+    else { $('marginTag').textContent = 'cost per seat exceeds the price'; $('marginTag').className = 'tag tag-warn'; }
+
+    $('profitBig').textContent = SR.fmtUSD(r.monthlyProfit) + '/mo';
+    $('profitSub').textContent = SR.fmtInt(r.seats) + ' paying seats × ' + SR.fmtUSD(r.marginSeat) + ' = ' + SR.fmtUSD(r.monthlyProfit) + '/mo · ' + SR.fmtUSD(r.annualProfit) + '/yr on ' + SR.fmtUSD(r.revenue) + ' monthly revenue';
+    $('profitTag').textContent = SR.fmtInt(r.seats) + ' seats';
+
+    $('modelBig').textContent = SR.fmtUSD(r.modelCost) + '/seat';
+    $('modelSub').textContent = SR.fmtInt(r.turnsMonth) + ' turns × (' + SR.fmtInt(r.inPerTurn) + ' in × ' + SR.fmtUSD(r.blendedIn) + ' + ' + SR.fmtInt(state.outputTokens) + ' out × ' + SR.fmtUSD(r.blendedOut) + ') per 1M — RAG tokens alone cost ' + SR.fmtUSD(r.ragCost) + '/seat';
+    $('modelTag').textContent = 'RAG is ' + (r.modelCost > 0 ? SR.fmtPct(r.ragCost / r.modelCost, 0) : '0%') + ' of model cost';
+
+    /* chart: price, model cost, stripe, infra, gross profit */
+    var items = [
+      { name: 'Price per seat', value: r.price, sub: 'what the customer pays', best: false },
+      { name: 'Model API cost', value: r.modelCost, sub: 'blended routing incl. RAG & cache hits', best: false },
+      { name: 'Payment fee', value: r.stripeFee, sub: SR.fmtNum(state.feePct, 1) + '% + $' + SR.fmtNum(state.feeFixed, 2) + ' per charge', best: false },
+      { name: 'Infrastructure', value: r.infra, sub: 'hosting, database, vector store per seat', best: false },
+      { name: 'Gross profit per seat', value: r.marginSeat, sub: r.marginPct === null ? '—' : SR.fmtPct(r.marginPct, 1) + ' gross margin', best: true }
+    ];
+    var maxV = Math.max(r.price, r.modelCost, r.stripeFee, r.infra, Math.abs(r.marginSeat), 1);
+    var html = '';
+    items.forEach(function (it) {
+      var pct = Math.max(1.5, Math.min(100, (Math.max(0, it.value) / maxV) * 100));
+      html += '<div class="bar-row' + (it.best ? ' is-best' : '') + (it.value < 0 ? ' is-warn' : '') + '"><div class="bar-head"><span class="bar-name">' + it.name + (it.best ? ' <span class="tag tag-best">Kept</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(it.value) + '/seat</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div><div class="bar-sub">' + it.sub + '</div></div>';
+    });
+    $('chart').innerHTML = html;
+    $('chartHint').innerHTML = 'Per seat per month. Gross profit = price − model cost − payment fee − infra. ' + (r.marginSeat < 0 ? 'Negative: the seat costs more than it brings in at this price.' : 'Every $1 of model cost saved adds $' + SR.fmtInt(r.seats) + ' to monthly gross profit at ' + SR.fmtInt(r.seats) + ' seats.');
+
+    /* rows */
+    var rows = [
+      ['Turns per user per month', SR.fmtInt(r.turnsMonth), SR.fmtNum(state.turnsPerDay, 1) + ' turns/day × 30.4 days'],
+      ['Input tokens per turn', SR.fmtInt(r.inPerTurn), SR.fmtInt(state.baseInputTokens) + ' base + ' + SR.fmtInt(state.ragTokens) + ' RAG'],
+      ['Output tokens per turn', SR.fmtInt(state.outputTokens), 'billed at output rate'],
+      ['Monthly input / output tokens', SR.fmtNum(r.inM, 2) + 'M / ' + SR.fmtNum(r.outM, 3) + 'M', 'per paying seat'],
+      ['Routing weights', SR.fmtPct(r.weights.frontier, 0) + ' / ' + SR.fmtPct(r.weights.mid, 0) + ' / ' + SR.fmtPct(r.weights.budget, 0), 'frontier / mid / budget'],
+      ['Frontier model · ' + tf.model.name, SR.fmtUSD(tf.total), sr1(tf.rates.input) + ' in, ' + sr1(tf.rates.output) + ' out per 1M · weighted ' + SR.fmtUSD(tf.total * r.weights.frontier)],
+      ['Mid model · ' + tm.model.name, SR.fmtUSD(tm.total), sr1(tm.rates.input) + ' in, ' + sr1(tm.rates.output) + ' out per 1M · weighted ' + SR.fmtUSD(tm.total * r.weights.mid)],
+      ['Budget model · ' + tb.model.name, SR.fmtUSD(tb.total), sr1(tb.rates.input) + ' in, ' + sr1(tb.rates.output) + ' out per 1M · weighted ' + SR.fmtUSD(tb.total * r.weights.budget)],
+      ['Blended effective price', SR.fmtUSD(r.blendedIn) + ' in / ' + SR.fmtUSD(r.blendedOut) + ' out', 'per 1M tokens · cache hit ' + SR.fmtInt(state.cacheHit) + '%'],
+      ['Model cost per seat', SR.fmtUSD(r.modelCost), 'incl. RAG tokens ' + SR.fmtUSD(r.ragCost) + ''],
+      ['Payment fee per seat', SR.fmtUSD(r.stripeFee), SR.fmtNum(state.feePct, 1) + '% of price + $' + SR.fmtNum(state.feeFixed, 2)],
+      ['Infrastructure per seat', SR.fmtUSD(r.infra), 'editable assumption'],
+      ['Total cost per seat', SR.fmtUSD(r.totalCost), 'model + fee + infra'],
+      ['Price per seat', SR.fmtUSD(r.price), 'monthly subscription'],
+      ['Gross profit per seat', SR.fmtUSD(r.marginSeat), r.marginPct === null ? '—' : SR.fmtPct(r.marginPct, 1) + ' gross margin'],
+      ['Monthly gross profit', SR.fmtUSD(r.monthlyProfit), SR.fmtInt(r.seats) + ' seats · ' + SR.fmtUSD(r.annualProfit) + '/yr']
+    ];
+    $('rows').innerHTML = rows.map(function (row) {
+      var isTotal = (row[0] === 'Model cost per seat' || row[0] === 'Gross profit per seat' || row[0] === 'Monthly gross profit');
+      return '<div class="row-item' + (isTotal ? ' is-total' : '') + '"><span class="k">' + SR.escapeHtml(row[0]) + '<span class="sub">' + row[2] + '</span></span><span class="v">' + row[1] + '</span></div>';
+    }).join('');
+    $('tableHint').innerHTML = 'Cache hit rate ' + SR.fmtInt(state.cacheHit) + '% lowers the effective input price: each tier shows the blended $/1M input (cache mix) and standard output price. Long-context surcharges and cache-write premiums are excluded.';
+
+    /* routing sensitivity */
+    $('routeBody').innerHTML = r.routeScenarios.map(function (s) {
+      var isCur = s.label === 'Current blend';
+      return '<tr' + (isCur ? ' class="is-best"' : '') + '><td data-label="Routing scenario"><span class="nm">' + SR.escapeHtml(s.label) + (isCur ? ' <span class="tag tag-best">You</span>' : '') + '</span><div class="cell-sub">' + SR.escapeHtml(s.modelName) + '</div></td><td data-label="Model cost / seat"><span class="num-cell">' + SR.fmtUSD(s.modelCost) + '</span></td><td data-label="Total cost / seat"><span class="num-cell">' + SR.fmtUSD(s.totalCost) + '</span></td><td data-label="Margin / seat"><span class="num-cell">' + SR.fmtUSD(s.marginSeat) + '</span></td><td data-label="Margin %"><span class="num-cell">' + (s.marginPct === null ? '—' : SR.fmtPct(s.marginPct, 1)) + '</span></td></tr>';
+    }).join('');
+
+    /* price sensitivity */
+    $('priceBody').innerHTML = r.priceRows.map(function (p) {
+      var isCur = p.price === r.price;
+      return '<tr' + (isCur ? ' class="is-best"' : '') + '><td data-label="Price / seat / mo"><span class="nm">' + SR.fmtUSD(p.price) + (isCur ? ' <span class="tag tag-best">You</span>' : '') + '</span></td><td data-label="Payment fee"><span class="num-cell">' + SR.fmtUSD(p.fee) + '</span></td><td data-label="Cost / seat"><span class="num-cell">' + SR.fmtUSD(p.cost) + '</span></td><td data-label="Gross profit / seat"><span class="num-cell">' + SR.fmtUSD(p.profitSeat) + '</span></td><td data-label="Margin %"><span class="num-cell">' + (p.marginPct === null ? '—' : SR.fmtPct(p.marginPct, 1)) + '</span></td><td data-label="Monthly profit at seats"><span class="num-cell">' + SR.fmtUSD(p.monthlyProfit) + '</span></td></tr>';
+    }).join('');
+  }
+  function sr1(v) { return SR.fmtUSD(v) + ''; }
+
+  function applyPreset(p) {
+    var presets = {
+      solo: { pricePerSeat: 19, seats: 20, turnsPerDay: 10, baseInputTokens: 1000, ragTokens: 800, outputTokens: 400, cacheHit: 30, frontierPct: 10, midPct: 50, budgetPct: 40, frontierModel: 'gpt-6.3-astra', midModel: 'gpt-6.2-sol', budgetModel: 'gpt-6-luna', infraPerSeat: 1.0, feePct: 2.9, feeFixed: 0.30 },
+      agency: { pricePerSeat: 49, seats: 150, turnsPerDay: 25, baseInputTokens: 1500, ragTokens: 4000, outputTokens: 600, cacheHit: 50, frontierPct: 30, midPct: 40, budgetPct: 30, frontierModel: 'gpt-6.3-astra', midModel: 'gpt-6.2-sol', budgetModel: 'gpt-6-luna', infraPerSeat: 2.0, feePct: 2.9, feeFixed: 0.30 },
+      saas: { pricePerSeat: 29, seats: 2000, turnsPerDay: 40, baseInputTokens: 3000, ragTokens: 6000, outputTokens: 800, cacheHit: 60, frontierPct: 20, midPct: 50, budgetPct: 30, frontierModel: 'gpt-6.3-astra', midModel: 'gpt-6.2-sol', budgetModel: 'gpt-6-luna', infraPerSeat: 1.5, feePct: 2.9, feeFixed: 0.30 }
+    };
+    var pk = presets[p]; if (!pk) return;
+    Object.keys(pk).forEach(function (k) { state[k] = pk[k]; });
+    populateModels();
+    wire.sync();
+    SR.saveState(STORAGE, state);
+    render();
+  }
+
+  function boot() {
+    SR.loadPricing(['openai', 'anthropic', 'google-gemini', 'xai', 'deepseek', 'mistral']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.openai) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'pricePerSeat', num: 'priceNum', min: 0, max: 10000, step: 1, def: 29 },
+        { key: 'seats', num: 'seatsNum', min: 0, max: 1000000, step: 10, int: true, def: 100 },
+        { key: 'turnsPerDay', num: 'turnsNum', range: 'turnsRange', min: 0, max: 1000, step: 1, def: 15 },
+        { key: 'baseInputTokens', num: 'baseInNum', min: 0, max: 500000, step: 100, int: true, def: 1500 },
+        { key: 'ragTokens', num: 'ragNum', min: 0, max: 500000, step: 100, int: true, def: 2000 },
+        { key: 'outputTokens', num: 'outNum', min: 0, max: 200000, step: 50, int: true, def: 500 },
+        { key: 'cacheHit', num: 'hitNum', min: 0, max: 100, step: 1, int: true, def: 50 },
+        { key: 'frontierPct', num: 'frontPctNum', min: 0, max: 100, step: 1, int: true, def: 20 },
+        { key: 'midPct', num: 'midPctNum', min: 0, max: 100, step: 1, int: true, def: 50 },
+        { key: 'budgetPct', num: 'budPctNum', min: 0, max: 100, step: 1, int: true, def: 30 },
+        { key: 'infraPerSeat', num: 'infraNum', min: 0, max: 10000, step: 0.1, def: 1.5 },
+        { key: 'feePct', num: 'feePctNum', min: 0, max: 20, step: 0.1, def: 2.9 },
+        { key: 'feeFixed', num: 'feeFixedNum', min: 0, max: 50, step: 0.05, def: 0.30 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved) {
+        ['frontierModel', 'midModel', 'budgetModel'].forEach(function (k) { if (typeof saved[k] === 'string') state[k] = saved[k]; });
+      }
+      populateModels();
+      wire.sync();
+
+      $('frontSel').addEventListener('change', function () { state.frontierModel = $('frontSel').value; SR.saveState(STORAGE, state); render(); });
+      $('midSel').addEventListener('change', function () { state.midModel = $('midSel').value; SR.saveState(STORAGE, state); render(); });
+      $('budSel').addEventListener('change', function () { state.budgetModel = $('budSel').value; SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', applyPreset);
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>

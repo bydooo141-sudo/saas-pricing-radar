@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="iSkmXVEHbhoe6nBWxP8VKYKQa0SpPe53tYYTUUfggsc" />
+<title>Bubble Workload Units (WU) Calculator (Dec 2026): Plan &amp; Overage Cost — StackFee</title>
+<meta name="description" content="Free Bubble workload unit (WU) calculator: page loads, database searches and records returned, writes, workflow actions, external API calls and scheduled jobs vs Starter, Growth and Team included WU and $0.30/1,000 WU overage. Weights are editable estimates from Bubble's published activity costs.">
+<link rel="canonical" href="https://saas-pricing-radar.vercel.app/bubble-workload-calculator">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StackFee">
+<meta property="og:url" content="https://saas-pricing-radar.vercel.app/bubble-workload-calculator">
+<meta property="og:title" content="Bubble Workload Units (WU) &amp; Overage Calculator">
+<meta property="og:description" content="Estimate monthly Bubble workload units by activity and compare Starter (175K WU), Growth (250K WU) and Team (500K WU) with $0.30/1,000 WU overage.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bubble Workload Units Calculator — StackFee">
+<meta name="twitter:description" content="Estimate Bubble WU from page loads, searches, writes, workflows and API calls vs Starter, Growth and Team allowance + overage.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111214'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='7' fill='%23fff'/%3E%3Cpath d='M50 50 74 30' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Bubble Workload Units (WU) & Plan Overage Calculator","url":"https://saas-pricing-radar.vercel.app/bubble-workload-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate monthly Bubble workload units from page loads, database searches and returned records, database writes, server-side workflow actions, external API calls and scheduled jobs, and compare Starter, Growth and Team workload allowances plus $0.30 per 1,000 WU overage.","isPartOf":{"@type":"WebApplication","name":"StackFee Pricing Radar","url":"https://saas-pricing-radar.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"StackFee Pricing Radar","item":"https://saas-pricing-radar.vercel.app/"},{"@type":"ListItem","position":2,"name":"Bubble Workload Units (WU) Calculator","item":"https://saas-pricing-radar.vercel.app/bubble-workload-calculator"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Bubble workload unit (WU)?","acceptedAnswer":{"@type":"Answer","text":"A workload unit is Bubble's measure of the server work your app does. Bubble tracks twelve activity types — loading pages, searching the database, returning records, writing data, running server-side workflow actions, calling external APIs, plugin actions and more — and sums them into one monthly workload total that resets each billing period."}},{"@type":"Question","name":"How are the WU weights in this calculator estimated?","acceptedAnswer":{"@type":"Answer","text":"The default weights are Bubble's published per-activity entry costs: loading page HTML 0.15 WU per load, a database search 0.3 WU plus 0.015 WU per thing returned, 0.5 WU per thing written or modified, 0.6 WU per server-side workflow action, 0.1 WU per outbound external API call and 0.6 WU per scheduled workflow run. Real consumption also depends on characters returned, plugins and app design, so these are estimates — check your app's Workload tab and adjust the weights in the calculator."}},{"@type":"Question","name":"What is Bubble's workload overage rate?","acceptedAnswer":{"@type":"Answer","text":"Without a pre-purchased workload tier, overages on Starter, Growth and Team are $0.30 per 1,000 workload units. Overages are pay-as-you-go and can be disabled in the App plan tab — if your app hits the limit while overages are off it goes offline until you buy more, enable overages or the next billing period starts. Free and Agency plans cannot enable overages or buy workload tiers."}},{"@type":"Question","name":"Should I upgrade the plan or pay overages?","acceptedAnswer":{"@type":"Answer","text":"The calculator compares Starter ($39/mo, 175K WU), Growth ($134/mo, 250K WU) and Team ($399/mo, 500K WU) with overages included in the total. Because the overage rate is the same $0.30 per 1,000 WU on each plan, the cheapest total is often Starter plus overages unless you need Growth or Team features. Pre-purchased workload tiers have volume discounts that are not published as text — compare them inside your Bubble app if your usage is well above the allowance."}},{"@type":"Question","name":"Can I run a live app on Bubble's Free plan?","acceptedAnswer":{"@type":"Answer","text":"No. The Free plan includes 50,000 WU/month but is for development only (no live version and no custom domain) and cannot use overages or workload tiers. Live apps start at Starter, which is why the plan comparison here uses Starter, Growth and Team."}},{"@type":"Question","name":"How much does annual billing save on Bubble?","acceptedAnswer":{"@type":"Answer","text":"Annual billing saves up to 20% on the web-only plans: Starter $32/month billed annually vs $39 monthly, Growth $119 vs $134, Team $349 vs $399. Overages are still billed for the previous calendar month at the same $0.30 per 1,000 WU."}},{"@type":"Question","name":"Which activities use the most workload units?","acceptedAnswer":{"@type":"Answer","text":"In most apps database searches and the records they return dominate: each search has an entry cost plus a per-thing and per-character cost, so an unfiltered list returning hundreds of records can cost far more than the page load itself. The activity breakdown shows your own split so you can target the biggest line first."}},{"@type":"Question","name":"Are there affiliate links on this page?","acceptedAnswer":{"@type":"Answer","text":"No. This page has no affiliate links. Bubble links go to its official pricing page and documentation with rel=noopener. Other StackFee pages contain one Make affiliate link (rel=sponsored); commissions never affect these prices."}}]}]}
+</script>
+<link rel="stylesheet" href="assets/calc.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav" aria-label="StackFee Pricing Radar calculators">
+    <a class="brand" href="/">StackFee · Pricing Radar</a>
+    <a href="/make-vs-zapier">Make vs Zapier</a>
+    <a href="/make-vs-n8n">Make vs n8n</a>
+    <a href="/automation-roi-calculator">Automation ROI</a>
+    <a href="/openai-vs-claude-api">OpenAI vs Claude</a>
+    <a href="/deepseek-vs-openai">DeepSeek vs OpenAI</a>
+    <a href="/gemini-vs-openai-api">Gemini vs OpenAI</a>
+    <a href="/llm-saas-unit-economics">LLM SaaS Margin</a>
+    <a href="/bubble-workload-calculator" aria-current="page">Bubble WU</a>
+    <a href="/supabase-vs-airtable">Supabase vs Airtable</a>
+  </nav>
+
+  <header class="top">
+    <p class="kicker">StackFee · Pricing Radar calculator</p>
+    <h1>Bubble Workload Units (WU) &amp; Plan Overage Calculator</h1>
+    <p class="lede">Estimate how many workload units your Bubble app burns each month — page loads, database searches and returned records, writes, workflow actions, external API calls and scheduled jobs — then compare it with the Starter, Growth and Team WU allowances and the $0.30 per 1,000 WU overage. <span class="quiet">Plan prices verified December 19, 2026.</span></p>
+    <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The Bubble links go to Bubble's official pricing page and documentation (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
+    <p class="meta-line">
+      <span class="pill">Plan prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
+      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill is-warn">WU weights are estimates — adjust below</span>
+    </p>
+    <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-labelledby="inputsTitle">
+      <div class="card-head">
+        <h2 class="card-title" id="inputsTitle">Your app activity</h2>
+        <span class="total-pill" id="wuPill"><strong>—</strong> WU/mo</span>
+      </div>
+
+      <p class="chips-label" id="presetLabel">Start from a scenario</p>
+      <div class="chips" role="group" aria-labelledby="presetLabel">
+        <button type="button" class="chip" data-preset="solo">Solo Indie Hacker</button>
+        <button type="button" class="chip" data-preset="agency">10-Person Agency</button>
+        <button type="button" class="chip" data-preset="saas">High-Volume AI SaaS</button>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="pageNum">Page loads / month</label>
+          <div class="num-wrap"><input id="pageNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="50000" aria-label="Page loads per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="pageRange" type="range" min="0" max="100" step="1" value="50" aria-label="Page loads slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="searchNum">Database searches / month</label>
+          <div class="num-wrap"><input id="searchNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="100000" aria-label="Database searches per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="searchRange" type="range" min="0" max="100" step="1" value="50" aria-label="Database searches slider (log scale)">
+        <div class="field-head" style="margin-top:6px">
+          <label for="recNum" style="font-weight:500;font-size:13px">Records returned per search (average)</label>
+          <div class="num-wrap mini"><input id="recNum" type="number" inputmode="numeric" min="0" max="1000" step="1" value="10" aria-label="Average records returned per search"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="writeNum">Database writes (things created / modified) / month</label>
+          <div class="num-wrap"><input id="writeNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="30000" aria-label="Database writes per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="writeRange" type="range" min="0" max="100" step="1" value="50" aria-label="Database writes slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="wfNum">Server-side workflow actions / month</label>
+          <div class="num-wrap"><input id="wfNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="80000" aria-label="Server-side workflow actions per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="wfRange" type="range" min="0" max="100" step="1" value="50" aria-label="Workflow actions slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="apiNum">External API calls / month</label>
+          <div class="num-wrap"><input id="apiNum" type="number" inputmode="numeric" min="0" max="50000000" step="100" value="20000" aria-label="External API calls per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="apiRange" type="range" min="0" max="100" step="1" value="50" aria-label="External API calls slider (log scale)">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="schedNum">Scheduled job runs / month</label>
+          <div class="num-wrap"><input id="schedNum" type="number" inputmode="numeric" min="0" max="10000000" step="50" value="5000" aria-label="Scheduled job runs per month"><span class="suffix">/mo</span></div>
+        </div>
+        <input id="schedRange" type="range" min="0" max="100" step="1" value="50" aria-label="Scheduled job runs slider (log scale)">
+      </div>
+
+      <details class="weights">
+        <summary>Estimated WU weights — adjust to match your app</summary>
+        <p class="hint" style="margin-top:0">Defaults are Bubble's published per-activity entry costs. Edit any weight to match your app's Workload tab (Settings → App plan / logs).</p>
+        <div class="weight-row"><label for="wPageNum">Page HTML load (WU per load)</label><div class="num-wrap mini"><input id="wPageNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.15" aria-label="WU weight per page load"></div></div>
+        <div class="weight-row"><label for="wSearchBaseNum">Database search base (WU per search)</label><div class="num-wrap mini"><input id="wSearchBaseNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.3" aria-label="WU weight per database search"></div></div>
+        <div class="weight-row"><label for="wSearchRecNum">Per record returned (WU per record)</label><div class="num-wrap mini"><input id="wSearchRecNum" type="number" inputmode="decimal" min="0" max="100" step="0.001" value="0.015" aria-label="WU weight per record returned"></div></div>
+        <div class="weight-row"><label for="wWriteNum">Database write (WU per thing written)</label><div class="num-wrap mini"><input id="wWriteNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.5" aria-label="WU weight per database write"></div></div>
+        <div class="weight-row"><label for="wWfNum">Workflow action (WU per action)</label><div class="num-wrap mini"><input id="wWfNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.6" aria-label="WU weight per workflow action"></div></div>
+        <div class="weight-row"><label for="wApiNum">External API call (WU per call)</label><div class="num-wrap mini"><input id="wApiNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.1" aria-label="WU weight per external API call"></div></div>
+        <div class="weight-row"><label for="wSchedNum">Scheduled job run (WU per run)</label><div class="num-wrap mini"><input id="wSchedNum" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0.6" aria-label="WU weight per scheduled job run"></div></div>
+        <button type="button" class="linkish" id="resetWeights">Reset weights to Bubble defaults</button>
+      </details>
+
+      <div class="field">
+        <div class="field-head"><span class="label" id="billLabel">Plan billing</span></div>
+        <div class="seg" role="group" aria-labelledby="billLabel">
+          <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (save up to 20%)</button>
+        </div>
+      </div>
+
+      <p class="hint">Plans compared: Starter (175K WU), Growth (250K WU), Team (500K WU), web-only. Overages: $0.30 per 1,000 WU, billed in 1,000-WU steps. Free is development-only (no live app, no overages).</p>
+    </section>
+
+    <div class="results">
+
+      <section class="summaries" aria-label="Results summary">
+        <div class="card summary summary-main">
+          <div class="cap">Estimated workload</div>
+          <div class="big"><span id="wuBig">—</span><span class="unit">WU/mo</span></div>
+          <div class="sub" id="wuSub">—</div>
+          <div><span class="tag tag-quiet" id="wuTag">Estimate — adjust weights</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Cheapest plan at this usage</div>
+          <div class="big"><span id="planBig">—</span><span class="unit" id="planUnit"></span></div>
+          <div class="sub" id="planSub">—</div>
+          <div><span class="tag tag-best" id="planTag">—</span></div>
+        </div>
+        <div class="card summary">
+          <div class="cap">Overage on cheapest plan</div>
+          <div class="big"><span id="overBig">—</span></div>
+          <div class="sub" id="overSub">—</div>
+          <div><span class="tag tag-quiet" id="overTag">—</span></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="chartTitle">Where your workload units go</h2>
+          <span class="card-note">estimated WU per month by activity</span>
+        </div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" id="chartHint">—</p>
+      </section>
+
+      <section class="card" aria-labelledby="planTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="planTitle">Plan &amp; overage comparison</h2>
+          <span class="card-note" id="billingNote">Monthly billing</span>
+        </div>
+        <div id="planChart" class="chart" style="margin-bottom:14px"></div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr><th scope="col">Plan</th><th scope="col">Included WU</th><th scope="col">Plan price /mo</th><th scope="col">WU over included</th><th scope="col">Overage /mo</th><th scope="col">Total /mo</th><th scope="col">Total /yr</th></tr>
+            </thead>
+            <tbody id="planBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Total = plan price + ceil(WU over included ÷ 1,000) × $0.30. Overages only apply on Starter, Growth and Team when enabled; disable them to cap spend (the app goes offline at the limit). Prepaid workload tiers (volume-discounted, priced in-app) are not modeled.</p>
+      </section>
+
+      <section class="card" aria-labelledby="actTitle">
+        <div class="card-head">
+          <h2 class="card-title" id="actTitle">Activity breakdown</h2>
+          <span class="card-note">counts × estimated WU weights</span>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead><tr><th scope="col">Activity</th><th scope="col">Count / month</th><th scope="col">Estimated WU weight</th><th scope="col">WU / month</th><th scope="col">Share</th></tr></thead>
+            <tbody id="actBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Shares show which activity to optimize first. Database searches include records returned (0.015 WU per thing); character-return costs are negligible at typical sizes and not modeled.</p>
+      </section>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h3 id="methodTitle">Methodology &amp; assumptions</h3>
+        <ul>
+          <li><strong>WU (estimated)</strong> = page loads × 0.15 + searches × (0.3 + records per search × 0.015) + writes × 0.5 + workflow actions × 0.6 + external API calls × 0.1 + scheduled jobs × 0.6. Every weight is editable in the panel above.</li>
+          <li><strong>Weights are estimates.</strong> Defaults are Bubble's published per-activity entry costs (page HTML load 0.15; database search 0.3 plus 0.015 per thing returned and 0.000003 per character; each thing written or modified 0.5; server-side workflow action 0.6; outbound external API call 0.1; server-side plugin action 0.2). Your app's actual consumption depends on data size, plugins, backend workflows and searches — verify in Bubble's Workload tab.</li>
+          <li><strong>Plans:</strong> Starter 175,000 WU ($39/mo, $32/mo annual), Growth 250,000 WU ($134/mo, $119 annual), Team 500,000 WU ($399/mo, $349 annual) — web-only plans. Free (50,000 WU) is development-only and cannot use overages. Enterprise and workload tiers are custom-priced.</li>
+          <li><strong>Overage</strong> = $0.30 per 1,000 WU (Bubble pricing FAQ), rounded up to the next 1,000 WU, on top of the plan price. Annual overages are still charged monthly for the previous month's usage.</li>
+          <li>Excludes taxes, extra file storage ($3 per 100 GB/month), AI credits and plugin subscriptions. Prices load from <code>data/pricing.json</code> (verified December 19, 2026).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="prose" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>What is a Bubble workload unit (WU)?</summary>
+        <div class="faq-body"><p>A workload unit is Bubble's measure of the server work your app does. Bubble tracks twelve activity types — loading pages, searching the database, returning records, writing data, running server-side workflow actions, calling external APIs, plugin actions and more — and sums them into one monthly workload total that resets each billing period.</p></div>
+      </details>
+      <details>
+        <summary>How are the WU weights in this calculator estimated?</summary>
+        <div class="faq-body"><p>The default weights are Bubble's published per-activity entry costs: loading page HTML 0.15 WU per load, a database search 0.3 WU plus 0.015 WU per thing returned, 0.5 WU per thing written or modified, 0.6 WU per server-side workflow action, 0.1 WU per outbound external API call and 0.6 WU per scheduled workflow run. Real consumption also depends on characters returned, plugins and app design, so these are estimates — check your app's Workload tab and adjust the weights in the calculator.</p></div>
+      </details>
+      <details>
+        <summary>What is Bubble's workload overage rate?</summary>
+        <div class="faq-body"><p>Without a pre-purchased workload tier, overages on Starter, Growth and Team are $0.30 per 1,000 workload units. Overages are pay-as-you-go and can be disabled in the App plan tab — if your app hits the limit while overages are off it goes offline until you buy more, enable overages or the next billing period starts. Free and Agency plans cannot enable overages or buy workload tiers.</p></div>
+      </details>
+      <details>
+        <summary>Should I upgrade the plan or pay overages?</summary>
+        <div class="faq-body"><p>The calculator compares Starter ($39/mo, 175K WU), Growth ($134/mo, 250K WU) and Team ($399/mo, 500K WU) with overages included in the total. Because the overage rate is the same $0.30 per 1,000 WU on each plan, the cheapest total is often Starter plus overages unless you need Growth or Team features. Pre-purchased workload tiers have volume discounts that are not published as text — compare them inside your Bubble app if your usage is well above the allowance.</p></div>
+      </details>
+      <details>
+        <summary>Can I run a live app on Bubble's Free plan?</summary>
+        <div class="faq-body"><p>No. The Free plan includes 50,000 WU/month but is for development only (no live version and no custom domain) and cannot use overages or workload tiers. Live apps start at Starter, which is why the plan comparison here uses Starter, Growth and Team.</p></div>
+      </details>
+      <details>
+        <summary>How much does annual billing save on Bubble?</summary>
+        <div class="faq-body"><p>Annual billing saves up to 20% on the web-only plans: Starter $32/month billed annually vs $39 monthly, Growth $119 vs $134, Team $349 vs $399. Overages are still billed for the previous calendar month at the same $0.30 per 1,000 WU.</p></div>
+      </details>
+      <details>
+        <summary>Which activities use the most workload units?</summary>
+        <div class="faq-body"><p>In most apps database searches and the records they return dominate: each search has an entry cost plus a per-thing and per-character cost, so an unfiltered list returning hundreds of records can cost far more than the page load itself. The activity breakdown shows your own split so you can target the biggest line first.</p></div>
+      </details>
+      <details>
+        <summary>Are there affiliate links on this page?</summary>
+        <div class="faq-body"><p>No. This page has no affiliate links. Bubble links go to its official pricing page and documentation with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (<code>rel="sponsored"</code>); commissions never affect these prices.</p></div>
+      </details>
+    </div>
+
+    <h2>Official pricing sources (checked December 19, 2026)</h2>
+    <ul class="sources">
+      <li>Bubble — <a href="https://bubble.io/pricing" target="_blank" rel="noopener">bubble.io/pricing</a> (Starter, Growth, Team, annual billing)</li>
+      <li>Bubble Docs — <a href="https://manual.bubble.io/account-and-marketplace/account-and-billing/pricing-plans/pricing-faq" target="_blank" rel="noopener">Pricing and Workload FAQ</a> ($0.30 per 1,000 WU overage, overage cap)</li>
+      <li>Bubble Docs — <a href="https://manual.bubble.io/account-and-marketplace/account-and-billing/pricing-plans" target="_blank" rel="noopener">Pricing and plans</a> (workload units, billing)</li>
+      <li>StackFee Pricing Radar — <a href="/">live verified prices and daily change log</a></li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">More StackFee calculators for this decision</h2>
+    <div class="tools-grid">
+      <a class="tool-card" href="/supabase-vs-airtable">
+        <span class="tag tag-quiet">Backend</span>
+        <h3>Supabase vs Airtable TCO Calculator</h3>
+        <p>Per-seat scaling vs usage-based database: 12-month total cost for your team, rows and bandwidth.</p>
+        <span class="go">Open Supabase vs Airtable →</span>
+      </a>
+      <a class="tool-card" href="/make-vs-zapier">
+        <span class="tag tag-quiet">Automation</span>
+        <h3>Make vs Zapier Calculator</h3>
+        <p>Credits vs tasks with multi-step workflows and a 12-month cost curve.</p>
+        <span class="go">Open Make vs Zapier →</span>
+      </a>
+      <a class="tool-card" href="/">
+        <span class="tag tag-quiet">Radar</span>
+        <h3>AI API &amp; SaaS Pricing Radar</h3>
+        <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
+        <span class="go">Open the Pricing Radar →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="prose" id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy policy</h2>
+    <p class="quiet small">Last updated: December 19, 2026</p>
+    <p>This calculator is a free, static page. You do not need an account, and we do not ask you for personal information to use it.</p>
+    <h3>What this site collects</h3>
+    <p><strong>Calculator inputs stay in your browser.</strong> The numbers you type are calculated on your device and are not sent to us. To remember your last inputs, this page saves them in your browser's local storage (key <code>sf_bubble_workload_v1</code>). That data stays on your device, is not a cookie, and is not sent to us. Clearing your browser storage removes it.</p>
+    <p><strong>Hosting logs.</strong> This site is hosted on Vercel, which processes standard technical request data (such as IP address, browser type and pages requested) to deliver the page and protect the service from abuse. We do not use these logs to identify individual visitors.</p>
+    <p><strong>No analytics or advertising cookies.</strong> This site sets no cookies of its own and runs no third-party analytics, advertising, retargeting or social tracking technology.</p>
+    <h3>Affiliate links on this page</h3>
+    <p>This page has no affiliate links: Bubble links go to Bubble's official pricing page and documentation with <code>rel="noopener"</code>. Other pages on StackFee (the Pricing Radar and the Make calculators) contain a Make affiliate link marked <code>rel="sponsored"</code>; if you click that link elsewhere, Make and the services that track the referral may place a cookie to attribute the sign-up. That cookie is set by the partner, not by this page. You can block or clear third-party cookies in your browser settings at any time.</p>
+    <h3>Links to other sites</h3>
+    <p>This page links to Bubble's official pricing page and documentation and to other StackFee tools. When you follow those links, the other site's own privacy policy applies.</p>
+    <h3>Your choices and contact</h3>
+    <p>Because this site does not collect personal information from visitors, there is nothing here for us to access, correct or delete about you. Questions about this policy can be sent to StackFee via <a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq on X</a>.</p>
+  </section>
+
+  <footer>
+    <p><strong>Affiliate disclosure:</strong> This page has no affiliate links. Vendor links go to official pricing pages and documentation with <code>rel="noopener"</code>. Other StackFee pages contain one Make affiliate link (code <code>stackfee</code>, <code>rel="sponsored noopener"</code>); if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Commissions never change the prices or rankings shown. See the <a href="#privacy">Privacy policy</a>.</p>
+    <p><strong>Prices verified December 19, 2026.</strong> Bubble plan prices are USD list prices (web-only, monthly/annual) from bubble.io/pricing; overage $0.30 per 1,000 WU from Bubble's pricing FAQ. WU weights are estimates from Bubble's published per-activity costs and your actual consumption will differ — verify in your Bubble app. Providers can change pricing at any time — confirm on the official page before you buy. Estimates are for information only and are not financial, tax or legal advice. Independent tool; not endorsed by Bubble. Product names are used for identification only and remain trademarks of their owners.</p>
+    <nav aria-label="Footer">
+      <a href="/">Pricing Radar</a><a href="/supabase-vs-airtable">Supabase vs Airtable</a><a href="/make-vs-zapier">Make vs Zapier</a><a href="https://creator-fee-calculator.vercel.app/" rel="noopener">StackFee #1 Creator Fees</a><a href="https://agency-stack-calculator.vercel.app/" rel="noopener">StackFee #2 Agency Stack</a><a href="https://x.com/stackfee_hq" target="_blank" rel="noopener">@stackfee_hq</a>
+    </nav>
+    <p>StackFee Pricing Radar · part of the StackFee web tools.</p>
+  </footer>
+</div>
+
+<script type="application/json" id="pricingFallback">{"verified_date":"2026-12-19","last_checked_utc":"2026-12-19T23:03:41Z","fx":{"eur_usd":1.0667,"as_of":"2026-12-19","source":"https://www.xe.com/currencyconverter/convert/?Amount=1&From=EUR&To=USD","note":"Mid-market EUR→USD rate on 2026-12-19 (xe.com). Used only to rank n8n's EUR plans beside USD plans; n8n is billed in EUR."},"platforms":[{"id":"bubble","name":"Bubble","category":"automation","kind":"plans","pricing_unit":"USD per month · workload-unit (WU) based","verified_date":"2026-12-19","source_url":"https://bubble.io/pricing","source_label":"Bubble pricing","change_status":"new","last_change_note":"Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.","notes":"Plans are bought per project (app). Workload units (WU) measure server processing — database operations, workflows and web interactions. Paid plans can buy workload tiers or pay overages as you go (overages can be disabled to cap spend). Annual billing saves up to 20%. Add-ons: extra file storage $3 per 100 GB/month, AI credit top-ups, plugin subscriptions.","plans":[{"name":"Free","monthly":0,"annual":0,"price_unit":"per month","included":"50K workload units/month · 500 AI credits/month · API connector · development version only","notes":"","wu_included":50000},{"name":"Starter","monthly":39,"annual":32,"price_unit":"per month","included":"175K WU/month · 1,000 AI credits/month · live website + custom domain · 2 days of server logs","notes":"","wu_included":175000},{"name":"Growth","monthly":134,"annual":119,"price_unit":"per month","included":"250K WU/month · 2,000 AI credits/month · 2 app editors · 14 days of server logs · two-factor auth","notes":"","wu_included":250000},{"name":"Team","monthly":399,"annual":349,"price_unit":"per month","included":"500K WU/month · 4,000 AI credits/month · 5 app editors · 25 custom branches · sub apps · scheduled deployments","notes":"","wu_included":500000},{"name":"Enterprise","monthly":null,"annual":null,"price_unit":"custom","included":"Unlimited AI credits · dedicated support · SSO · SOC2 report · custom workload units · choice of hosting location","notes":"","wu_included":null}],"watch":{"url":"https://bubble.io/pricing","render":"client","markers":[],"last_fingerprint":"0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0","last_checked_utc":"2026-12-19T23:03:41Z"},"affiliate":{"has_program":true,"connected":false,"note":"Bubble has an affiliate program (linked in its footer). No affiliate ID is connected yet — the link is Bubble's plain official pricing page."},"last_check":{"at":"2026-12-19T23:03:41Z","status":"manual","http":200},"calc":{"wu_overage_per_1000":0.3,"wu_overage_source":"https://manual.bubble.io/account-and-marketplace/account-and-billing/pricing-plans/pricing-faq","wu_weights":{"page_load":0.15,"db_search_base":0.3,"db_search_per_record":0.015,"db_write":0.5,"workflow_action":0.6,"external_api_call":0.1,"scheduled_job":0.6},"wu_weights_note":"Default per-activity WU weights are Bubble's published workload activity costs (entry costs); real consumption also depends on records returned, characters and app design, so adjust them to match your app's workload tab."}}]}</script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- pure logic (tested with quickjs) ---------- */
+  var M = {};
+  M.DEFAULT_WEIGHTS = { wPage: 0.15, wSearchBase: 0.3, wSearchRecord: 0.015, wWrite: 0.5, wWorkflow: 0.6, wApi: 0.1, wScheduled: 0.6 };
+  M.calc = function (data, inp) {
+    var b = data.platforms.bubble;
+    var calc = b.calc || {};
+    var wuWeights = calc.wu_weights || {};
+    var overageRate = Number(calc.wu_overage_per_1000) || 0.30;
+    function pickW(key, fallback) {
+      var v = inp[key];
+      if (v === undefined || v === null || v === '' || !isFinite(Number(v))) return fallback;
+      return SR.clamp(v, 0, 1000, fallback);
+    }
+    var w = {
+      page: pickW('wPage', Number(wuWeights.page_load) || 0.15),
+      searchBase: pickW('wSearchBase', Number(wuWeights.db_search_base) || 0.3),
+      searchRecord: pickW('wSearchRecord', Number(wuWeights.db_search_per_record) || 0.015),
+      write: pickW('wWrite', Number(wuWeights.db_write) || 0.5),
+      workflow: pickW('wWorkflow', Number(wuWeights.workflow_action) || 0.6),
+      api: pickW('wApi', Number(wuWeights.external_api_call) || 0.1),
+      scheduled: pickW('wScheduled', Number(wuWeights.scheduled_job) || 0.6)
+    };
+    var pageLoads = SR.clamp(inp.pageLoads, 0, 1e10, 0);
+    var searches = SR.clamp(inp.searches, 0, 1e10, 0);
+    var recPer = SR.clamp(inp.recordsPerSearch, 0, 1e5, 0);
+    var writes = SR.clamp(inp.dbWrites, 0, 1e10, 0);
+    var workflows = SR.clamp(inp.workflowActions, 0, 1e10, 0);
+    var apiCalls = SR.clamp(inp.apiCalls, 0, 1e10, 0);
+    var scheduled = SR.clamp(inp.scheduledJobs, 0, 1e10, 0);
+    var billing = inp.billing === 'annual' ? 'annual' : 'monthly';
+
+    var acts = [
+      { key: 'page', label: 'Page loads', count: pageLoads, weight: w.page, wu: pageLoads * w.page, weightLabel: SR.fmtNum(w.page, 2) + ' WU per load' },
+      { key: 'search', label: 'Database searches', count: searches, weight: w.searchBase + recPer * w.searchRecord, wu: searches * (w.searchBase + recPer * w.searchRecord), weightLabel: SR.fmtNum(w.searchBase, 2) + ' + ' + SR.fmtNum(recPer, 0) + ' × ' + SR.fmtNum(w.searchRecord, 3) + ' = ' + SR.fmtNum(w.searchBase + recPer * w.searchRecord, 4) + ' WU per search' },
+      { key: 'write', label: 'Database writes', count: writes, weight: w.write, wu: writes * w.write, weightLabel: SR.fmtNum(w.write, 2) + ' WU per thing written' },
+      { key: 'workflow', label: 'Workflow actions', count: workflows, weight: w.workflow, wu: workflows * w.workflow, weightLabel: SR.fmtNum(w.workflow, 2) + ' WU per action' },
+      { key: 'api', label: 'External API calls', count: apiCalls, weight: w.api, wu: apiCalls * w.api, weightLabel: SR.fmtNum(w.api, 2) + ' WU per call' },
+      { key: 'scheduled', label: 'Scheduled job runs', count: scheduled, weight: w.scheduled, wu: scheduled * w.scheduled, weightLabel: SR.fmtNum(w.scheduled, 2) + ' WU per run' }
+    ];
+    var totalWU = 0;
+    acts.forEach(function (a) { totalWU += a.wu; });
+    acts.forEach(function (a) { a.share = totalWU > 0 ? a.wu / totalWU : 0; });
+    acts.sort(function (a, b2) { return b2.wu - a.wu; });
+
+    var planNames = ['Starter', 'Growth', 'Team'];
+    var plans = [];
+    (b.plans || []).forEach(function (pl) {
+      if (planNames.indexOf(pl.name) < 0) return;
+      var included = Number(pl.wu_included) || 0;
+      var monthlyPrice = Number(pl.monthly);
+      var annualPrice = (pl.annual === null || pl.annual === undefined) ? monthlyPrice : Number(pl.annual);
+      var price = billing === 'annual' ? annualPrice : monthlyPrice;
+      var overUnits = Math.max(0, totalWU - included);
+      var overCost = Math.ceil(overUnits / 1000) * overageRate;
+      plans.push({
+        name: pl.name, includedWU: included, monthlyPrice: monthlyPrice, annualPrice: annualPrice,
+        price: price, overUnits: overUnits, overCost: overCost, total: price + overCost,
+        totalYear: (price + overCost) * 12, overPct: included > 0 ? overUnits / included : (overUnits > 0 ? null : 0),
+        pctOfAllowance: included > 0 ? totalWU / included : null,
+        usedPct: included > 0 ? Math.min(1, totalWU / included) : null
+      });
+    });
+    plans.sort(function (a, b2) { return a.total - b2.total; });
+    // keep fixed display order Starter, Growth, Team
+    var order = { Starter: 0, Growth: 1, Team: 2 };
+    plans.sort(function (a, b2) { return order[a.name] - order[b2.name]; });
+    var cheapest = null;
+    plans.forEach(function (p) { if (cheapest === null || p.total < cheapest.total) cheapest = p; });
+    var topAct = acts.length && acts[0].wu > 0 ? acts[0] : null;
+    return {
+      weights: w, acts: acts, totalWU: totalWU, billing: billing, overageRate: overageRate,
+      plans: plans, cheapest: cheapest, topAct: topAct,
+      singleJob: {
+        starter: plans.filter(function (p) { return p.name === 'Starter'; })[0],
+        growth: plans.filter(function (p) { return p.name === 'Growth'; })[0],
+        team: plans.filter(function (p) { return p.name === 'Team'; })[0]
+      }
+    };
+  };
+  if (typeof window !== 'undefined') window.SF_bubbleWu = M;
+  if (typeof document === 'undefined' || typeof window === 'undefined' || !document.getElementById('wuBig')) return;
+
+  /* ---------- DOM app ---------- */
+  var STORAGE = 'sf_bubble_workload_v1';
+  var state = {
+    pageLoads: 50000, searches: 100000, recordsPerSearch: 10, dbWrites: 30000, workflowActions: 80000,
+    apiCalls: 20000, scheduledJobs: 5000, billing: 'monthly',
+    wPage: 0.15, wSearchBase: 0.3, wSearchRecord: 0.015, wWrite: 0.5, wWorkflow: 0.6, wApi: 0.1, wScheduled: 0.6
+  };
+  var data = null;
+  var wire;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function render() {
+    if (!data) return;
+    var r = M.calc(data, state);
+    $('wuPill').innerHTML = '<strong>' + SR.fmtCompact(r.totalWU) + '</strong> WU/mo';
+    $('billingNote').textContent = state.billing === 'annual' ? 'Annual billing (monthly equivalent)' : 'Monthly billing';
+
+    $('wuBig').textContent = SR.fmtCompact(r.totalWU);
+    $('wuSub').textContent = SR.fmtInt(r.totalWU) + ' WU/month · ' + (r.topAct ? 'top activity: ' + r.topAct.label + ' (' + SR.fmtPct(r.topAct.share, 0) + ')' : 'no activity entered') + ' · ' + SR.fmtPct(r.singleJob.team ? r.singleJob.team.pctOfAllowance : 0, 0) + ' of Team\'s 500K WU allowance';
+    $('wuTag').textContent = 'Estimate — weights editable';
+
+    var c = r.cheapest;
+    if (c) {
+      $('planBig').textContent = c.name;
+      $('planUnit').textContent = SR.fmtUSD(c.total) + '/mo';
+      $('planSub').textContent = SR.fmtUSD(c.price) + ' plan + ' + SR.fmtUSD(c.overCost) + ' overage · ' + SR.fmtInt(c.includedWU) + ' WU included · ' + SR.fmtUSD(c.totalYear) + '/yr';
+      $('planTag').textContent = c.overUnits > 0 ? 'cheapest total with ' + SR.fmtInt(c.overUnits) + ' WU overage' : 'covered with no overage';
+      $('planTag').className = 'tag tag-best';
+      $('overBig').textContent = SR.fmtUSD(c.overCost) + '/mo';
+      if (c.overUnits > 0) {
+        $('overSub').textContent = SR.fmtInt(c.overUnits) + ' WU over ' + SR.fmtInt(c.includedWU) + ' included → ' + SR.fmtInt(Math.ceil(c.overUnits / 1000) * 1000) + ' WU billed at $' + SR.fmtNum(r.overageRate, 2) + ' per 1,000 WU';
+        $('overTag').textContent = SR.fmtInt(Math.ceil(c.overUnits / 1000)) + ' × 1,000-WU blocks';
+        $('overTag').className = 'tag tag-warn';
+      } else {
+        $('overSub').textContent = 'Within ' + c.name + '\'s ' + SR.fmtInt(c.includedWU) + ' WU allowance — no overage needed.';
+        $('overTag').textContent = 'within allowance';
+        $('overTag').className = 'tag tag-best';
+      }
+    }
+
+    /* activity chart */
+    var maxWu = 0;
+    r.acts.forEach(function (a) { if (a.wu > maxWu) maxWu = a.wu; });
+    if (maxWu <= 0) maxWu = 1;
+    var html = '';
+    r.acts.forEach(function (a, i) {
+      var pct = a.wu <= 0 ? 0 : Math.max(1.5, Math.min(100, (a.wu / maxWu) * 100));
+      html += '<div class="bar-row' + (i === 0 && a.wu > 0 ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">' + SR.escapeHtml(a.label) + (i === 0 && a.wu > 0 ? ' <span class="tag tag-best">Largest</span>' : '') + '</span><span class="bar-val">' + SR.fmtCompact(a.wu) + ' WU · ' + SR.fmtPct(a.share, 0) + '</span></div>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      html += '<div class="bar-sub">' + SR.fmtInt(a.count) + ' × ' + SR.escapeHtml(a.weightLabel) + ' = ' + SR.fmtInt(a.wu) + ' WU/mo</div></div>';
+    });
+    $('chart').innerHTML = html;
+    $('chartHint').innerHTML = 'Total estimated workload: <strong>' + SR.fmtInt(r.totalWU) + ' WU/month</strong>. Weights are estimates from Bubble\'s published per-activity costs — open "Estimated WU weights" in the inputs panel to adjust them to your app.';
+
+    /* plan bars + table */
+    var maxTotal = 1;
+    r.plans.forEach(function (p) { if (p.total > maxTotal) maxTotal = p.total; });
+    var ph = '';
+    r.plans.forEach(function (p) {
+      var pct = Math.max(1.5, Math.min(100, (p.total / maxTotal) * 100));
+      var isBest = c && p.name === c.name;
+      ph += '<div class="bar-row' + (isBest ? ' is-best' : '') + '"><div class="bar-head"><span class="bar-name">' + p.name + ' <span class="prov">' + SR.fmtCompact(p.includedWU) + ' WU included</span>' + (isBest ? ' <span class="tag tag-best">Cheapest total</span>' : '') + '</span><span class="bar-val">' + SR.fmtUSD(p.total) + '/mo</span></div>';
+      ph += '<div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div>';
+      ph += '<div class="bar-sub">' + SR.fmtUSD(p.price) + ' plan + ' + SR.fmtUSD(p.overCost) + ' overage (' + SR.fmtInt(p.overUnits) + ' WU over) · ' + (p.pctOfAllowance === null ? '—' : SR.fmtPct(p.pctOfAllowance, 0)) + ' of allowance used</div></div>';
+    });
+    $('planChart').innerHTML = ph;
+
+    $('planBody').innerHTML = r.plans.map(function (p) {
+      var isBest = c && p.name === c.name;
+      return '<tr' + (isBest ? ' class="is-best"' : '') + '><td data-label="Plan"><span class="nm">' + p.name + (isBest ? ' <span class="tag tag-best">Cheapest</span>' : '') + '</span><div class="cell-sub">' + (p.pctOfAllowance === null ? '' : SR.fmtPct(p.pctOfAllowance, 0) + ' of allowance used') + '</div></td><td data-label="Included WU"><span class="num-cell">' + SR.fmtInt(p.includedWU) + '</span></td><td data-label="Plan price /mo"><span class="num-cell">' + SR.fmtUSD(p.price) + '</span></td><td data-label="WU over included"><span class="num-cell">' + SR.fmtInt(p.overUnits) + '</span></td><td data-label="Overage /mo"><span class="num-cell">' + SR.fmtUSD(p.overCost) + '</span></td><td data-label="Total /mo"><span class="num-cell">' + SR.fmtUSD(p.total) + '</span></td><td data-label="Total /yr"><span class="num-cell">' + SR.fmtUSD(p.totalYear) + '</span></td></tr>';
+    }).join('');
+
+    /* activity table */
+    $('actBody').innerHTML = r.acts.map(function (a) {
+      return '<tr><td data-label="Activity"><span class="nm">' + SR.escapeHtml(a.label) + '</span></td><td data-label="Count / month"><span class="num-cell">' + SR.fmtInt(a.count) + '</span></td><td data-label="Estimated WU weight"><span class="num-cell">' + SR.escapeHtml(a.weightLabel) + '</span></td><td data-label="WU / month"><span class="num-cell">' + SR.fmtInt(a.wu) + '</span></td><td data-label="Share"><span class="num-cell">' + SR.fmtPct(a.share, 1) + '</span></td></tr>';
+    }).join('');
+  }
+
+  var W_KEYS = ['wPage', 'wSearchBase', 'wSearchRecord', 'wWrite', 'wWorkflow', 'wApi', 'wScheduled'];
+
+  function boot() {
+    SR.loadPricing(['bubble']).then(function (res) {
+      SR.setDataBadge(res);
+      if (!res.data || !res.data.platforms.bubble) {
+        $('chart').innerHTML = '<div class="error-box">Could not load pricing data. Check the connection and reload.</div>';
+        return;
+      }
+      data = res.data;
+      $('verifiedDate').textContent = SR.fmtDate(data.verified_date);
+      wire = SR.wire(state, [
+        { key: 'pageLoads', num: 'pageNum', range: 'pageRange', min: 0, max: 50000000, int: true, log: true, def: 50000 },
+        { key: 'searches', num: 'searchNum', range: 'searchRange', min: 0, max: 50000000, int: true, log: true, def: 100000 },
+        { key: 'recordsPerSearch', num: 'recNum', min: 0, max: 1000, step: 1, int: true, def: 10 },
+        { key: 'dbWrites', num: 'writeNum', range: 'writeRange', min: 0, max: 50000000, int: true, log: true, def: 30000 },
+        { key: 'workflowActions', num: 'wfNum', range: 'wfRange', min: 0, max: 50000000, int: true, log: true, def: 80000 },
+        { key: 'apiCalls', num: 'apiNum', range: 'apiRange', min: 0, max: 50000000, int: true, log: true, def: 20000 },
+        { key: 'scheduledJobs', num: 'schedNum', range: 'schedRange', min: 0, max: 10000000, int: true, log: true, def: 5000 },
+        { key: 'wPage', num: 'wPageNum', min: 0, max: 100, step: 0.01, def: 0.15 },
+        { key: 'wSearchBase', num: 'wSearchBaseNum', min: 0, max: 100, step: 0.01, def: 0.3 },
+        { key: 'wSearchRecord', num: 'wSearchRecNum', min: 0, max: 100, step: 0.001, def: 0.015 },
+        { key: 'wWrite', num: 'wWriteNum', min: 0, max: 100, step: 0.01, def: 0.5 },
+        { key: 'wWorkflow', num: 'wWfNum', min: 0, max: 100, step: 0.01, def: 0.6 },
+        { key: 'wApi', num: 'wApiNum', min: 0, max: 100, step: 0.01, def: 0.1 },
+        { key: 'wScheduled', num: 'wSchedNum', min: 0, max: 100, step: 0.01, def: 0.6 }
+      ], render, STORAGE);
+      wire.load();
+      var saved = SR.loadState(STORAGE);
+      if (saved && (saved.billing === 'annual' || saved.billing === 'monthly')) state.billing = saved.billing;
+      SR.setSeg('billing', state.billing);
+      wire.sync();
+
+      SR.bindSeg('billing', function (v) { state.billing = v; SR.setSeg('billing', v); SR.saveState(STORAGE, state); render(); });
+      SR.bindChips('preset', function (p) {
+        var presets = {
+          solo: { pageLoads: 5000, searches: 10000, recordsPerSearch: 5, dbWrites: 3000, workflowActions: 8000, apiCalls: 2000, scheduledJobs: 500 },
+          agency: { pageLoads: 100000, searches: 400000, recordsPerSearch: 10, dbWrites: 80000, workflowActions: 300000, apiCalls: 50000, scheduledJobs: 10000 },
+          saas: { pageLoads: 1000000, searches: 3000000, recordsPerSearch: 15, dbWrites: 600000, workflowActions: 2000000, apiCalls: 500000, scheduledJobs: 100000 }
+        };
+        var pk = presets[p]; if (!pk) return;
+        Object.keys(pk).forEach(function (k) { state[k] = pk[k]; });
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      $('resetWeights').addEventListener('click', function () {
+        var ww = (data.platforms.bubble.calc && data.platforms.bubble.calc.wu_weights) || {};
+        var map = { wPage: ww.page_load, wSearchBase: ww.db_search_base, wSearchRecord: ww.db_search_per_record, wWrite: ww.db_write, wWorkflow: ww.workflow_action, wApi: ww.external_api_call, wScheduled: ww.scheduled_job };
+        W_KEYS.forEach(function (k) { if (map[k] !== undefined) state[k] = Number(map[k]); });
+        wire.sync(); SR.saveState(STORAGE, state); render();
+      });
+      render();
+    });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
