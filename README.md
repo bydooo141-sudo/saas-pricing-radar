@@ -166,6 +166,14 @@ The daily script loads the JSON, changes only its own keys and writes it back, s
 - `python3 scripts/update_saas_pricing_radar.py --dry-run --only make,bubble` → Make verified 3/3, Bubble manual (client-rendered) — daily checker still works with the extended `pricing.json`.
 - `python3 scripts/inject_fallbacks.py --check` → all 9 pages in sync.
 
+### Structural addendum (2026-12-20): RSS feed, Price Change Archive, hub cross-links, pre-rendered defaults
+
+- `feed.xml` — RSS 2.0 feed generated from `data/pricing.json` `change_log` by `scripts/update_saas_pricing_radar.py` (rewritten on every non-dry-run check; `--feed-only` regenerates it without fetching). Live at `https://saas-pricing-radar.vercel.app/feed.xml` (HTTP 200, `application/rss+xml; charset=utf-8`, valid XML, 1 item for the baseline snapshot). Every page head carries `<link rel="alternate" type="application/rss+xml">`.
+- `#changelog` on `/` — **Price Change Archive** section (same `change_log` entries, newest first, prerendered into the static HTML + RSS subscribe link).
+- Hub cross-links — `#stackfee-tools` section on `/` and two contextual cards in the related section of all 9 calculators pointing to Site #1 (`creator-fee-calculator.vercel.app`) and Site #2 (`agency-stack-calculator.vercel.app`).
+- `scripts/prerender.py` — runs each page's own JS in QuickJS and writes the default KPI values, tables and charts into the static HTML of all 10 pages (`--check` verifies sync). `scripts/test_calculators.py` now checks feed.xml, the `#changelog` section, the cross-links, KPI placeholders and prerender sync; all checks pass.
+- After any pricing edit run: `inject_fallbacks.py` → `prerender.py` → `test_calculators.py` (the daily action notes were updated to match).
+
 ### Live browser verification (2026-12-20)
 
 - All 10 URLs return HTTP 200 on `https://saas-pricing-radar.vercel.app/` (plus `/assets/calc.css`, `/assets/calc.js`, `/data/pricing.json`, `/sitemap.xml`); every calculator shows the “Live rates from data/pricing.json · verified Dec 19, 2026” badge and its default result.
