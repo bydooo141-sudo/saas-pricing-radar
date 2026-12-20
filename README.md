@@ -189,6 +189,12 @@ The daily script loads the JSON, changes only its own keys and writes it back, s
 - Responsive check via iframes at 390 px and 1100 px: no horizontal overflow on any page after the mobile fixes (index category tabs wrap; segmented-control labels wrap inside narrow input panels; calc assets served with `must-revalidate`). Screenshots: `browser/make-vs-zapier-desktop-*.png`, `browser/openai-vs-claude-desktop-*.png`, `browser/bubble-workload-desktop-*.png`, `browser/make-vs-zapier-mobile-*.png`, `browser/make-vs-zapier-mobile-results-*.png`, `browser/make-vs-zapier-mobile-table-*.png`, `browser/gemini-vs-openai-mobile-*.png`.
 - Commit history: `11f911f` (9 calculators), `1b04c69` (mobile wrap fix), `31b3075` (asset cache header), `f089971` (seg label wrap).
 
+### Feed enrichment + weekly supplement check (2026-12-21 KST)
+
+- `change_log` gained 10 dated `2026-12-20` entries: one per new calculator page (Make vs Zapier, Make vs n8n, Automation ROI, OpenAI vs Claude, DeepSeek vs OpenAI, Gemini vs OpenAI, LLM SaaS Unit Economics, Bubble WU, Supabase vs Airtable) plus the Korea-eligible merchant-of-record comparison on StackFee #1 (Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip; checked Dec 20, 2026). The baseline snapshot entry is kept.
+- `build_feed()` now honours an optional `url` field on a `change_log` entry for the item `<link>` (falls back to `/#changelog`), so calculator items link straight to their page. `feed.xml` was rebuilt with `--feed-only` and `#changelog` in `index.html` was re-rendered to match. `last_updated_utc` = `2026-12-20T21:35:56Z` → RSS `lastBuildDate` Sun, 20 Dec 2026 21:35:56 GMT.
+- Weekly price supplement check (2026-12-21 06:35 KST): `--dry-run` → 12 platforms verified 11 · manual 1 (Bubble) · review 0 · fetch failed 0 (no changes). See `scheduled-actions/🔎-웹툴-요금제-변동-주간-점검/notes.md`.
+
 ## Daily auto-update script
 
 ```bash

@@ -5,8 +5,88 @@
     <link>https://saas-pricing-radar.vercel.app/</link>
     <description>Official list-price changes, baseline snapshots and daily check results for 12 AI API, no-code automation and backend platforms (OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Make, Zapier, n8n, Bubble, Airtable, Supabase).</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 09:10:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 21:35:56 GMT</lastBuildDate>
     <atom:link href="https://saas-pricing-radar.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Korea-eligible merchant-of-record comparison — Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip</title>
+      <link>https://creator-fee-calculator.vercel.app/?utm_source=saas-pricing-radar&amp;utm_medium=referral&amp;utm_campaign=feed</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-10</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>feature</category>
+      <description>StackFee #1's Creator Fee Calculator added a Seller country / payout region filter: on South Korea it ranks only merchant-of-record platforms with verified Korean payouts (Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip) and flags Stripe Managed Payments and Kit as unavailable for KR-based sellers. Eligibility checked Dec 20, 2026.</description>
+    </item>
+    <item>
+      <title>New calculator: Supabase vs Airtable TCO — seats, rows &amp; bandwidth</title>
+      <link>https://saas-pricing-radar.vercel.app/supabase-vs-airtable</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-9</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Airtable per-editor-seat scaling vs Supabase Pro's flat $25 base plus MAU, disk and egress overages; enter editors, records per base, MAU, DB GB and egress GB to see monthly cost and 12-month TCO.</description>
+    </item>
+    <item>
+      <title>New calculator: Bubble workload units (WU) &amp; plan overage cost</title>
+      <link>https://saas-pricing-radar.vercel.app/bubble-workload-calculator</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-8</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Page loads, database searches and records, writes, workflow actions, external API calls and scheduled jobs vs Starter, Growth and Team included WU and the $0.30/1,000 WU overage.</description>
+    </item>
+    <item>
+      <title>New calculator: LLM SaaS unit economics — per-seat margin &amp; RAG costs</title>
+      <link>https://saas-pricing-radar.vercel.app/llm-saas-unit-economics</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-7</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Blended model routing, turns per user per day, RAG context overhead, prompt-cache hit rate, Stripe fees and infra cost → gross margin per seat, monthly gross profit and price sensitivity.</description>
+    </item>
+    <item>
+      <title>New calculator: Gemini vs OpenAI long-context — 32K to 1M tokens</title>
+      <link>https://saas-pricing-radar.vercel.app/gemini-vs-openai-api</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-6</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Prompt length from 32K to 1M tokens with OpenAI's 272K Long-rate cliff, Gemini's flat 1M context pricing, the 50% batch toggle and Gemini 3.8 Flash promo/post-promo pricing.</description>
+    </item>
+    <item>
+      <title>New calculator: DeepSeek vs OpenAI API — unit cost &amp; margin</title>
+      <link>https://saas-pricing-radar.vercel.app/deepseek-vs-openai</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-5</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Active users, requests per day, tokens per request, cache hit rate and DeepSeek off-peak share → API spend per 1,000 users, cache-hit savings and gross margin at your SaaS price.</description>
+    </item>
+    <item>
+      <title>New calculator: OpenAI vs Claude API — prompt cache &amp; batch costs</title>
+      <link>https://saas-pricing-radar.vercel.app/openai-vs-claude-api</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-4</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Monthly input/output tokens, prompt-cache hit rate and the 50% batch discount applied side by side across 8 models, with a tier-by-tier head-to-head and cache savings.</description>
+    </item>
+    <item>
+      <title>New calculator: Automation ROI — payback days &amp; 12-month net ROI</title>
+      <link>https://saas-pricing-radar.vercel.app/automation-roi-calculator</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-3</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Team hours saved per week × hourly rate minus platform cost and maintenance, with payback days, 12-month cumulative net benefit and ROI % using verified Make plan prices.</description>
+    </item>
+    <item>
+      <title>New calculator: Make vs n8n — operations vs executions &amp; step break-even</title>
+      <link>https://saas-pricing-radar.vercel.app/make-vs-n8n</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-2</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>n8n bills per workflow execution whatever its steps while Make bills per operation; enter monthly executions and steps per workflow to see the cheapest plan for each and the step count where the costs cross over.</description>
+    </item>
+    <item>
+      <title>New calculator: Make vs Zapier — credits, tasks &amp; 12-month total cost</title>
+      <link>https://saas-pricing-radar.vercel.app/make-vs-zapier</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-20-1</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category>calculator</category>
+      <description>Enter workflows, daily runs and modules per run to compare Make credits vs Zapier tasks, find the cheapest plan for each, and see the 12-month cost curve and annual-billing savings using verified December 2026 list prices.</description>
+    </item>
     <item>
       <title>Baseline snapshot — 12 platforms verified against official pricing pages</title>
       <link>https://saas-pricing-radar.vercel.app/#changelog</link>
