@@ -166,6 +166,10 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 
 .seg-btn:active { transform: scale(.97); }
 .seg-btn.is-on { background: var(--key); color: var(--on-key); }
 .seg-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+@media (max-width: 440px) {
+  .seg { flex-wrap: wrap; }
+  .seg-btn { flex: 1 1 44%; white-space: normal; }
+}
 .seg-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 .sel {
