@@ -7,6 +7,7 @@
 <title>Bubble Workload Units (WU) Calculator (Dec 2026): Plan &amp; Overage Cost — StackFee</title>
 <meta name="description" content="Free Bubble workload unit (WU) calculator: page loads, database searches and records returned, writes, workflow actions, external API calls and scheduled jobs vs Starter, Growth and Team included WU and $0.30/1,000 WU overage. Weights are editable estimates from Bubble's published activity costs.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/bubble-workload-calculator">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The Bubble links go to Bubble's official pricing page and documentation (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
     <p class="meta-line">
       <span class="pill">Plan prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
       <span class="pill is-warn">WU weights are estimates — adjust below</span>
     </p>
     <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
@@ -57,7 +58,7 @@
     <section class="card inputs" aria-labelledby="inputsTitle">
       <div class="card-head">
         <h2 class="card-title" id="inputsTitle">Your app activity</h2>
-        <span class="total-pill" id="wuPill"><strong>—</strong> WU/mo</span>
+        <span class="total-pill" id="wuPill"><strong>121K</strong> WU/mo</span>
       </div>
 
       <p class="chips-label" id="presetLabel">Start from a scenario</p>
@@ -148,21 +149,21 @@
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
           <div class="cap">Estimated workload</div>
-          <div class="big"><span id="wuBig">—</span><span class="unit">WU/mo</span></div>
-          <div class="sub" id="wuSub">—</div>
-          <div><span class="tag tag-quiet" id="wuTag">Estimate — adjust weights</span></div>
+          <div class="big"><span id="wuBig">121K</span><span class="unit">WU/mo</span></div>
+          <div class="sub" id="wuSub">120,500 WU/month · top activity: Workflow actions (40%) · 24% of Team's 500K WU allowance</div>
+          <div><span class="tag tag-quiet" id="wuTag">Estimate — weights editable</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cheapest plan at this usage</div>
-          <div class="big"><span id="planBig">—</span><span class="unit" id="planUnit"></span></div>
-          <div class="sub" id="planSub">—</div>
-          <div><span class="tag tag-best" id="planTag">—</span></div>
+          <div class="big"><span id="planBig">Starter</span><span class="unit" id="planUnit">$39.00/mo</span></div>
+          <div class="sub" id="planSub">$39.00 plan + $0.00 overage · 175,000 WU included · $468.00/yr</div>
+          <div><span class="tag tag-best" id="planTag">covered with no overage</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Overage on cheapest plan</div>
-          <div class="big"><span id="overBig">—</span></div>
-          <div class="sub" id="overSub">—</div>
-          <div><span class="tag tag-quiet" id="overTag">—</span></div>
+          <div class="big"><span id="overBig">$0.00/mo</span></div>
+          <div class="sub" id="overSub">Within Starter's 175,000 WU allowance — no overage needed.</div>
+          <div><span class="tag tag-best" id="overTag">within allowance</span></div>
         </div>
       </section>
 
@@ -171,8 +172,8 @@
           <h2 class="card-title" id="chartTitle">Where your workload units go</h2>
           <span class="card-note">estimated WU per month by activity</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <p class="hint" id="chartHint">—</p>
+        <div id="chart" class="chart"><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">Workflow actions <span class="tag tag-best">Largest</span></span><span class="bar-val">48K WU · 40%</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">80,000 × 0.60 WU per action = 48,000 WU/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Database searches</span><span class="bar-val">45K WU · 37%</span></div><div class="bar-track"><div class="bar-fill" style="width:93.7%"></div></div><div class="bar-sub">100,000 × 0.30 + 10 × 0.015 = 0.4500 WU per search = 45,000 WU/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Database writes</span><span class="bar-val">15K WU · 12%</span></div><div class="bar-track"><div class="bar-fill" style="width:31.3%"></div></div><div class="bar-sub">30,000 × 0.50 WU per thing written = 15,000 WU/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Page loads</span><span class="bar-val">7.5K WU · 6%</span></div><div class="bar-track"><div class="bar-fill" style="width:15.6%"></div></div><div class="bar-sub">50,000 × 0.15 WU per load = 7,500 WU/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Scheduled job runs</span><span class="bar-val">3K WU · 2%</span></div><div class="bar-track"><div class="bar-fill" style="width:6.3%"></div></div><div class="bar-sub">5,000 × 0.60 WU per run = 3,000 WU/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">External API calls</span><span class="bar-val">2K WU · 2%</span></div><div class="bar-track"><div class="bar-fill" style="width:4.2%"></div></div><div class="bar-sub">20,000 × 0.10 WU per call = 2,000 WU/mo</div></div></div>
+        <p class="hint" id="chartHint">Total estimated workload: <strong>120,500 WU/month</strong>. Weights are estimates from Bubble's published per-activity costs — open "Estimated WU weights" in the inputs panel to adjust them to your app.</p>
       </section>
 
       <section class="card" aria-labelledby="planTitle">
@@ -180,13 +181,13 @@
           <h2 class="card-title" id="planTitle">Plan &amp; overage comparison</h2>
           <span class="card-note" id="billingNote">Monthly billing</span>
         </div>
-        <div id="planChart" class="chart" style="margin-bottom:14px"></div>
+        <div id="planChart" class="chart" style="margin-bottom:14px"><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">Starter <span class="prov">175K WU included</span> <span class="tag tag-best">Cheapest total</span></span><span class="bar-val">$39.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:9.8%"></div></div><div class="bar-sub">$39.00 plan + $0.00 overage (0 WU over) · 69% of allowance used</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Growth <span class="prov">250K WU included</span></span><span class="bar-val">$134.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:33.6%"></div></div><div class="bar-sub">$134.00 plan + $0.00 overage (0 WU over) · 48% of allowance used</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Team <span class="prov">500K WU included</span></span><span class="bar-val">$399.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">$399.00 plan + $0.00 overage (0 WU over) · 24% of allowance used</div></div></div>
         <div class="table-scroll">
           <table class="cmp">
             <thead>
               <tr><th scope="col">Plan</th><th scope="col">Included WU</th><th scope="col">Plan price /mo</th><th scope="col">WU over included</th><th scope="col">Overage /mo</th><th scope="col">Total /mo</th><th scope="col">Total /yr</th></tr>
             </thead>
-            <tbody id="planBody"></tbody>
+            <tbody id="planBody"><tr class="is-best"><td data-label="Plan"><span class="nm">Starter <span class="tag tag-best">Cheapest</span></span><div class="cell-sub">69% of allowance used</div></td><td data-label="Included WU"><span class="num-cell">175,000</span></td><td data-label="Plan price /mo"><span class="num-cell">$39.00</span></td><td data-label="WU over included"><span class="num-cell">0</span></td><td data-label="Overage /mo"><span class="num-cell">$0.00</span></td><td data-label="Total /mo"><span class="num-cell">$39.00</span></td><td data-label="Total /yr"><span class="num-cell">$468.00</span></td></tr><tr><td data-label="Plan"><span class="nm">Growth</span><div class="cell-sub">48% of allowance used</div></td><td data-label="Included WU"><span class="num-cell">250,000</span></td><td data-label="Plan price /mo"><span class="num-cell">$134.00</span></td><td data-label="WU over included"><span class="num-cell">0</span></td><td data-label="Overage /mo"><span class="num-cell">$0.00</span></td><td data-label="Total /mo"><span class="num-cell">$134.00</span></td><td data-label="Total /yr"><span class="num-cell">$1,608.00</span></td></tr><tr><td data-label="Plan"><span class="nm">Team</span><div class="cell-sub">24% of allowance used</div></td><td data-label="Included WU"><span class="num-cell">500,000</span></td><td data-label="Plan price /mo"><span class="num-cell">$399.00</span></td><td data-label="WU over included"><span class="num-cell">0</span></td><td data-label="Overage /mo"><span class="num-cell">$0.00</span></td><td data-label="Total /mo"><span class="num-cell">$399.00</span></td><td data-label="Total /yr"><span class="num-cell">$4,788.00</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Total = plan price + ceil(WU over included ÷ 1,000) × $0.30. Overages only apply on Starter, Growth and Team when enabled; disable them to cap spend (the app goes offline at the limit). Prepaid workload tiers (volume-discounted, priced in-app) are not modeled.</p>
@@ -200,7 +201,7 @@
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Activity</th><th scope="col">Count / month</th><th scope="col">Estimated WU weight</th><th scope="col">WU / month</th><th scope="col">Share</th></tr></thead>
-            <tbody id="actBody"></tbody>
+            <tbody id="actBody"><tr><td data-label="Activity"><span class="nm">Workflow actions</span></td><td data-label="Count / month"><span class="num-cell">80,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.60 WU per action</span></td><td data-label="WU / month"><span class="num-cell">48,000</span></td><td data-label="Share"><span class="num-cell">39.8%</span></td></tr><tr><td data-label="Activity"><span class="nm">Database searches</span></td><td data-label="Count / month"><span class="num-cell">100,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.30 + 10 × 0.015 = 0.4500 WU per search</span></td><td data-label="WU / month"><span class="num-cell">45,000</span></td><td data-label="Share"><span class="num-cell">37.3%</span></td></tr><tr><td data-label="Activity"><span class="nm">Database writes</span></td><td data-label="Count / month"><span class="num-cell">30,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.50 WU per thing written</span></td><td data-label="WU / month"><span class="num-cell">15,000</span></td><td data-label="Share"><span class="num-cell">12.4%</span></td></tr><tr><td data-label="Activity"><span class="nm">Page loads</span></td><td data-label="Count / month"><span class="num-cell">50,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.15 WU per load</span></td><td data-label="WU / month"><span class="num-cell">7,500</span></td><td data-label="Share"><span class="num-cell">6.2%</span></td></tr><tr><td data-label="Activity"><span class="nm">Scheduled job runs</span></td><td data-label="Count / month"><span class="num-cell">5,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.60 WU per run</span></td><td data-label="WU / month"><span class="num-cell">3,000</span></td><td data-label="Share"><span class="num-cell">2.5%</span></td></tr><tr><td data-label="Activity"><span class="nm">External API calls</span></td><td data-label="Count / month"><span class="num-cell">20,000</span></td><td data-label="Estimated WU weight"><span class="num-cell">0.10 WU per call</span></td><td data-label="WU / month"><span class="num-cell">2,000</span></td><td data-label="Share"><span class="num-cell">1.7%</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Shares show which activity to optimize first. Database searches include records returned (0.015 WU per thing); character-return costs are negligible at typical sizes and not modeled.</p>
@@ -285,6 +286,18 @@
         <h3>AI API &amp; SaaS Pricing Radar</h3>
         <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
         <span class="go">Open the Pricing Radar →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Monetizing an AI tool, course or template? Compare what you keep after fees on 10 platforms — including Korea-eligible merchant-of-record options Paddle, Polar, Dodo Payments and Creem.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Selling automation or AI setup to agencies? Price the marketing stack it replaces against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

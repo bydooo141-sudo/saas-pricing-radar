@@ -7,6 +7,7 @@
 <title>LLM SaaS Unit Economics Calculator (Dec 2026): Per-Seat Margin, RAG &amp; Stripe Fees — StackFee</title>
 <meta name="description" content="Free AI SaaS per-seat unit economics calculator: blended model routing %, turns per user per day, RAG context overhead, prompt-cache hit rate, Stripe fees and infra cost → gross margin per seat, monthly gross profit and price sensitivity. Verified Dec 2026 API prices.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/llm-saas-unit-economics">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. Links go to official vendor pricing pages and other StackFee tools (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
     <p class="meta-line">
       <span class="pill">Model prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
   </header>
@@ -107,25 +108,25 @@
       </div>
 
       <div class="field">
-        <div class="field-head"><span class="label">Model routing blend</span><span class="small quiet" id="routePill">—</span></div>
+        <div class="field-head"><span class="label">Model routing blend</span><span class="small quiet" id="routePill">frontier 20% · mid 50% · budget 30%</span></div>
         <div class="grid-2">
           <div>
             <p class="mini-label">Frontier %</p>
             <div class="num-wrap mini"><input id="frontPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="20" aria-label="Frontier model routing percent"><span class="suffix">%</span></div>
-            <select id="frontSel" class="sel" aria-label="Frontier model" style="margin-top:6px"></select>
+            <select id="frontSel" class="sel" aria-label="Frontier model" style="margin-top:6px"><optgroup label="OpenAI API"><option value="gpt-6.3-astra">GPT-6.3 Astra — $8 / $40</option><option value="gpt-6.2-sol">GPT-6.2 Sol — $2 / $10</option><option value="gpt-6.1-terra">GPT-6.1 Terra — $1 / $5</option><option value="gpt-6-luna">GPT-6 Luna — $0.1 / $0.5</option></optgroup><optgroup label="Anthropic Claude API"><option value="claude-fable-5.2">Claude Fable 5.2 — $8 / $40</option><option value="claude-opus-5.5">Claude Opus 5.5 — $4 / $20</option><option value="claude-sonnet-5.5">Claude Sonnet 5.5 — $2 / $10</option><option value="claude-haiku-5.5">Claude Haiku 5.5 — $0.1 / $0.5</option></optgroup><optgroup label="Google Gemini API"><option value="gemini-4-carbon">Gemini Carbon — $4 / $20</option><option value="gemini-4-neon">Gemini Neon — $3 / $15</option><option value="gemini-helium">Gemini Helium — $1.5 / $7.5</option><option value="gemini-4-hydrogen">Gemini Hydrogen — $1.5 / $7.5</option><option value="gemini-3.8-flash">Gemini 3.8 Flash — $0.75 / $3.75</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — $0.3 / $2.5</option></optgroup><optgroup label="xAI Grok API"><option value="grok-4.7">Grok 4.7 — $2 / $6</option><option value="grok-4.3">Grok 4.3 — $1.25 / $2.5</option></optgroup><optgroup label="DeepSeek API"><option value="deepseek-flash">DeepSeek V4.1 Flash — $0.3 / $1.2</option><option value="deepseek-v4-pro">DeepSeek V4 Pro — $1.32 / $3.96</option></optgroup><optgroup label="Mistral AI API"><option value="mistral-large-4">Mistral Large 4 — $0.7 / $2.1</option><option value="mistral-small-4">Mistral Small 4 — $0.15 / $0.6</option></optgroup></select>
           </div>
           <div>
             <p class="mini-label">Mid %</p>
             <div class="num-wrap mini"><input id="midPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="50" aria-label="Mid-tier model routing percent"><span class="suffix">%</span></div>
-            <select id="midSel" class="sel" aria-label="Mid-tier model" style="margin-top:6px"></select>
+            <select id="midSel" class="sel" aria-label="Mid-tier model" style="margin-top:6px"><optgroup label="OpenAI API"><option value="gpt-6.3-astra">GPT-6.3 Astra — $8 / $40</option><option value="gpt-6.2-sol">GPT-6.2 Sol — $2 / $10</option><option value="gpt-6.1-terra">GPT-6.1 Terra — $1 / $5</option><option value="gpt-6-luna">GPT-6 Luna — $0.1 / $0.5</option></optgroup><optgroup label="Anthropic Claude API"><option value="claude-fable-5.2">Claude Fable 5.2 — $8 / $40</option><option value="claude-opus-5.5">Claude Opus 5.5 — $4 / $20</option><option value="claude-sonnet-5.5">Claude Sonnet 5.5 — $2 / $10</option><option value="claude-haiku-5.5">Claude Haiku 5.5 — $0.1 / $0.5</option></optgroup><optgroup label="Google Gemini API"><option value="gemini-4-carbon">Gemini Carbon — $4 / $20</option><option value="gemini-4-neon">Gemini Neon — $3 / $15</option><option value="gemini-helium">Gemini Helium — $1.5 / $7.5</option><option value="gemini-4-hydrogen">Gemini Hydrogen — $1.5 / $7.5</option><option value="gemini-3.8-flash">Gemini 3.8 Flash — $0.75 / $3.75</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — $0.3 / $2.5</option></optgroup><optgroup label="xAI Grok API"><option value="grok-4.7">Grok 4.7 — $2 / $6</option><option value="grok-4.3">Grok 4.3 — $1.25 / $2.5</option></optgroup><optgroup label="DeepSeek API"><option value="deepseek-flash">DeepSeek V4.1 Flash — $0.3 / $1.2</option><option value="deepseek-v4-pro">DeepSeek V4 Pro — $1.32 / $3.96</option></optgroup><optgroup label="Mistral AI API"><option value="mistral-large-4">Mistral Large 4 — $0.7 / $2.1</option><option value="mistral-small-4">Mistral Small 4 — $0.15 / $0.6</option></optgroup></select>
           </div>
           <div>
             <p class="mini-label">Budget %</p>
             <div class="num-wrap mini"><input id="budPctNum" type="number" inputmode="numeric" min="0" max="100" step="1" value="30" aria-label="Budget model routing percent"><span class="suffix">%</span></div>
-            <select id="budSel" class="sel" aria-label="Budget model" style="margin-top:6px"></select>
+            <select id="budSel" class="sel" aria-label="Budget model" style="margin-top:6px"><optgroup label="OpenAI API"><option value="gpt-6.3-astra">GPT-6.3 Astra — $8 / $40</option><option value="gpt-6.2-sol">GPT-6.2 Sol — $2 / $10</option><option value="gpt-6.1-terra">GPT-6.1 Terra — $1 / $5</option><option value="gpt-6-luna">GPT-6 Luna — $0.1 / $0.5</option></optgroup><optgroup label="Anthropic Claude API"><option value="claude-fable-5.2">Claude Fable 5.2 — $8 / $40</option><option value="claude-opus-5.5">Claude Opus 5.5 — $4 / $20</option><option value="claude-sonnet-5.5">Claude Sonnet 5.5 — $2 / $10</option><option value="claude-haiku-5.5">Claude Haiku 5.5 — $0.1 / $0.5</option></optgroup><optgroup label="Google Gemini API"><option value="gemini-4-carbon">Gemini Carbon — $4 / $20</option><option value="gemini-4-neon">Gemini Neon — $3 / $15</option><option value="gemini-helium">Gemini Helium — $1.5 / $7.5</option><option value="gemini-4-hydrogen">Gemini Hydrogen — $1.5 / $7.5</option><option value="gemini-3.8-flash">Gemini 3.8 Flash — $0.75 / $3.75</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — $0.3 / $2.5</option></optgroup><optgroup label="xAI Grok API"><option value="grok-4.7">Grok 4.7 — $2 / $6</option><option value="grok-4.3">Grok 4.3 — $1.25 / $2.5</option></optgroup><optgroup label="DeepSeek API"><option value="deepseek-flash">DeepSeek V4.1 Flash — $0.3 / $1.2</option><option value="deepseek-v4-pro">DeepSeek V4 Pro — $1.32 / $3.96</option></optgroup><optgroup label="Mistral AI API"><option value="mistral-large-4">Mistral Large 4 — $0.7 / $2.1</option><option value="mistral-small-4">Mistral Small 4 — $0.15 / $0.6</option></optgroup></select>
           </div>
         </div>
-        <p class="hint" id="routeHint">Shares are normalised to 100%. Mix a frontier model for hard requests with a mid model and a budget model for the rest.</p>
+        <p class="hint" id="routeHint">Shares sum to 100%. Route cheap traffic to the budget model to protect margin.</p>
       </div>
 
       <div class="grid-2" style="margin-top:4px">
@@ -147,21 +148,21 @@
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
           <div class="cap">Gross margin per seat</div>
-          <div class="big"><span id="marginBig">—</span></div>
-          <div class="sub" id="marginSub">—</div>
-          <div><span class="tag tag-best" id="marginTag">—</span></div>
+          <div class="big"><span id="marginBig">73.0%</span></div>
+          <div class="sub" id="marginSub">$21.16 gross profit per seat at $29.00/seat — model $5.20 + fee $1.14 + infra $1.50 = $7.84 cost</div>
+          <div><span class="tag tag-quiet" id="marginTag">50–74% — workable, watch usage</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Monthly gross profit</div>
-          <div class="big"><span id="profitBig">—</span></div>
-          <div class="sub" id="profitSub">—</div>
-          <div><span class="tag tag-quiet" id="profitTag">—</span></div>
+          <div class="big"><span id="profitBig">$2,115.59/mo</span></div>
+          <div class="sub" id="profitSub">100 paying seats × $21.16 = $2,115.59/mo · $25,387.11/yr on $2,900.00 monthly revenue</div>
+          <div><span class="tag tag-quiet" id="profitTag">100 seats</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Model cost per seat</div>
-          <div class="big"><span id="modelBig">—</span></div>
-          <div class="sub" id="modelSub">—</div>
-          <div><span class="tag tag-quiet" id="modelTag">—</span></div>
+          <div class="big"><span id="modelBig">$5.20/seat</span></div>
+          <div class="sub" id="modelSub">456 turns × (3,500 in × $1.38 + 500 out × $13.15) per 1M — RAG tokens alone cost $1.26/seat</div>
+          <div><span class="tag tag-quiet" id="modelTag">RAG is 24% of model cost</span></div>
         </div>
       </section>
 
@@ -170,17 +171,17 @@
           <h2 class="card-title" id="chartTitle">Per-seat economics at a glance</h2>
           <span class="card-note">USD per seat per month</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <p class="hint" id="chartHint">—</p>
+        <div id="chart" class="chart"><div class="bar-row"><div class="bar-head"><span class="bar-name">Price per seat</span><span class="bar-val">$29.00/seat</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">what the customer pays</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Model API cost</span><span class="bar-val">$5.20/seat</span></div><div class="bar-track"><div class="bar-fill" style="width:17.9%"></div></div><div class="bar-sub">blended routing incl. RAG & cache hits</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Payment fee</span><span class="bar-val">$1.14/seat</span></div><div class="bar-track"><div class="bar-fill" style="width:3.9%"></div></div><div class="bar-sub">2.9% + $0.30 per charge</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Infrastructure</span><span class="bar-val">$1.50/seat</span></div><div class="bar-track"><div class="bar-fill" style="width:5.2%"></div></div><div class="bar-sub">hosting, database, vector store per seat</div></div><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">Gross profit per seat <span class="tag tag-best">Kept</span></span><span class="bar-val">$21.16/seat</span></div><div class="bar-track"><div class="bar-fill" style="width:73.0%"></div></div><div class="bar-sub">73.0% gross margin</div></div></div>
+        <p class="hint" id="chartHint">Per seat per month. Gross profit = price − model cost − payment fee − infra. Every $1 of model cost saved adds $100 to monthly gross profit at 100 seats.</p>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
         <div class="card-head">
           <h2 class="card-title" id="tableTitle">Cost build-up per seat</h2>
-          <span class="card-note" id="blendNote">—</span>
+          <span class="card-note" id="blendNote">blended $1.38 in / $13.15 out per 1M</span>
         </div>
-        <div class="rows" id="rows"></div>
-        <p class="hint" id="tableHint">—</p>
+        <div class="rows" id="rows"><div class="row-item"><span class="k">Turns per user per month<span class="sub">15.0 turns/day × 30.4 days</span></span><span class="v">456</span></div><div class="row-item"><span class="k">Input tokens per turn<span class="sub">1,500 base + 2,000 RAG</span></span><span class="v">3,500</span></div><div class="row-item"><span class="k">Output tokens per turn<span class="sub">billed at output rate</span></span><span class="v">500</span></div><div class="row-item"><span class="k">Monthly input / output tokens<span class="sub">per paying seat</span></span><span class="v">1.60M / 0.228M</span></div><div class="row-item"><span class="k">Routing weights<span class="sub">frontier / mid / budget</span></span><span class="v">20% / 50% / 30%</span></div><div class="row-item"><span class="k">Frontier model · GPT-6.3 Astra<span class="sub">$8.00 in, $40.00 out per 1M · weighted $3.16</span></span><span class="v">$15.82</span></div><div class="row-item"><span class="k">Mid model · GPT-6.2 Sol<span class="sub">$2.00 in, $10.00 out per 1M · weighted $1.98</span></span><span class="v">$3.96</span></div><div class="row-item"><span class="k">Budget model · GPT-6 Luna<span class="sub">$0.10 in, $0.50 out per 1M · weighted $0.0605</span></span><span class="v">$0.2018</span></div><div class="row-item"><span class="k">Blended effective price<span class="sub">per 1M tokens · cache hit 50%</span></span><span class="v">$1.38 in / $13.15 out</span></div><div class="row-item is-total"><span class="k">Model cost per seat<span class="sub">incl. RAG tokens $1.26</span></span><span class="v">$5.20</span></div><div class="row-item"><span class="k">Payment fee per seat<span class="sub">2.9% of price + $0.30</span></span><span class="v">$1.14</span></div><div class="row-item"><span class="k">Infrastructure per seat<span class="sub">editable assumption</span></span><span class="v">$1.50</span></div><div class="row-item"><span class="k">Total cost per seat<span class="sub">model + fee + infra</span></span><span class="v">$7.84</span></div><div class="row-item"><span class="k">Price per seat<span class="sub">monthly subscription</span></span><span class="v">$29.00</span></div><div class="row-item is-total"><span class="k">Gross profit per seat<span class="sub">73.0% gross margin</span></span><span class="v">$21.16</span></div><div class="row-item is-total"><span class="k">Monthly gross profit<span class="sub">100 seats · $25,387.11/yr</span></span><span class="v">$2,115.59</span></div></div>
+        <p class="hint" id="tableHint">Cache hit rate 50% lowers the effective input price: each tier shows the blended $/1M input (cache mix) and standard output price. Long-context surcharges and cache-write premiums are excluded.</p>
       </section>
 
       <section class="card" aria-labelledby="routeTitle">
@@ -191,7 +192,7 @@
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Routing scenario</th><th scope="col">Model cost / seat</th><th scope="col">Total cost / seat</th><th scope="col">Margin / seat</th><th scope="col">Margin %</th></tr></thead>
-            <tbody id="routeBody"></tbody>
+            <tbody id="routeBody"><tr><td data-label="Routing scenario"><span class="nm">All budget</span><div class="cell-sub">GPT-6 Luna</div></td><td data-label="Model cost / seat"><span class="num-cell">$0.2018</span></td><td data-label="Total cost / seat"><span class="num-cell">$2.84</span></td><td data-label="Margin / seat"><span class="num-cell">$26.16</span></td><td data-label="Margin %"><span class="num-cell">90.2%</span></td></tr><tr class="is-best"><td data-label="Routing scenario"><span class="nm">Current blend <span class="tag tag-best">You</span></span><div class="cell-sub">GPT-6.3 Astra / GPT-6.2 Sol / GPT-6 Luna</div></td><td data-label="Model cost / seat"><span class="num-cell">$5.20</span></td><td data-label="Total cost / seat"><span class="num-cell">$7.84</span></td><td data-label="Margin / seat"><span class="num-cell">$21.16</span></td><td data-label="Margin %"><span class="num-cell">73.0%</span></td></tr><tr><td data-label="Routing scenario"><span class="nm">All mid</span><div class="cell-sub">GPT-6.2 Sol</div></td><td data-label="Model cost / seat"><span class="num-cell">$3.96</span></td><td data-label="Total cost / seat"><span class="num-cell">$6.60</span></td><td data-label="Margin / seat"><span class="num-cell">$22.40</span></td><td data-label="Margin %"><span class="num-cell">77.3%</span></td></tr><tr><td data-label="Routing scenario"><span class="nm">All frontier</span><div class="cell-sub">GPT-6.3 Astra</div></td><td data-label="Model cost / seat"><span class="num-cell">$15.82</span></td><td data-label="Total cost / seat"><span class="num-cell">$18.46</span></td><td data-label="Margin / seat"><span class="num-cell">$10.54</span></td><td data-label="Margin %"><span class="num-cell">36.3%</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Each row fixes all traffic to one of your three selected models (or the current blend) and keeps Stripe, infra and price unchanged.</p>
@@ -205,7 +206,7 @@
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Price / seat / mo</th><th scope="col">Payment fee</th><th scope="col">Cost / seat</th><th scope="col">Gross profit / seat</th><th scope="col">Margin %</th><th scope="col">Monthly profit at seats</th></tr></thead>
-            <tbody id="priceBody"></tbody>
+            <tbody id="priceBody"><tr><td data-label="Price / seat / mo"><span class="nm">$19.00</span></td><td data-label="Payment fee"><span class="num-cell">$0.851</span></td><td data-label="Cost / seat"><span class="num-cell">$7.55</span></td><td data-label="Gross profit / seat"><span class="num-cell">$11.45</span></td><td data-label="Margin %"><span class="num-cell">60.2%</span></td><td data-label="Monthly profit at seats"><span class="num-cell">$1,144.59</span></td></tr><tr class="is-best"><td data-label="Price / seat / mo"><span class="nm">$29.00 <span class="tag tag-best">You</span></span></td><td data-label="Payment fee"><span class="num-cell">$1.14</span></td><td data-label="Cost / seat"><span class="num-cell">$7.84</span></td><td data-label="Gross profit / seat"><span class="num-cell">$21.16</span></td><td data-label="Margin %"><span class="num-cell">73.0%</span></td><td data-label="Monthly profit at seats"><span class="num-cell">$2,115.59</span></td></tr><tr><td data-label="Price / seat / mo"><span class="nm">$49.00</span></td><td data-label="Payment fee"><span class="num-cell">$1.72</span></td><td data-label="Cost / seat"><span class="num-cell">$8.42</span></td><td data-label="Gross profit / seat"><span class="num-cell">$40.58</span></td><td data-label="Margin %"><span class="num-cell">82.8%</span></td><td data-label="Monthly profit at seats"><span class="num-cell">$4,057.59</span></td></tr><tr><td data-label="Price / seat / mo"><span class="nm">$79.00</span></td><td data-label="Payment fee"><span class="num-cell">$2.59</span></td><td data-label="Cost / seat"><span class="num-cell">$9.29</span></td><td data-label="Gross profit / seat"><span class="num-cell">$69.71</span></td><td data-label="Margin %"><span class="num-cell">88.2%</span></td><td data-label="Monthly profit at seats"><span class="num-cell">$6,970.59</span></td></tr><tr><td data-label="Price / seat / mo"><span class="nm">$99.00</span></td><td data-label="Payment fee"><span class="num-cell">$3.17</span></td><td data-label="Cost / seat"><span class="num-cell">$9.87</span></td><td data-label="Gross profit / seat"><span class="num-cell">$89.13</span></td><td data-label="Margin %"><span class="num-cell">90.0%</span></td><td data-label="Monthly profit at seats"><span class="num-cell">$8,912.59</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Payment fee scales with price (percent + fixed). Model and infra costs are unchanged.</p>
@@ -295,6 +296,18 @@
         <h3>Gemini vs OpenAI Long-Context Calculator</h3>
         <p>32K–1M token prompts: OpenAI's 272K Long-rate cliff vs Gemini's flat 1M pricing.</p>
         <span class="go">Open Gemini vs OpenAI →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Monetizing an AI tool, course or template? Compare what you keep after fees on 10 platforms — including Korea-eligible merchant-of-record options Paddle, Polar, Dodo Payments and Creem.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Selling automation or AI setup to agencies? Price the marketing stack it replaces against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

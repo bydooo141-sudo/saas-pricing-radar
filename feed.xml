@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>StackFee Pricing Radar — AI API &amp; SaaS Price Changes</title>
+    <link>https://saas-pricing-radar.vercel.app/</link>
+    <description>Official list-price changes, baseline snapshots and daily check results for 12 AI API, no-code automation and backend platforms (OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Make, Zapier, n8n, Bubble, Airtable, Supabase).</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 19 Dec 2026 09:10:00 GMT</lastBuildDate>
+    <atom:link href="https://saas-pricing-radar.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Baseline snapshot — 12 platforms verified against official pricing pages</title>
+      <link>https://saas-pricing-radar.vercel.app/#changelog</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2026-12-19-0</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+      <category>baseline</category>
+      <category>All platforms</category>
+      <description>All platforms: First verification for StackFee Pricing Radar: OpenAI, Anthropic, Google Gemini, xAI Grok, DeepSeek, Mistral (AI APIs); Make, Zapier, n8n, Bubble (No-Code &amp; Automation); Airtable, Supabase (Backend &amp; DB).</description>
+    </item>
+  </channel>
+</rss>

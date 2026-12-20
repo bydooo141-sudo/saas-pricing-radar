@@ -7,6 +7,7 @@
 <title>DeepSeek vs OpenAI API Cost &amp; Margin Calculator (Dec 2026) — StackFee</title>
 <meta name="description" content="Free DeepSeek vs OpenAI API unit-cost calculator: active users, requests per day, tokens per request, cache hit rate and DeepSeek off-peak share → API spend per 1,000 users, cache-hit savings and gross margin at your SaaS price. Verified Dec 2026 rates.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/deepseek-vs-openai">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The DeepSeek and OpenAI links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
   </header>
@@ -115,11 +116,11 @@
 
       <div class="field">
         <div class="field-head"><label for="dsSel">DeepSeek model</label></div>
-        <select id="dsSel" class="sel" aria-label="DeepSeek model"></select>
+        <select id="dsSel" class="sel" aria-label="DeepSeek model"><option value="deepseek-flash">DeepSeek V4.1 Flash — $0.3 in / $1.2 out · Fast / cheap</option><option value="deepseek-v4-pro">DeepSeek V4 Pro — $1.32 in / $3.96 out · Pro</option></select>
       </div>
       <div class="field">
         <div class="field-head"><label for="oaSel">OpenAI model</label></div>
-        <select id="oaSel" class="sel" aria-label="OpenAI model"></select>
+        <select id="oaSel" class="sel" aria-label="OpenAI model"><option value="gpt-6.3-astra">GPT-6.3 Astra — $8 in / $40 out · Flagship</option><option value="gpt-6.2-sol">GPT-6.2 Sol — $2 in / $10 out · Balanced</option><option value="gpt-6.1-terra">GPT-6.1 Terra — $1 in / $5 out · Workhorse</option><option value="gpt-6-luna">GPT-6 Luna — $0.1 in / $0.5 out · Budget</option></select>
       </div>
 
       <p class="hint">30.4 days per month. Standard synchronous rates, short context. OpenAI Batch (−50%) is not applied.</p>
@@ -129,22 +130,22 @@
 
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
-          <div class="cap" id="mainCap">API spend per 1,000 active users</div>
-          <div class="big"><span id="mainBig">—</span></div>
-          <div class="sub" id="mainSub">—</div>
-          <div><span class="tag tag-best" id="mainTag">—</span></div>
+          <div class="cap" id="mainCap">API spend per 1,000 active users — OpenAI lower</div>
+          <div class="big"><span id="mainBig">$71.99</span></div>
+          <div class="sub" id="mainSub">DeepSeek $155.78 vs OpenAI $71.99 per 1,000 users · monthly spend $71.99 for 1,000 users</div>
+          <div><span class="tag tag-best" id="mainTag">OpenAI saves $83.80/mo ($1,005.56/yr)</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cost per active user</div>
-          <div class="big"><span id="perUserBig">—</span></div>
-          <div class="sub" id="perUserSub">—</div>
+          <div class="big"><span id="perUserBig">$0.072/user</span></div>
+          <div class="sub" id="perUserSub">DeepSeek $0.1558 vs OpenAI $0.072 per active user per month at 243,200 requests/mo</div>
           <div><span class="tag tag-quiet" id="perUserTag">per month</span></div>
         </div>
         <div class="card summary">
-          <div class="cap" id="marginCap">Gross margin at your price</div>
-          <div class="big"><span id="marginBig">—</span></div>
-          <div class="sub" id="marginSub">—</div>
-          <div><span class="tag tag-quiet" id="marginTag">—</span></div>
+          <div class="cap" id="marginCap">Gross margin at $9.00/user — OpenAI</div>
+          <div class="big"><span id="marginBig">99.2%</span></div>
+          <div class="sub" id="marginSub">DeepSeek 98.3% vs OpenAI 99.2% · monthly gross profit $8,928.01 on $9,000.00 revenue</div>
+          <div><span class="tag tag-best" id="marginTag">80%+ gross margin</span></div>
         </div>
       </section>
 
@@ -153,22 +154,22 @@
           <h2 class="card-title" id="chartTitle">Monthly API spend — selected models</h2>
           <span class="card-note" id="chartNote">lower is cheaper</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <p class="hint" id="chartHint">—</p>
+        <div id="chart" class="chart"><div class="bar-row"><div class="bar-head"><span class="bar-name">DeepSeek V4.1 Flash <span class="prov">DeepSeek</span></span><span class="bar-val">$155.78/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">243,200 requests → 364.8M input, 97.28M output · cache saves $36.47/mo · off-peak 30% at 50% off (×0.850)</div></div><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">GPT-6 Luna <span class="prov">OpenAI</span> <span class="tag tag-best">Lowest</span></span><span class="bar-val">$71.99/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:46.2%"></div></div><div class="bar-sub">243,200 requests → 364.8M input, 97.28M output · cache saves $13.13/mo</div></div></div>
+        <p class="hint" id="chartHint">Input mix: 40% cache hits at the cached price, 60% at standard input. 1,000 active users × 8.0 requests/day × 30.4 days = 243,200 requests/month.</p>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
         <div class="card-head">
           <h2 class="card-title" id="tableTitle">Breakdown — DeepSeek vs OpenAI</h2>
-          <span class="card-note" id="modelNote">—</span>
+          <span class="card-note" id="modelNote">DeepSeek V4.1 Flash vs GPT-6 Luna</span>
         </div>
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Metric</th><th scope="col">DeepSeek</th><th scope="col">OpenAI</th></tr></thead>
-            <tbody id="compareBody"></tbody>
+            <tbody id="compareBody"><tr><td data-label="Metric"><span class="nm">Model</span></td><td data-label="DeepSeek"><span class="num-cell">DeepSeek V4.1 Flash</span></td><td data-label="OpenAI"><span class="num-cell">GPT-6 Luna</span></td></tr><tr><td data-label="Metric"><span class="nm">List input / 1M · output / 1M</span></td><td data-label="DeepSeek"><span class="num-cell">$0.30 · $1.20</span></td><td data-label="OpenAI"><span class="num-cell">$0.10 · $0.50</span></td></tr><tr><td data-label="Metric"><span class="nm">Cached input / 1M</span></td><td data-label="DeepSeek"><span class="num-cell">$0.006</span></td><td data-label="OpenAI"><span class="num-cell">$0.01</span></td></tr><tr><td data-label="Metric"><span class="nm">Price adjustment</span></td><td data-label="DeepSeek"><span class="num-cell">×0.850 (off-peak 30% at 50% off)</span></td><td data-label="OpenAI"><span class="num-cell">none (standard rates)</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly input tokens</span></td><td data-label="DeepSeek"><span class="num-cell">364.80M</span></td><td data-label="OpenAI"><span class="num-cell">364.80M</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly output tokens</span></td><td data-label="DeepSeek"><span class="num-cell">97.28M</span></td><td data-label="OpenAI"><span class="num-cell">97.28M</span></td></tr><tr><td data-label="Metric"><span class="nm">Input cost / month</span></td><td data-label="DeepSeek"><span class="num-cell">$56.56</span></td><td data-label="OpenAI"><span class="num-cell">$23.35</span></td></tr><tr><td data-label="Metric"><span class="nm">Output cost / month</span></td><td data-label="DeepSeek"><span class="num-cell">$99.23</span></td><td data-label="OpenAI"><span class="num-cell">$48.64</span></td></tr><tr class="is-total"><td data-label="Metric"><span class="nm">Monthly API spend</span></td><td data-label="DeepSeek"><span class="num-cell">$155.78</span></td><td data-label="OpenAI"><span class="num-cell">$71.99</span></td></tr><tr><td data-label="Metric"><span class="nm">Cost per active user</span></td><td data-label="DeepSeek"><span class="num-cell">$0.1558</span></td><td data-label="OpenAI"><span class="num-cell">$0.072</span></td></tr><tr><td data-label="Metric"><span class="nm">Cost per 1,000 active users</span></td><td data-label="DeepSeek"><span class="num-cell">$155.78</span></td><td data-label="OpenAI"><span class="num-cell">$71.99</span></td></tr><tr><td data-label="Metric"><span class="nm">Cache-hit savings / month</span></td><td data-label="DeepSeek"><span class="num-cell">$36.47</span></td><td data-label="OpenAI"><span class="num-cell">$13.13</span></td></tr><tr><td data-label="Metric"><span class="nm">Gross margin at $9.00/user</span></td><td data-label="DeepSeek"><span class="num-cell">98.3%</span></td><td data-label="OpenAI"><span class="num-cell">99.2%</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly gross profit at 1,000 users</span></td><td data-label="DeepSeek"><span class="num-cell">$8,844.22</span></td><td data-label="OpenAI"><span class="num-cell">$8,928.01</span></td></tr></tbody>
           </table>
         </div>
-        <p class="hint" id="tableHint">—</p>
+        <p class="hint" id="tableHint">DeepSeek off-peak share: 30% (peak hours 01:00–04:00 and 06:00–10:00 UTC Mon–Fri). Cache hit rate: 40%. Gross profit = users × price − monthly API spend. Payment fees, hosting and free users excluded.</p>
       </section>
 
       <section class="card" aria-labelledby="allTitle">
@@ -179,7 +180,7 @@
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Model</th><th scope="col">In / Out per 1M</th><th scope="col">Monthly spend</th><th scope="col">Per 1,000 users</th><th scope="col">Margin at your price</th></tr></thead>
-            <tbody id="allBody"></tbody>
+            <tbody id="allBody"><tr><td data-label="Model"><span class="nm">GPT-6 Luna <span class="role">OpenAI</span></span><div class="cell-sub">Budget</div></td><td data-label="In / Out per 1M"><span class="num-cell">$0.10 / $0.50</span><div class="cell-sub">cached $0.01</div></td><td data-label="Monthly spend"><span class="num-cell">$71.99</span></td><td data-label="Per 1,000 users"><span class="num-cell">$71.99</span></td><td data-label="Margin at your price"><span class="num-cell">99.2%</span></td></tr><tr><td data-label="Model"><span class="nm">DeepSeek V4.1 Flash <span class="role">DeepSeek</span></span><div class="cell-sub">Fast / cheap</div></td><td data-label="In / Out per 1M"><span class="num-cell">$0.30 / $1.20</span><div class="cell-sub">cached $0.006</div></td><td data-label="Monthly spend"><span class="num-cell">$155.78</span></td><td data-label="Per 1,000 users"><span class="num-cell">$155.78</span></td><td data-label="Margin at your price"><span class="num-cell">98.3%</span></td></tr><tr><td data-label="Model"><span class="nm">DeepSeek V4 Pro <span class="role">DeepSeek</span></span><div class="cell-sub">Pro</div></td><td data-label="In / Out per 1M"><span class="num-cell">$1.32 / $3.96</span><div class="cell-sub">cached $0.044</div></td><td data-label="Monthly spend"><span class="num-cell">$578.49</span></td><td data-label="Per 1,000 users"><span class="num-cell">$578.49</span></td><td data-label="Margin at your price"><span class="num-cell">93.6%</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.1 Terra <span class="role">OpenAI</span></span><div class="cell-sub">Workhorse</div></td><td data-label="In / Out per 1M"><span class="num-cell">$1.00 / $5.00</span><div class="cell-sub">cached $0.05</div></td><td data-label="Monthly spend"><span class="num-cell">$712.58</span></td><td data-label="Per 1,000 users"><span class="num-cell">$712.58</span></td><td data-label="Margin at your price"><span class="num-cell">92.1%</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.2 Sol <span class="role">OpenAI</span></span><div class="cell-sub">Balanced</div></td><td data-label="In / Out per 1M"><span class="num-cell">$2.00 / $10.00</span><div class="cell-sub">cached $0.10</div></td><td data-label="Monthly spend"><span class="num-cell">$1,425.15</span></td><td data-label="Per 1,000 users"><span class="num-cell">$1,425.15</span></td><td data-label="Margin at your price"><span class="num-cell">84.2%</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.3 Astra <span class="role">OpenAI</span></span><div class="cell-sub">Flagship</div></td><td data-label="In / Out per 1M"><span class="num-cell">$8.00 / $40.00</span><div class="cell-sub">cached $0.40</div></td><td data-label="Monthly spend"><span class="num-cell">$5,700.61</span></td><td data-label="Per 1,000 users"><span class="num-cell">$5,700.61</span></td><td data-label="Margin at your price"><span class="num-cell">36.7%</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Sorted by monthly spend. DeepSeek rows include the off-peak share discount; cache hit rate applies to input on both providers.</p>
@@ -193,7 +194,7 @@
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Price / user / mo</th><th scope="col">DeepSeek margin</th><th scope="col">OpenAI margin</th><th scope="col">DeepSeek gross profit</th><th scope="col">OpenAI gross profit</th></tr></thead>
-            <tbody id="sensBody"></tbody>
+            <tbody id="sensBody"><tr><td data-label="Price / user / mo"><span class="nm">$5.00</span></td><td data-label="DeepSeek margin"><span class="num-cell">96.9%</span></td><td data-label="OpenAI margin"><span class="num-cell">98.6%</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">$4,844.22</span></td><td data-label="OpenAI gross profit"><span class="num-cell">$4,928.01</span></td></tr><tr class="is-best"><td data-label="Price / user / mo"><span class="nm">$9.00 <span class="tag tag-best">You</span></span></td><td data-label="DeepSeek margin"><span class="num-cell">98.3%</span></td><td data-label="OpenAI margin"><span class="num-cell">99.2%</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">$8,844.22</span></td><td data-label="OpenAI gross profit"><span class="num-cell">$8,928.01</span></td></tr><tr><td data-label="Price / user / mo"><span class="nm">$19.00</span></td><td data-label="DeepSeek margin"><span class="num-cell">99.2%</span></td><td data-label="OpenAI margin"><span class="num-cell">99.6%</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">$18,844.22</span></td><td data-label="OpenAI gross profit"><span class="num-cell">$18,928.01</span></td></tr><tr><td data-label="Price / user / mo"><span class="nm">$29.00</span></td><td data-label="DeepSeek margin"><span class="num-cell">99.5%</span></td><td data-label="OpenAI margin"><span class="num-cell">99.8%</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">$28,844.22</span></td><td data-label="OpenAI gross profit"><span class="num-cell">$28,928.01</span></td></tr><tr><td data-label="Price / user / mo"><span class="nm">$49.00</span></td><td data-label="DeepSeek margin"><span class="num-cell">99.7%</span></td><td data-label="OpenAI margin"><span class="num-cell">99.9%</span></td><td data-label="DeepSeek gross profit"><span class="num-cell">$48,844.22</span></td><td data-label="OpenAI gross profit"><span class="num-cell">$48,928.01</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Gross margin = (price − API cost per user) ÷ price. Excludes Stripe fees, hosting, free users and taxes.</p>
@@ -278,6 +279,18 @@
         <h3>AI API &amp; SaaS Pricing Radar</h3>
         <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
         <span class="go">Open the Pricing Radar →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Monetizing an AI tool, course or template? Compare what you keep after fees on 10 platforms — including Korea-eligible merchant-of-record options Paddle, Polar, Dodo Payments and Creem.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Selling automation or AI setup to agencies? Price the marketing stack it replaces against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

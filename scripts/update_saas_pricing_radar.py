@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import email.utils
 import hashlib
 import html as html_lib
 import json
@@ -31,12 +32,83 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 DEFAULT_DATA = Path(__file__).resolve().parent.parent / "data" / "pricing.json"
+SITE_URL = "https://saas-pricing-radar.vercel.app/"
+
+
+def _rfc822(date_str: str | None) -> str:
+    """RFC 822 / RFC 1123 date for RSS. Bare dates (YYYY-MM-DD) are midnight UTC."""
+    s = (date_str or "").strip()
+    if len(s) == 10:
+        s += "T00:00:00Z"
+    try:
+        d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return email.utils.format_datetime(d.astimezone(dt.timezone.utc), usegmt=True)
+    except Exception:  # noqa: BLE001
+        return email.utils.format_datetime(dt.datetime.now(dt.timezone.utc), usegmt=True)
+
+
+def build_feed(data: dict) -> str:
+    """Build a valid RSS 2.0 feed from the pricing.json change_log (newest first)."""
+    title = "StackFee Pricing Radar — AI API & SaaS Price Changes"
+    desc = (
+        "Official list-price changes, baseline snapshots and daily check results for 12 AI API, "
+        "no-code automation and backend platforms (OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, "
+        "Mistral, Make, Zapier, n8n, Bubble, Airtable, Supabase)."
+    )
+    last_build = data.get("last_updated_utc") or data.get("last_checked_utc") or data.get("verified_date")
+    log = list(data.get("change_log") or [])
+    items = sorted(enumerate(log), key=lambda t: ((t[1].get("date") or ""), t[0]), reverse=True)
+
+    out = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        "    <title>%s</title>" % xml_escape(title),
+        "    <link>%s</link>" % SITE_URL,
+        "    <description>%s</description>" % xml_escape(desc),
+        "    <language>en-us</language>",
+        "    <lastBuildDate>%s</lastBuildDate>" % _rfc822(last_build),
+        '    <atom:link href="%s" rel="self" type="application/rss+xml" />' % xml_escape(SITE_URL + "feed.xml"),
+    ]
+    for idx, e in items:
+        date_s = e.get("date") or ""
+        etype = e.get("type") or "note"
+        platform = e.get("platform_name") or (e.get("platform") or "")
+        item_title = e.get("title") or ("Pricing %s" % etype)
+        detail = e.get("detail") or ""
+        descr = detail
+        if platform and platform.lower() not in str(item_title).lower():
+            descr = (platform + ": " + detail).strip(": ") if detail else platform
+        slug = re.sub(r"[^0-9a-zA-Z]+", "-", date_s or "undated").strip("-")
+        guid = "%sfeed.xml#%s-%d" % (SITE_URL, slug, idx)
+        out.append("    <item>")
+        out.append("      <title>%s</title>" % xml_escape(str(item_title)))
+        out.append("      <link>%s#changelog</link>" % SITE_URL)
+        out.append('      <guid isPermaLink="false">%s</guid>' % xml_escape(guid))
+        out.append("      <pubDate>%s</pubDate>" % _rfc822(date_s))
+        out.append("      <category>%s</category>" % xml_escape(str(etype)))
+        if platform:
+            out.append("      <category>%s</category>" % xml_escape(str(platform)))
+        out.append("      <description>%s</description>" % xml_escape(descr))
+        out.append("    </item>")
+    out += ["  </channel>", "</rss>"]
+    return "\n".join(out) + "\n"
+
+
+def write_feed(data: dict, path: Path) -> Path:
+    tmp = path.with_suffix(".xml.tmp")
+    tmp.write_text(build_feed(data), encoding="utf-8")
+    tmp.replace(path)
+    return path
 
 
 def normalize(html: str) -> str:
@@ -255,6 +327,8 @@ def main(argv=None) -> int:
     ap.add_argument("--only", default="", help="comma-separated platform ids to check")
     ap.add_argument("--timeout", type=int, default=25, help="per-request timeout in seconds (default 25)")
     ap.add_argument("--report-dir", default="", help="write radar-report-<date>.md and .json here")
+    ap.add_argument("--feed", default="", help="path to feed.xml (default: repo root feed.xml next to data/)")
+    ap.add_argument("--feed-only", action="store_true", help="rebuild feed.xml from data/pricing.json and exit (no fetching)")
     args = ap.parse_args(argv)
 
     data_path = Path(args.data)
@@ -263,6 +337,12 @@ def main(argv=None) -> int:
     except Exception as exc:
         print(f"error: cannot read {data_path}: {exc}", file=sys.stderr)
         return 64
+
+    feed_path = Path(args.feed) if args.feed else (data_path.resolve().parent.parent / "feed.xml")
+    if args.feed_only:
+        write_feed(data, feed_path)
+        print(f"wrote {feed_path}")
+        return 0
 
     only = {x.strip() for x in args.only.split(",") if x.strip()}
     now = dt.datetime.now(dt.timezone.utc)
@@ -281,6 +361,8 @@ def main(argv=None) -> int:
         tmp = data_path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(data_path)
+        write_feed(data, feed_path)
+        print(f"feed updated: {feed_path}", file=sys.stderr)
 
     md = report_markdown(report)
 

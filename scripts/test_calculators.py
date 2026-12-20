@@ -10,10 +10,13 @@ Exit 0 when every check passes.
 """
 from __future__ import annotations
 
+import email.utils
 import json
 import math
 import re
+import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -22,6 +25,8 @@ import quickjs
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "pricing.json").read_text(encoding="utf-8"))
 CALC_JS = (ROOT / "assets" / "calc.js").read_text(encoding="utf-8")
+SITE1 = "https://creator-fee-calculator.vercel.app/"
+SITE2 = "https://agency-stack-calculator.vercel.app/"
 
 SLUGS = [
     "make-vs-zapier", "make-vs-n8n", "automation-roi-calculator", "openai-vs-claude-api",
@@ -148,6 +153,8 @@ def html_checks(path: Path, slug: str | None) -> dict:
             ok = (ROOT / href.lstrip("/")).exists()
         elif href == "/":
             ok = (ROOT / "index.html").exists()
+        elif href.startswith("/") and "." in href.rsplit("/", 1)[-1]:
+            ok = (ROOT / href.lstrip("/")).exists()
         elif href.startswith("/"):
             ok = (ROOT / (href.lstrip("/") + ".html")).exists()
         else:
@@ -156,6 +163,13 @@ def html_checks(path: Path, slug: str | None) -> dict:
     # required content
     check("Affiliate disclosure" in html, f"{name}: missing affiliate disclosure")
     check("<meta name=\"description\"" in html, f"{name}: missing meta description")
+    check('rel="alternate" type="application/rss+xml"' in html, f"{name}: missing RSS alternate link in head")
+    # static pre-render: KPI big numbers must not stay as placeholders
+    static_html = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)
+    for mm in re.finditer(r'id="([A-Za-z][\w-]*Big)"[^>]*>([^<]*)<', static_html):
+        val = mm.group(2).strip()
+        check(val not in ("", "—", "$0", "$0.00", "0%", "…"),
+              f"{name}: KPI #{mm.group(1)} still shows a placeholder ({val!r})")
     if slug:
         check("assets/calc.css" in html, f"{name}: missing calc.css link")
         check("assets/calc.js" in html, f"{name}: missing calc.js script")
@@ -707,11 +721,61 @@ def dom_smoke_tests() -> None:
             print(f"[dom] {slug} ok")
 
 
+def feed_and_hub_checks() -> None:
+    print("[feed] feed.xml, Price Change Archive, hub cross-links, prerender sync")
+    feed = ROOT / "feed.xml"
+    check(feed.exists(), "feed.xml missing")
+    if feed.exists():
+        text = feed.read_text(encoding="utf-8")
+        try:
+            root = ET.fromstring(text)
+        except Exception as exc:  # noqa: BLE001
+            fail(f"feed.xml is not valid XML: {exc}")
+            root = None
+        if root is not None:
+            check(root.tag == "rss" and root.attrib.get("version") == "2.0", "feed.xml root must be RSS 2.0")
+            ch = root.find("channel")
+            check(ch is not None, "feed.xml channel missing")
+            if ch is not None:
+                for tag in ("title", "link", "description", "lastBuildDate"):
+                    el = ch.find(tag)
+                    check(el is not None and (el.text or "").strip(), f"feed.xml channel missing {tag}")
+                items = ch.findall("item")
+                log = DATA.get("change_log", [])
+                check(len(items) == len(log) and len(items) >= 1,
+                      f"feed.xml has {len(items)} items but change_log has {len(log)}")
+                titles = [it.findtext("title") or "" for it in items]
+                for e in log:
+                    check(e.get("title", "") in titles, f"feed.xml missing change_log title: {e.get('title')!r}")
+                for it in items:
+                    for tag in ("title", "link", "guid", "pubDate", "description"):
+                        el = it.find(tag)
+                        check(el is not None, f"feed.xml item missing {tag}")
+                    try:
+                        email.utils.parsedate_to_datetime(it.findtext("pubDate") or "")
+                    except Exception as exc:  # noqa: BLE001
+                        fail(f"feed.xml item pubDate not RFC 822: {it.findtext('pubDate')!r} ({exc})")
+    idx = (ROOT / "index.html").read_text(encoding="utf-8")
+    check('id="changelog"' in idx and "Price Change Archive" in idx,
+          "index.html missing #changelog Price Change Archive section")
+    check('href="/feed.xml"' in idx, "index.html missing feed.xml link")
+    for url in (SITE1, SITE2):
+        check(url in idx, f"index.html missing hub cross-link to {url}")
+    for slug in SLUGS:
+        h = (ROOT / f"{slug}.html").read_text(encoding="utf-8")
+        for url in (SITE1, SITE2):
+            check(url in h, f"{slug}.html missing cross-link to {url}")
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "prerender.py"), "--check"],
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "prerender.py --check failed: " + ((proc.stdout or proc.stderr).strip()[-400:]))
+
+
 def main() -> int:
     print("=== HTML checks ===")
     html_checks(ROOT / "index.html", None)
     for slug in SLUGS:
         html_checks(ROOT / f"{slug}.html", slug)
+    feed_and_hub_checks()
 
     # sanity: index lists all 9 calculators + structured data parses
     idx = (ROOT / "index.html").read_text(encoding="utf-8")

@@ -7,6 +7,7 @@
 <title>Make vs n8n Cost Calculator (Dec 2026): Operations vs Executions &amp; Step Break-Even — StackFee</title>
 <meta name="description" content="Free Make vs n8n calculator: n8n bills per workflow execution whatever its steps while Make bills per operation. Enter monthly executions and steps per workflow to see the cheapest plan for each, the step count where the costs cross over and the 12-month curve.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/make-vs-n8n">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. The n8n link is a plain link to n8n's official pricing page. <a href="#privacy">Privacy policy</a></p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
   </header>
@@ -99,22 +100,22 @@
 
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
-          <div class="cap" id="mainCap">Cheaper option</div>
-          <div class="big"><span id="mainBig">—</span><span class="unit" id="mainUnit"></span></div>
-          <div class="sub" id="mainSub">—</div>
-          <div><span class="tag tag-best" id="mainTag">—</span></div>
+          <div class="cap" id="mainCap">Cheaper option at this volume</div>
+          <div class="big"><span id="mainBig">n8n Cloud</span><span class="unit" id="mainUnit">$153.60/mo</span></div>
+          <div class="sub" id="mainSub">n8n Cloud saves $21.40/mo ($256.74/yr) — 12% less than Make.</div>
+          <div><span class="tag tag-best" id="mainTag">Saves $256.74/yr</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Make · monthly cost</div>
-          <div class="big"><span id="makeBig">—</span><span class="unit">/mo</span></div>
-          <div class="sub" id="makeSub">—</div>
-          <div><span class="tag tag-quiet" id="makeTag">—</span></div>
+          <div class="big"><span id="makeBig">$175.00</span><span class="unit">/mo</span></div>
+          <div class="sub" id="makeSub">Core · covers 150,000 credits · needed 120,000 credits (120K)</div>
+          <div><span class="tag tag-quiet" id="makeTag">monthly billing</span></div>
         </div>
         <div class="card summary">
           <div class="cap">n8n Cloud · monthly cost</div>
-          <div class="big"><span id="n8nBig">—</span><span class="unit">/mo</span></div>
-          <div class="sub" id="n8nSub">—</div>
-          <div><span class="tag tag-quiet" id="n8nTag">—</span></div>
+          <div class="big"><span id="n8nBig">$153.60</span><span class="unit">/mo</span></div>
+          <div class="sub" id="n8nSub">Pro · €144.00 ≈ $153.60 · covers 50,000 executions</div>
+          <div><span class="tag tag-quiet" id="n8nTag">billed in EUR · monthly billing</span></div>
         </div>
       </section>
 
@@ -123,8 +124,8 @@
           <h2 class="card-title" id="chartTitle">Monthly cost at your volume</h2>
           <span class="card-note" id="chartNote">cheapest published plan per vendor</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <div class="callout info" id="crossoverCallout">—</div>
+        <div id="chart" class="chart"><div class="bar-row"><div class="bar-head"><span class="bar-name">Make <span class="prov">Core</span></span><span class="bar-val">$175.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">20,000 executions × 6 steps = 120,000 credits → Core covers 150,000 · next tier 300K at $321.00/mo</div></div><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">n8n Cloud <span class="prov">Pro</span> <span class="tag tag-best">Lowest</span></span><span class="bar-val">$153.60/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:87.8%"></div></div><div class="bar-sub">20,000 executions = 20,000 n8n executions (steps do not change the count) → Pro €144.00 ≈ $153.60 covers 50,000</div></div></div>
+        <div class="callout info" id="crossoverCallout"><strong>Crossover at 5 steps:</strong> at 20,000 executions/month, Make needs 100,000 credits (Core $175.00/mo), which reaches or passes n8n Cloud's Pro at €144.00 ≈ $153.60/mo. Below 5 steps Make is cheaper; at 5 steps or more n8n is cheaper or tied.</div>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
@@ -137,10 +138,10 @@
             <thead>
               <tr><th scope="col">Metric</th><th scope="col">Make</th><th scope="col">n8n Cloud</th></tr>
             </thead>
-            <tbody id="compareBody"></tbody>
+            <tbody id="compareBody"><tr><td data-label="Metric"><span class="nm">Billing unit</span></td><td data-label="Make"><span class="num-cell">1 credit per module action</span></td><td data-label="n8n Cloud"><span class="num-cell">1 execution per workflow run (any number of steps)</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly executions</span></td><td data-label="Make"><span class="num-cell">20,000</span></td><td data-label="n8n Cloud"><span class="num-cell">20,000</span></td></tr><tr><td data-label="Metric"><span class="nm">Units billed / month</span></td><td data-label="Make"><span class="num-cell">120,000 credits, covers 150,000</span></td><td data-label="n8n Cloud"><span class="num-cell">20,000 executions, covers 50,000</span></td></tr><tr><td data-label="Metric"><span class="nm">Plan chosen</span></td><td data-label="Make"><span class="num-cell">Core</span></td><td data-label="n8n Cloud"><span class="num-cell">Pro</span></td></tr><tr><td data-label="Metric"><span class="nm">Cost per month (monthly billing)</span></td><td data-label="Make"><span class="num-cell">$175.00</span></td><td data-label="n8n Cloud"><span class="num-cell">€144.00 ≈ $153.60</span></td></tr><tr><td data-label="Metric"><span class="nm">12-month total</span></td><td data-label="Make"><span class="num-cell">$2,100.00</span></td><td data-label="n8n Cloud"><span class="num-cell">$1,843.26</span></td></tr><tr><td data-label="Metric"><span class="nm">Effective cost per 1,000 executions</span></td><td data-label="Make"><span class="num-cell">$8.75</span></td><td data-label="n8n Cloud"><span class="num-cell">$7.68</span></td></tr><tr><td data-label="Metric"><span class="nm">Steps per workflow used</span></td><td data-label="Make"><span class="num-cell">6 steps</span></td><td data-label="n8n Cloud"><span class="num-cell">6 steps (billed once)</span></td></tr></tbody>
           </table>
         </div>
-        <p class="hint" id="tableHint">—</p>
+        <p class="hint" id="tableHint">Make credits = 20,000 executions × 6 steps = <strong>120,000</strong>. n8n executions = <strong>20,000</strong> (one per run). n8n prices are in EUR and converted at 1 EUR = 1.0667 USD.</p>
       </section>
 
       <section class="card" aria-labelledby="stepsTitle">
@@ -153,7 +154,7 @@
             <thead>
               <tr><th scope="col">Steps</th><th scope="col">Make credits</th><th scope="col">Make plan · $/mo</th><th scope="col">n8n plan · $/mo</th><th scope="col">Cheaper</th></tr>
             </thead>
-            <tbody id="stepsBody"></tbody>
+            <tbody id="stepsBody"><tr><td data-label="Steps"><span class="nm">1 steps</span></td><td data-label="Make credits"><span class="num-cell">20K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $28.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">Make</span></td></tr><tr><td data-label="Steps"><span class="nm">2 steps</span></td><td data-label="Make credits"><span class="num-cell">40K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $51.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">Make</span></td></tr><tr><td data-label="Steps"><span class="nm">3 steps</span></td><td data-label="Make credits"><span class="num-cell">60K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $97.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">Make</span></td></tr><tr><td data-label="Steps"><span class="nm">4 steps</span></td><td data-label="Make credits"><span class="num-cell">80K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $97.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">Make</span></td></tr><tr><td data-label="Steps"><span class="nm">5 steps</span></td><td data-label="Make credits"><span class="num-cell">100K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $175.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr class="is-best"><td data-label="Steps"><span class="nm">6 steps <span class="tag tag-best">You</span></span></td><td data-label="Make credits"><span class="num-cell">120K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $175.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">8 steps</span></td><td data-label="Make credits"><span class="num-cell">160K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $321.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">10 steps</span></td><td data-label="Make credits"><span class="num-cell">200K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $321.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">12 steps</span></td><td data-label="Make credits"><span class="num-cell">240K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $321.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">15 steps</span></td><td data-label="Make credits"><span class="num-cell">300K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Core · $321.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">20 steps</span></td><td data-label="Make credits"><span class="num-cell">400K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Pro · $724.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">25 steps</span></td><td data-label="Make credits"><span class="num-cell">500K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Pro · $724.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">30 steps</span></td><td data-label="Make credits"><span class="num-cell">600K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Pro · $1,018.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">40 steps</span></td><td data-label="Make credits"><span class="num-cell">800K</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Pro · $1,321.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr><tr><td data-label="Steps"><span class="nm">60 steps</span></td><td data-label="Make credits"><span class="num-cell">1.2M</span></td><td data-label="Make plan · $/mo"><span class="num-cell">Pro · $1,903.00</span></td><td data-label="n8n plan · $/mo"><span class="num-cell">Pro · $153.60</span></td><td data-label="Cheaper"><span class="num-cell">n8n</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Make cost rises with every step (more credits); n8n Cloud stays the same at a given execution volume because one run counts once whatever its length.</p>
@@ -164,13 +165,13 @@
           <h2 class="card-title" id="curveTitle">12-month cost curve</h2>
           <span class="card-note">cumulative spend at this volume</span>
         </div>
-        <div id="curve"></div>
+        <div id="curve"><svg class="line-chart" viewBox="0 0 640 230" role="img" aria-label="12-month cumulative cost for Make and n8n Cloud at the current monthly execution volume"><line class="grid-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="50" y="205.0" text-anchor="end">$0</text><line class="grid-line" x1="56" y1="155.0" x2="624" y2="155.0"></line><text x="50" y="158.0" text-anchor="end">$562</text><line class="grid-line" x1="56" y1="108.0" x2="624" y2="108.0"></line><text x="50" y="111.0" text-anchor="end">$1.1K</text><line class="grid-line" x1="56" y1="61.0" x2="624" y2="61.0"></line><text x="50" y="64.0" text-anchor="end">$1.7K</text><line class="grid-line" x1="56" y1="14.0" x2="624" y2="14.0"></line><text x="50" y="17.0" text-anchor="end">$2.2K</text><line class="axis-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="56.0" y="222" text-anchor="middle">M1</text><text x="159.3" y="222" text-anchor="middle">M3</text><text x="262.5" y="222" text-anchor="middle">M5</text><text x="365.8" y="222" text-anchor="middle">M7</text><text x="469.1" y="222" text-anchor="middle">M9</text><text x="572.4" y="222" text-anchor="middle">M11</text><text x="624.0" y="222" text-anchor="end">M12</text><polyline class="series-line" style="stroke:var(--key)" points="56.0,187.4 107.6,172.7 159.3,158.1 210.9,143.4 262.5,128.8 314.2,114.1 365.8,99.5 417.5,84.9 469.1,70.2 520.7,55.6 572.4,40.9 624.0,26.3"></polyline><circle class="series-dot" cx="624.0" cy="26.3" r="4.5" style="fill:var(--key)"></circle><polyline class="series-line" style="stroke:var(--warn-bar)" points="56.0,189.1 107.6,176.3 159.3,163.4 210.9,150.6 262.5,137.7 314.2,124.9 365.8,112.0 417.5,99.2 469.1,86.3 520.7,73.5 572.4,60.6 624.0,47.8"></polyline><circle class="series-dot" cx="624.0" cy="47.8" r="4.5" style="fill:var(--warn-bar)"></circle></svg><div class="legend line-chart-legend"><span><i style="background:var(--key)"></i>Make (Core)</span><span><i style="background:var(--warn-bar)"></i>n8n Cloud (Pro)</span></div></div>
         <details class="data-table">
           <summary>Show the 12-month numbers</summary>
           <div class="table-scroll">
             <table class="cmp">
               <thead><tr><th scope="col">Month</th><th scope="col">Make cumulative</th><th scope="col">n8n cumulative (USD equiv.)</th><th scope="col">Difference</th></tr></thead>
-              <tbody id="curveBody"></tbody>
+              <tbody id="curveBody"><tr><td data-label="Month"><span class="nm">Month 1</span></td><td data-label="Make cumulative"><span class="num-cell">$175.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$153.60</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $21.40</span></td></tr><tr><td data-label="Month"><span class="nm">Month 2</span></td><td data-label="Make cumulative"><span class="num-cell">$350.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$307.21</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $42.79</span></td></tr><tr><td data-label="Month"><span class="nm">Month 3</span></td><td data-label="Make cumulative"><span class="num-cell">$525.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$460.81</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $64.19</span></td></tr><tr><td data-label="Month"><span class="nm">Month 4</span></td><td data-label="Make cumulative"><span class="num-cell">$700.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$614.42</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $85.58</span></td></tr><tr><td data-label="Month"><span class="nm">Month 5</span></td><td data-label="Make cumulative"><span class="num-cell">$875.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$768.02</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $106.98</span></td></tr><tr><td data-label="Month"><span class="nm">Month 6</span></td><td data-label="Make cumulative"><span class="num-cell">$1,050.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$921.63</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $128.37</span></td></tr><tr><td data-label="Month"><span class="nm">Month 7</span></td><td data-label="Make cumulative"><span class="num-cell">$1,225.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,075.23</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $149.77</span></td></tr><tr><td data-label="Month"><span class="nm">Month 8</span></td><td data-label="Make cumulative"><span class="num-cell">$1,400.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,228.84</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $171.16</span></td></tr><tr><td data-label="Month"><span class="nm">Month 9</span></td><td data-label="Make cumulative"><span class="num-cell">$1,575.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,382.44</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $192.56</span></td></tr><tr><td data-label="Month"><span class="nm">Month 10</span></td><td data-label="Make cumulative"><span class="num-cell">$1,750.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,536.05</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $213.95</span></td></tr><tr><td data-label="Month"><span class="nm">Month 11</span></td><td data-label="Make cumulative"><span class="num-cell">$1,925.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,689.65</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $235.35</span></td></tr><tr><td data-label="Month"><span class="nm">Month 12</span></td><td data-label="Make cumulative"><span class="num-cell">$2,100.00</span></td><td data-label="n8n cumulative (USD equiv.)"><span class="num-cell">$1,843.26</span></td><td data-label="Difference"><span class="num-cell">n8n cheaper by $256.74</span></td></tr></tbody>
             </table>
           </div>
         </details>
@@ -269,6 +270,18 @@
         <h3>AI API &amp; SaaS Pricing Radar</h3>
         <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
         <span class="go">Open the Pricing Radar →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Running an agency? Price your funnel builder, CRM, booking, forms, SMS and community stack against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Selling digital products or courses? See what you keep after fees on systeme.io, Gumroad, Paddle, Polar, Dodo Payments and more — with a South Korea / payout-region filter.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

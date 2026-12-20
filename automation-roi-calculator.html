@@ -7,6 +7,7 @@
 <title>Automation ROI Calculator (Dec 2026): Payback Days &amp; 12-Month Net ROI — StackFee</title>
 <meta name="description" content="Free no-code automation ROI calculator: team hours saved per week × hourly rate minus platform cost and maintenance, with payback days, 12-month cumulative net benefit and ROI %. Uses verified Make plan prices (Dec 2026).">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/automation-roi-calculator">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. <a href="#privacy">Privacy policy</a></p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
   </header>
@@ -56,7 +57,7 @@
     <section class="card inputs" aria-labelledby="inputsTitle">
       <div class="card-head">
         <h2 class="card-title" id="inputsTitle">Your automation case</h2>
-        <span class="total-pill" id="hoursPill"><strong>10</strong> net h/mo</span>
+        <span class="total-pill" id="hoursPill"><strong>50.0</strong> net h/mo</span>
       </div>
 
       <p class="chips-label" id="presetLabel">Start from a scenario</p>
@@ -102,7 +103,7 @@
 
       <div class="field">
         <div class="field-head"><label for="planSel">Platform plan (Make)</label></div>
-        <select id="planSel" class="sel" aria-label="Platform plan"></select>
+        <select id="planSel" class="sel" aria-label="Platform plan"><option value="free">Free — $0.00/mo · $0.00 annual · per month</option><option value="core">Core — $16.00/mo · $12.00 annual · per month · 10,000 credits</option><option value="pro">Pro — $28.00/mo · $21.00 annual · per month · 10,000 credits</option><option value="teams">Teams — $51.00/mo · $38.00 annual · per month · 10,000 credits</option><option value="custom">Custom monthly cost…</option></select>
         <div class="seg" role="group" aria-label="Billing" style="margin-top:8px">
           <button type="button" class="seg-btn is-on" data-billing="monthly" aria-pressed="true">Monthly</button>
           <button type="button" class="seg-btn" data-billing="annual" aria-pressed="false">Annual (Make −25%)</button>
@@ -113,7 +114,7 @@
             <div class="num-wrap"><span class="aff">$</span><input id="customNum" type="number" inputmode="decimal" min="0" max="100000" step="1" value="100" aria-label="Custom monthly platform cost"><span class="suffix">/mo</span></div>
           </div>
         </div>
-        <p class="hint" id="planHint">Make Core: $16/mo monthly or $12/mo billed annually (10,000 credits, unlimited active scenarios).</p>
+        <p class="hint" id="planHint">Make list prices: Free $0.00 ($0.00 annual) · Core $16.00 ($12.00 annual) · Pro $28.00 ($21.00 annual) · Teams $51.00 ($38.00 annual). Yearly billing shows the monthly equivalent. Enterprise is custom-priced.</p>
       </div>
     </section>
 
@@ -122,21 +123,21 @@
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
           <div class="cap">Monthly net benefit</div>
-          <div class="big"><span id="netBig">—</span><span class="unit">/mo</span></div>
-          <div class="sub" id="netSub">—</div>
-          <div><span class="tag tag-best" id="netTag">—</span></div>
+          <div class="big"><span id="netBig">$2,234.00</span><span class="unit">/mo</span></div>
+          <div class="sub" id="netSub">Labor saved $2,250.00/mo − platform $16.00/mo</div>
+          <div><span class="tag tag-best" id="netTag">Positive monthly return</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Payback period</div>
-          <div class="big"><span id="payBig">—</span><span class="unit" id="payUnit"></span></div>
-          <div class="sub" id="paySub">—</div>
-          <div><span class="tag tag-quiet" id="payTag">—</span></div>
+          <div class="big"><span id="payBig">3</span><span class="unit" id="payUnit">days</span></div>
+          <div class="sub" id="paySub">$200.00 setup ÷ $73.39/day net ≈ 0.1 months (within month 1)</div>
+          <div><span class="tag tag-best" id="payTag">repays within month 1</span></div>
         </div>
         <div class="card summary">
           <div class="cap">12-month net ROI</div>
-          <div class="big"><span id="roiBig">—</span></div>
-          <div class="sub" id="roiSub">—</div>
-          <div><span class="tag tag-quiet" id="roiTag">—</span></div>
+          <div class="big"><span id="roiBig">6788%</span></div>
+          <div class="sub" id="roiSub">12-mo net $26,608.00 on $392.00 total cost (setup + 12 × platform)</div>
+          <div><span class="tag tag-best" id="roiTag">3×+ return in year 1</span></div>
         </div>
       </section>
 
@@ -145,8 +146,8 @@
           <h2 class="card-title" id="chartTitle">12-month cumulative net benefit</h2>
           <span class="card-note">after setup and platform cost</span>
         </div>
-        <div id="curve"></div>
-        <p class="hint" id="curveHint">Cumulative net = months × monthly net benefit − one-time setup cost. The point where the line crosses $0 is your payback.</p>
+        <div id="curve"><svg class="line-chart" viewBox="0 0 640 230" role="img" aria-label="Cumulative net benefit over 12 months after setup cost and platform subscription"><line class="grid-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="50" y="205.0" text-anchor="end">$0</text><line class="grid-line" x1="56" y1="155.0" x2="624" y2="155.0"></line><text x="50" y="158.0" text-anchor="end">$7.1K</text><line class="grid-line" x1="56" y1="108.0" x2="624" y2="108.0"></line><text x="50" y="111.0" text-anchor="end">$14K</text><line class="grid-line" x1="56" y1="61.0" x2="624" y2="61.0"></line><text x="50" y="64.0" text-anchor="end">$21K</text><line class="grid-line" x1="56" y1="14.0" x2="624" y2="14.0"></line><text x="50" y="17.0" text-anchor="end">$28K</text><line class="axis-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="56.0" y="222" text-anchor="middle">M1</text><text x="159.3" y="222" text-anchor="middle">M3</text><text x="262.5" y="222" text-anchor="middle">M5</text><text x="365.8" y="222" text-anchor="middle">M7</text><text x="469.1" y="222" text-anchor="middle">M9</text><text x="572.4" y="222" text-anchor="middle">M11</text><text x="624.0" y="222" text-anchor="end">M12</text><polyline class="series-line" style="stroke:var(--key)" points="56.0,188.6 107.6,173.8 159.3,159.1 210.9,144.3 262.5,129.6 314.2,114.8 365.8,100.1 417.5,85.3 469.1,70.6 520.7,55.8 572.4,41.1 624.0,26.3"></polyline><circle class="series-dot" cx="624.0" cy="26.3" r="4.5" style="fill:var(--key)"></circle></svg><div class="legend line-chart-legend"><span><i style="background:var(--key)"></i>Cumulative net benefit (after setup)</span></div></div>
+        <p class="hint" id="curveHint">Month 1 starts at $2,034.00 (one month of net benefit minus $200.00 setup); month 12 cumulative net is $26,608.00.</p>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
@@ -154,8 +155,8 @@
           <h2 class="card-title" id="tableTitle">Breakdown</h2>
           <span class="card-note" id="billingNote">Monthly billing</span>
         </div>
-        <div class="rows" id="rows"></div>
-        <p class="hint" id="tableHint">—</p>
+        <div class="rows" id="rows"><div class="row-item"><span class="k">Gross hours saved<span class="sub">hours saved/week × 52 ÷ 12</span></span><span class="v">52.0 h/mo</span></div><div class="row-item"><span class="k">Maintenance hours<span class="sub">monitoring and fixes</span></span><span class="v">− 2.0 h/mo</span></div><div class="row-item"><span class="k">Net hours saved<span class="sub">gross − maintenance</span></span><span class="v">50.0 h/mo</span></div><div class="row-item"><span class="k">Blended hourly cost<span class="sub">salary + benefits + overhead</span></span><span class="v">$45.00/h</span></div><div class="row-item"><span class="k">Monthly labor value saved<span class="sub">net hours × hourly cost</span></span><span class="v">$2,250.00</span></div><div class="row-item"><span class="k">Platform cost (Make Core)<span class="sub">monthly billing</span></span><span class="v">− $16.00/mo</span></div><div class="row-item is-total"><span class="k">Monthly net benefit<span class="sub">labor value − platform</span></span><span class="v">$2,234.00</span></div><div class="row-item"><span class="k">One-time setup cost<span class="sub">paid once before payback</span></span><span class="v">$200.00</span></div><div class="row-item is-total"><span class="k">12-month net benefit<span class="sub">12 × monthly net − setup</span></span><span class="v">$26,608.00</span></div><div class="row-item"><span class="k">12-month total cost<span class="sub">setup + 12 × platform</span></span><span class="v">$392.00</span></div><div class="row-item"><span class="k">12-month net ROI<span class="sub">12-mo net ÷ 12-mo total cost</span></span><span class="v">6787.8%</span></div></div>
+        <p class="hint" id="tableHint">All figures in USD. Platform plan: <strong>Make Core</strong> at $16.00/mo. 12-month ROI uses total cost of $392.00.</p>
       </section>
 
       <section class="card cta-card is-sponsor" aria-labelledby="ctaTitle">
@@ -248,6 +249,18 @@
         <h3>AI API &amp; SaaS Pricing Radar</h3>
         <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
         <span class="go">Open the Pricing Radar →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Running an agency? Price your funnel builder, CRM, booking, forms, SMS and community stack against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Selling digital products or courses? See what you keep after fees on systeme.io, Gumroad, Paddle, Polar, Dodo Payments and more — with a South Korea / payout-region filter.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

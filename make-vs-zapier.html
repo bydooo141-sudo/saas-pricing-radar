@@ -7,6 +7,7 @@
 <title>Make vs Zapier Cost Calculator (Dec 2026): Credits, Tasks &amp; 12-Month Total — StackFee</title>
 <meta name="description" content="Free Make vs Zapier calculator: enter your workflows, daily runs and modules per run to see monthly credits vs tasks, the cheapest plan for each, a 12-month cost curve and annual-billing savings using verified December 2026 list prices.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/make-vs-zapier">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> The Make link on this page is an affiliate link (<code>rel="sponsored noopener"</code>) — if you sign up for Make through it, we may earn a 35% commission for 12 months at no extra cost to you. Prices and rankings are not affected by commissions. The Zapier link is a plain link to Zapier's official pricing page. <a href="#privacy">Privacy policy</a></p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified price on the Pricing Radar →</a>
   </header>
@@ -106,22 +107,22 @@
 
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
-          <div class="cap" id="mainCap">Cheaper option</div>
-          <div class="big"><span id="mainBig">—</span><span class="unit" id="mainUnit"></span></div>
-          <div class="sub" id="mainSub">—</div>
-          <div><span class="tag tag-best" id="mainTag">—</span></div>
+          <div class="cap" id="mainCap">Cheaper option at this volume</div>
+          <div class="big"><span id="mainBig">Make</span><span class="unit" id="mainUnit">$51.00/mo</span></div>
+          <div class="sub" id="mainSub">Make saves $382.50/mo ($4,590.00/yr) — 88% less than Zapier.</div>
+          <div><span class="tag tag-best" id="mainTag">Saves $4,590.00/yr</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Make · monthly cost</div>
-          <div class="big"><span id="makeBig">—</span><span class="unit">/mo</span></div>
-          <div class="sub" id="makeSub">—</div>
-          <div><span class="tag tag-quiet" id="makeTag">—</span></div>
+          <div class="big"><span id="makeBig">$51.00</span><span class="unit">/mo</span></div>
+          <div class="sub" id="makeSub">Core · covers 40,000 credits · needed 22,500 credits (23K)</div>
+          <div><span class="tag tag-quiet" id="makeTag">monthly billing</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Zapier · monthly cost</div>
-          <div class="big"><span id="zapBig">—</span><span class="unit">/mo</span></div>
-          <div class="sub" id="zapSub">—</div>
-          <div><span class="tag tag-quiet" id="zapTag">—</span></div>
+          <div class="big"><span id="zapBig">$433.50</span><span class="unit">/mo</span></div>
+          <div class="sub" id="zapSub">Professional · covers 50,000 tasks · needed 18,000 tasks (18K)</div>
+          <div><span class="tag tag-quiet" id="zapTag">monthly billing</span></div>
         </div>
       </section>
 
@@ -130,8 +131,8 @@
           <h2 class="card-title" id="chartTitle">Monthly cost at your volume</h2>
           <span class="card-note" id="chartNote">cheapest published plan per vendor</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <p class="hint" id="chartHint">Bars compare each vendor's cheapest published plan that covers this month's volume under the billing option selected.</p>
+        <div id="chart" class="chart"><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">Make <span class="prov">Core</span> <span class="tag tag-best">Lowest</span></span><span class="bar-val">$51.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:11.8%"></div></div><div class="bar-sub">22,500 credits → covers up to 40,000 credits · next tier 80K credits at $97.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Zapier <span class="prov">Professional</span></span><span class="bar-val">$433.50/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">18,000 tasks → covers up to 50,000 tasks · next tier 100K tasks at $733.50/mo</div></div></div>
+        <p class="hint" id="chartHint">Monthly billing prices. Switch billing to Annual to see the yearly-billed monthly equivalents.</p>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
@@ -144,10 +145,10 @@
             <thead>
               <tr><th scope="col">Metric</th><th scope="col">Make</th><th scope="col">Zapier</th></tr>
             </thead>
-            <tbody id="compareBody"></tbody>
+            <tbody id="compareBody"><tr><td data-label="Metric"><span class="nm">Billing unit</span></td><td data-label="Make"><span class="num-cell">1 credit per module action (trigger included)</span></td><td data-label="Zapier"><span class="num-cell">1 task per successful action (trigger free)</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly runs</span></td><td data-label="Make"><span class="num-cell">4,500</span></td><td data-label="Zapier"><span class="num-cell">4,500</span></td></tr><tr><td data-label="Metric"><span class="nm">Units needed / month</span></td><td data-label="Make"><span class="num-cell">22,500 credits</span></td><td data-label="Zapier"><span class="num-cell">18,000 tasks</span></td></tr><tr><td data-label="Metric"><span class="nm">Plan chosen</span></td><td data-label="Make"><span class="num-cell">Core <span class="cell-sub">covers 40,000 credits</span></span></td><td data-label="Zapier"><span class="num-cell">Professional <span class="cell-sub">covers 50,000 tasks</span></span></td></tr><tr><td data-label="Metric"><span class="nm">Cost per month (monthly billing)</span></td><td data-label="Make"><span class="num-cell">$51.00</span></td><td data-label="Zapier"><span class="num-cell">$433.50</span></td></tr><tr><td data-label="Metric"><span class="nm">Monthly rate if billed monthly</span></td><td data-label="Make"><span class="num-cell">$51.00</span></td><td data-label="Zapier"><span class="num-cell">$433.50</span></td></tr><tr><td data-label="Metric"><span class="nm">12-month total at this billing</span></td><td data-label="Make"><span class="num-cell">$612.00</span></td><td data-label="Zapier"><span class="num-cell">$5,202.00</span></td></tr><tr><td data-label="Metric"><span class="nm">Annual-billing saving (vs monthly)</span></td><td data-label="Make"><span class="num-cell">$156.00/yr</span></td><td data-label="Zapier"><span class="num-cell">$0.00/yr</span></td></tr><tr><td data-label="Metric"><span class="nm">Effective cost per 1,000 runs</span></td><td data-label="Make"><span class="num-cell">$11.33</span></td><td data-label="Zapier"><span class="num-cell">$96.33</span></td></tr><tr><td data-label="Metric"><span class="nm">Effective cost per 1,000 units</span></td><td data-label="Make"><span class="num-cell">$2.27</span></td><td data-label="Zapier"><span class="num-cell">$24.08</span></td></tr></tbody>
           </table>
         </div>
-        <p class="hint" id="tableHint">—</p>
+        <p class="hint" id="tableHint">At <strong>4,500 runs/month</strong> × 5 steps: Make needs <strong>22,500 credits</strong> and Zapier needs <strong>18,000 tasks</strong>. Effective cost = chosen plan price ÷ units × 1,000. Monthly billing selected — switch to Annual to compare.</p>
       </section>
 
       <section class="card" aria-labelledby="curveTitle">
@@ -155,13 +156,13 @@
           <h2 class="card-title" id="curveTitle">12-month cost curve</h2>
           <span class="card-note">cumulative spend at this volume</span>
         </div>
-        <div id="curve"></div>
+        <div id="curve"><svg class="line-chart" viewBox="0 0 640 230" role="img" aria-label="12-month cumulative cost for Make and Zapier at the current monthly volume"><line class="grid-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="50" y="205.0" text-anchor="end">$0</text><line class="grid-line" x1="56" y1="155.0" x2="624" y2="155.0"></line><text x="50" y="158.0" text-anchor="end">$1.4K</text><line class="grid-line" x1="56" y1="108.0" x2="624" y2="108.0"></line><text x="50" y="111.0" text-anchor="end">$2.8K</text><line class="grid-line" x1="56" y1="61.0" x2="624" y2="61.0"></line><text x="50" y="64.0" text-anchor="end">$4.2K</text><line class="grid-line" x1="56" y1="14.0" x2="624" y2="14.0"></line><text x="50" y="17.0" text-anchor="end">$5.6K</text><line class="axis-line" x1="56" y1="202.0" x2="624" y2="202.0"></line><text x="56.0" y="222" text-anchor="middle">M1</text><text x="159.3" y="222" text-anchor="middle">M3</text><text x="262.5" y="222" text-anchor="middle">M5</text><text x="365.8" y="222" text-anchor="middle">M7</text><text x="469.1" y="222" text-anchor="middle">M9</text><text x="572.4" y="222" text-anchor="middle">M11</text><text x="624.0" y="222" text-anchor="end">M12</text><polyline class="series-line" style="stroke:var(--key)" points="56.0,200.3 107.6,198.6 159.3,196.8 210.9,195.1 262.5,193.4 314.2,191.7 365.8,189.9 417.5,188.2 469.1,186.5 520.7,184.8 572.4,183.1 624.0,181.3"></polyline><circle class="series-dot" cx="624.0" cy="181.3" r="4.5" style="fill:var(--key)"></circle><polyline class="series-line" style="stroke:var(--warn-bar)" points="56.0,187.4 107.6,172.7 159.3,158.1 210.9,143.4 262.5,128.8 314.2,114.1 365.8,99.5 417.5,84.9 469.1,70.2 520.7,55.6 572.4,40.9 624.0,26.3"></polyline><circle class="series-dot" cx="624.0" cy="26.3" r="4.5" style="fill:var(--warn-bar)"></circle></svg><div class="legend line-chart-legend"><span><i style="background:var(--key)"></i>Make (Core)</span><span><i style="background:var(--warn-bar)"></i>Zapier (Professional)</span></div></div>
         <details class="data-table">
           <summary>Show the 12-month numbers</summary>
           <div class="table-scroll">
             <table class="cmp">
               <thead><tr><th scope="col">Month</th><th scope="col">Make cumulative</th><th scope="col">Zapier cumulative</th><th scope="col">Difference</th></tr></thead>
-              <tbody id="curveBody"></tbody>
+              <tbody id="curveBody"><tr><td data-label="Month"><span class="nm">Month 1</span></td><td data-label="Make cumulative"><span class="num-cell">$51.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$433.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $382.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 2</span></td><td data-label="Make cumulative"><span class="num-cell">$102.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$867.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $765.00</span></td></tr><tr><td data-label="Month"><span class="nm">Month 3</span></td><td data-label="Make cumulative"><span class="num-cell">$153.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$1,300.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $1,147.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 4</span></td><td data-label="Make cumulative"><span class="num-cell">$204.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$1,734.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $1,530.00</span></td></tr><tr><td data-label="Month"><span class="nm">Month 5</span></td><td data-label="Make cumulative"><span class="num-cell">$255.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$2,167.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $1,912.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 6</span></td><td data-label="Make cumulative"><span class="num-cell">$306.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$2,601.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $2,295.00</span></td></tr><tr><td data-label="Month"><span class="nm">Month 7</span></td><td data-label="Make cumulative"><span class="num-cell">$357.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$3,034.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $2,677.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 8</span></td><td data-label="Make cumulative"><span class="num-cell">$408.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$3,468.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $3,060.00</span></td></tr><tr><td data-label="Month"><span class="nm">Month 9</span></td><td data-label="Make cumulative"><span class="num-cell">$459.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$3,901.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $3,442.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 10</span></td><td data-label="Make cumulative"><span class="num-cell">$510.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$4,335.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $3,825.00</span></td></tr><tr><td data-label="Month"><span class="nm">Month 11</span></td><td data-label="Make cumulative"><span class="num-cell">$561.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$4,768.50</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $4,207.50</span></td></tr><tr><td data-label="Month"><span class="nm">Month 12</span></td><td data-label="Make cumulative"><span class="num-cell">$612.00</span></td><td data-label="Zapier cumulative"><span class="num-cell">$5,202.00</span></td><td data-label="Difference"><span class="num-cell">Make cheaper by $4,590.00</span></td></tr></tbody>
             </table>
           </div>
         </details>
@@ -259,6 +260,18 @@
         <h3>AI API &amp; SaaS Pricing Radar</h3>
         <p>All 12 platforms' official prices, a token-cost estimator and a watchlist of upcoming price changes.</p>
         <span class="go">Open the Pricing Radar →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Running an agency? Price your funnel builder, CRM, booking, forms, SMS and community stack against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Selling digital products or courses? See what you keep after fees on systeme.io, Gumroad, Paddle, Polar, Dodo Payments and more — with a South Korea / payout-region filter.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

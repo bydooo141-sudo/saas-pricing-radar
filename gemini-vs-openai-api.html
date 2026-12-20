@@ -7,6 +7,7 @@
 <title>Gemini vs OpenAI Long-Context Cost Calculator (Dec 2026): 32K–1M Tokens — StackFee</title>
 <meta name="description" content="Free Google Gemini vs OpenAI long-context API calculator: prompt length from 32K to 1M tokens, requests per month and output tokens, with OpenAI's 272K Long-rate cliff, Gemini's flat 1M context pricing, the 50% batch toggle and Gemini 3.8 Flash promo/post-promo pricing.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/gemini-vs-openai-api">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The Google and OpenAI links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
   </header>
@@ -116,43 +117,43 @@
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
           <div class="cap">Cheapest overall monthly burn</div>
-          <div class="big"><span id="mainBig">—</span></div>
-          <div class="sub" id="mainSub">—</div>
-          <div><span class="tag tag-best" id="mainTag">—</span></div>
+          <div class="big"><span id="mainBig">$133.00/mo</span></div>
+          <div class="sub" id="mainSub">GPT-6 Luna (OpenAI) at 128K prompt + 1,000 output tokens × 10,000 requests · $0.0133/request</div>
+          <div><span class="tag tag-best" id="mainTag">Lowest · GPT-6 Luna</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cheapest Google Gemini model</div>
-          <div class="big"><span id="ggBig">—</span></div>
-          <div class="sub" id="ggSub">—</div>
+          <div class="big"><span id="ggBig">$409.00/mo</span></div>
+          <div class="sub" id="ggSub">Gemini 3.5 Flash-Lite — $0.30 in / $2.50 out per 1M · $0.0409/request</div>
           <div><span class="tag tag-quiet" id="ggTag">Gemini · 1M flat context</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cheapest OpenAI model</div>
-          <div class="big"><span id="oaBig">—</span></div>
-          <div class="sub" id="oaSub">—</div>
-          <div><span class="tag tag-quiet" id="oaTag">OpenAI</span></div>
+          <div class="big"><span id="oaBig">$133.00/mo</span></div>
+          <div class="sub" id="oaSub">GPT-6 Luna — $0.10 in / $0.50 out per 1M · $0.0133/request</div>
+          <div><span class="tag tag-quiet" id="oaTag">OpenAI · Short (≤272K)</span></div>
         </div>
       </section>
 
       <section class="card" aria-labelledby="chartTitle">
         <div class="card-head">
           <h2 class="card-title" id="chartTitle">Monthly burn — all 10 models</h2>
-          <span class="card-note" id="chartNote">sorted cheapest first</span>
+          <span class="card-note" id="chartNote">sorted cheapest first · standard (no batch) · 10,000 requests/mo</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <div class="callout info" id="thresholdCallout">—</div>
-        <p class="hint" id="chartHint">—</p>
+        <div id="chart" class="chart"><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">GPT-6 Luna <span class="prov">OpenAI</span> <span class="tag tag-best">Lowest</span></span><span class="bar-val">$133.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div><div class="bar-sub">$0.10 in / $0.50 out per 1M · $0.0133/request · Short (≤272K)</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini 3.5 Flash-Lite <span class="prov">Gemini</span> <span class="tag tag-quiet">Cheapest Gemini</span></span><span class="bar-val">$409.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:3.8%"></div></div><div class="bar-sub">$0.30 in / $2.50 out per 1M · $0.0409/request · 1M flat context</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini 3.8 Flash <span class="prov">Gemini</span></span><span class="bar-val">$997.50/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:9.4%"></div></div><div class="bar-sub">$0.75 in / $3.75 out per 1M · $0.0998/request · promo (through Dec 31, 2026)</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.1 Terra <span class="prov">OpenAI</span></span><span class="bar-val">$1,330.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:12.5%"></div></div><div class="bar-sub">$1.00 in / $5.00 out per 1M · $0.133/request · Short (≤272K)</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini Helium <span class="prov">Gemini</span></span><span class="bar-val">$1,995.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:18.8%"></div></div><div class="bar-sub">$1.50 in / $7.50 out per 1M · $0.1995/request · 1M flat context</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini Hydrogen <span class="prov">Gemini</span></span><span class="bar-val">$1,995.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:18.8%"></div></div><div class="bar-sub">$1.50 in / $7.50 out per 1M · $0.1995/request · 1M flat context</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.2 Sol <span class="prov">OpenAI</span></span><span class="bar-val">$2,660.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:25.0%"></div></div><div class="bar-sub">$2.00 in / $10.00 out per 1M · $0.266/request · Short (≤272K)</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini Neon <span class="prov">Gemini</span></span><span class="bar-val">$3,990.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:37.5%"></div></div><div class="bar-sub">$3.00 in / $15.00 out per 1M · $0.399/request · 1M flat context</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Gemini Carbon <span class="prov">Gemini</span></span><span class="bar-val">$5,320.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:50.0%"></div></div><div class="bar-sub">$4.00 in / $20.00 out per 1M · $0.532/request · 1M flat context</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.3 Astra <span class="prov">OpenAI</span></span><span class="bar-val">$10,640.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">$8.00 in / $40.00 out per 1M · $1.06/request · Short (≤272K)</div></div></div>
+        <div class="callout info" id="thresholdCallout"><strong>At 128K tokens: OpenAI Short rates.</strong> Cross 272,000 input tokens and OpenAI switches every token in the request to its Long rate (GPT-6.3 Astra $8 → $16 in, $40 → $60 out). Gemini models stay at flat 1M-context rates the whole way.</div>
+        <p class="hint" id="chartHint">Monthly burn = 10,000 requests × (128,000 prompt tokens × input rate + 1,000 output tokens × output rate) ÷ 1M.</p>
       </section>
 
       <section class="card" aria-labelledby="tableTitle">
         <div class="card-head">
           <h2 class="card-title" id="tableTitle">Model comparison at this prompt length</h2>
-          <span class="card-note" id="tableNote">—</span>
+          <span class="card-note" id="tableNote">128K prompt · 10,000 req/mo · 1,000 out/req</span>
         </div>
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Model</th><th scope="col">Effective in / out per 1M</th><th scope="col">Cost per request</th><th scope="col">Monthly burn</th><th scope="col">Rate applied</th></tr></thead>
-            <tbody id="modelsBody"></tbody>
+            <tbody id="modelsBody"><tr class="is-best"><td data-label="Model"><span class="nm">GPT-6 Luna <span class="role">OpenAI</span></span><div class="cell-sub">Budget</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$0.10 / $0.50</span><div class="cell-sub">list $0.10 / $0.50</div></td><td data-label="Cost per request"><span class="num-cell">$0.0133</span></td><td data-label="Monthly burn"><span class="num-cell">$133.00</span></td><td data-label="Rate applied"><span class="num-cell">Short (≤272K)</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini 3.5 Flash-Lite <span class="role">Gemini</span></span><div class="cell-sub">Low-cost</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$0.30 / $2.50</span><div class="cell-sub">list $0.30 / $2.50</div></td><td data-label="Cost per request"><span class="num-cell">$0.0409</span></td><td data-label="Monthly burn"><span class="num-cell">$409.00</span></td><td data-label="Rate applied"><span class="num-cell">1M flat context</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini 3.8 Flash <span class="role">Gemini</span></span><div class="cell-sub">Flash</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$0.75 / $3.75</span><div class="cell-sub">list $0.75 / $3.75</div></td><td data-label="Cost per request"><span class="num-cell">$0.0998</span></td><td data-label="Monthly burn"><span class="num-cell">$997.50</span></td><td data-label="Rate applied"><span class="num-cell">promo (through Dec 31, 2026)</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.1 Terra <span class="role">OpenAI</span></span><div class="cell-sub">Workhorse</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$1.00 / $5.00</span><div class="cell-sub">list $1.00 / $5.00</div></td><td data-label="Cost per request"><span class="num-cell">$0.133</span></td><td data-label="Monthly burn"><span class="num-cell">$1,330.00</span></td><td data-label="Rate applied"><span class="num-cell">Short (≤272K)</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini Helium <span class="role">Gemini</span></span><div class="cell-sub">High-volume</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$1.50 / $7.50</span><div class="cell-sub">list $1.50 / $7.50</div></td><td data-label="Cost per request"><span class="num-cell">$0.1995</span></td><td data-label="Monthly burn"><span class="num-cell">$1,995.00</span></td><td data-label="Rate applied"><span class="num-cell">1M flat context</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini Hydrogen <span class="role">Gemini</span></span><div class="cell-sub">Everyday coding &amp; agents</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$1.50 / $7.50</span><div class="cell-sub">list $1.50 / $7.50</div></td><td data-label="Cost per request"><span class="num-cell">$0.1995</span></td><td data-label="Monthly burn"><span class="num-cell">$1,995.00</span></td><td data-label="Rate applied"><span class="num-cell">1M flat context</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.2 Sol <span class="role">OpenAI</span></span><div class="cell-sub">Balanced</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$2.00 / $10.00</span><div class="cell-sub">list $2.00 / $10.00</div></td><td data-label="Cost per request"><span class="num-cell">$0.266</span></td><td data-label="Monthly burn"><span class="num-cell">$2,660.00</span></td><td data-label="Rate applied"><span class="num-cell">Short (≤272K)</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini Neon <span class="role">Gemini</span></span><div class="cell-sub">Frontier</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$3.00 / $15.00</span><div class="cell-sub">list $3.00 / $15.00</div></td><td data-label="Cost per request"><span class="num-cell">$0.399</span></td><td data-label="Monthly burn"><span class="num-cell">$3,990.00</span></td><td data-label="Rate applied"><span class="num-cell">1M flat context</span></td></tr><tr><td data-label="Model"><span class="nm">Gemini Carbon <span class="role">Gemini</span></span><div class="cell-sub">Most capable reasoning</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$4.00 / $20.00</span><div class="cell-sub">list $4.00 / $20.00</div></td><td data-label="Cost per request"><span class="num-cell">$0.532</span></td><td data-label="Monthly burn"><span class="num-cell">$5,320.00</span></td><td data-label="Rate applied"><span class="num-cell">1M flat context</span></td></tr><tr><td data-label="Model"><span class="nm">GPT-6.3 Astra <span class="role">OpenAI</span></span><div class="cell-sub">Flagship</div></td><td data-label="Effective in / out per 1M"><span class="num-cell">$8.00 / $40.00</span><div class="cell-sub">list $8.00 / $40.00</div></td><td data-label="Cost per request"><span class="num-cell">$1.06</span></td><td data-label="Monthly burn"><span class="num-cell">$10,640.00</span></td><td data-label="Rate applied"><span class="num-cell">Short (≤272K)</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">OpenAI models switch to Long rates for all tokens when the prompt exceeds 272,000 tokens. Gemini models have a 1M-token context at flat per-token rates. Batch −50% applies to every row when toggled.</p>
@@ -161,15 +162,15 @@
       <section class="card" aria-labelledby="buildTitle">
         <div class="card-head">
           <h2 class="card-title" id="buildTitle">Breakdown — cheapest Gemini vs cheapest OpenAI</h2>
-          <span class="card-note" id="buildNote">—</span>
+          <span class="card-note" id="buildNote">Gemini 3.5 Flash-Lite vs GPT-6 Luna</span>
         </div>
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Line</th><th scope="col">Google Gemini</th><th scope="col">OpenAI</th></tr></thead>
-            <tbody id="buildBody"></tbody>
+            <tbody id="buildBody"><tr><td data-label="Line"><span class="nm">Model</span></td><td data-label="Google Gemini"><span class="num-cell">Gemini 3.5 Flash-Lite</span></td><td data-label="OpenAI"><span class="num-cell">GPT-6 Luna</span></td></tr><tr><td data-label="Line"><span class="nm">Effective input / 1M</span></td><td data-label="Google Gemini"><span class="num-cell">$0.30</span></td><td data-label="OpenAI"><span class="num-cell">$0.10</span></td></tr><tr><td data-label="Line"><span class="nm">Effective output / 1M</span></td><td data-label="Google Gemini"><span class="num-cell">$2.50</span></td><td data-label="OpenAI"><span class="num-cell">$0.50</span></td></tr><tr><td data-label="Line"><span class="nm">Rate applied</span></td><td data-label="Google Gemini"><span class="num-cell">1M flat context</span></td><td data-label="OpenAI"><span class="num-cell">Short (≤272K)</span></td></tr><tr><td data-label="Line"><span class="nm">Prompt tokens / request</span></td><td data-label="Google Gemini"><span class="num-cell">128,000</span></td><td data-label="OpenAI"><span class="num-cell">128,000</span></td></tr><tr><td data-label="Line"><span class="nm">Output tokens / request</span></td><td data-label="Google Gemini"><span class="num-cell">1,000</span></td><td data-label="OpenAI"><span class="num-cell">1,000</span></td></tr><tr><td data-label="Line"><span class="nm">Input cost / request</span></td><td data-label="Google Gemini"><span class="num-cell">$0.0384</span></td><td data-label="OpenAI"><span class="num-cell">$0.0128</span></td></tr><tr><td data-label="Line"><span class="nm">Output cost / request</span></td><td data-label="Google Gemini"><span class="num-cell">$0.0025</span></td><td data-label="OpenAI"><span class="num-cell">$0.0005</span></td></tr><tr><td data-label="Line"><span class="nm">Cost per request</span></td><td data-label="Google Gemini"><span class="num-cell">$0.0409</span></td><td data-label="OpenAI"><span class="num-cell">$0.0133</span></td></tr><tr><td data-label="Line"><span class="nm">Requests / month</span></td><td data-label="Google Gemini"><span class="num-cell">10,000</span></td><td data-label="OpenAI"><span class="num-cell">10,000</span></td></tr><tr class="is-total"><td data-label="Line"><span class="nm">Monthly burn</span></td><td data-label="Google Gemini"><span class="num-cell">$409.00</span></td><td data-label="OpenAI"><span class="num-cell">$133.00</span></td></tr></tbody>
           </table>
         </div>
-        <p class="hint" id="buildHint">—</p>
+        <p class="hint" id="buildHint">OpenAI is cheaper by <strong>$276.00/mo</strong> ($3,312.00/yr) at this prompt length. Batch not applied. Gemini 3.8 Flash priced at promo rates (through Dec 31, 2026).</p>
       </section>
 
       <section class="method" aria-labelledby="methodTitle">
@@ -250,6 +251,18 @@
         <h3>AI SaaS Per-Seat Margin Calculator</h3>
         <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
         <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Monetizing an AI tool, course or template? Compare what you keep after fees on 10 platforms — including Korea-eligible merchant-of-record options Paddle, Polar, Dodo Payments and Creem.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Selling automation or AI setup to agencies? Price the marketing stack it replaces against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
       </a>
     </div>
   </section>

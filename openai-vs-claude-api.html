@@ -7,6 +7,7 @@
 <title>OpenAI vs Claude API Cost Calculator (Dec 2026): Prompt Cache &amp; Batch — StackFee</title>
 <meta name="description" content="Free OpenAI vs Anthropic Claude API cost calculator: monthly input/output tokens, prompt-cache hit rate and the 50% batch discount applied side by side across all 8 models, with a tier-by-tier head-to-head and cache savings. Verified Dec 2026 list prices.">
 <link rel="canonical" href="https://saas-pricing-radar.vercel.app/openai-vs-claude-api">
+<link rel="alternate" type="application/rss+xml" title="StackFee Pricing Radar — price changes" href="https://saas-pricing-radar.vercel.app/feed.xml">
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -47,7 +48,7 @@
     <p class="aff-top"><strong>Affiliate disclosure:</strong> This page has <strong>no affiliate links</strong>. The OpenAI and Anthropic links go to their official pricing pages (<code>rel="noopener"</code>). Other pages on StackFee (the Pricing Radar and the Make calculators) contain one Make affiliate link marked <code>rel="sponsored"</code>; see the <a href="#privacy">Privacy policy</a>.</p>
     <p class="meta-line">
       <span class="pill">Prices verified <strong id="verifiedDate">Dec 19, 2026</strong></span>
-      <span class="pill" id="dataSource">Loading data/pricing.json…</span>
+      <span class="pill" id="dataSource">Live rates from data/pricing.json · verified Dec 19, 2026</span>
     </p>
     <a class="back-link" href="/">See every verified model price on the Pricing Radar →</a>
   </header>
@@ -110,31 +111,31 @@
       <section class="summaries" aria-label="Results summary">
         <div class="card summary summary-main">
           <div class="cap">Cheapest overall at this usage</div>
-          <div class="big"><span id="mainBig">—</span></div>
-          <div class="sub" id="mainSub">—</div>
-          <div><span class="tag tag-best" id="mainTag">—</span></div>
+          <div class="big"><span id="mainBig">GPT-6 Luna</span></div>
+          <div class="sub" id="mainSub">OpenAI API — $14.60/mo at 100M in / 20M out with 60% cache hits.</div>
+          <div><span class="tag tag-best" id="mainTag">Lowest overall · OpenAI</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cheapest OpenAI model</div>
-          <div class="big"><span id="oaBig">—</span></div>
-          <div class="sub" id="oaSub">—</div>
-          <div><span class="tag tag-quiet" id="oaTag">OpenAI</span></div>
+          <div class="big"><span id="oaBig">$14.60</span></div>
+          <div class="sub" id="oaSub">GPT-6 Luna — effective $0.10 in / $0.50 out per 1M; cache saves $5.40/mo</div>
+          <div><span class="tag tag-quiet" id="oaTag">OpenAI · cheapest of 4</span></div>
         </div>
         <div class="card summary">
           <div class="cap">Cheapest Claude model</div>
-          <div class="big"><span id="anBig">—</span></div>
-          <div class="sub" id="anSub">—</div>
-          <div><span class="tag tag-quiet" id="anTag">Anthropic</span></div>
+          <div class="big"><span id="anBig">$15.60</span></div>
+          <div class="sub" id="anSub">Claude Haiku 5.5 — effective $0.10 in / $0.50 out per 1M; cache saves $4.40/mo</div>
+          <div><span class="tag tag-quiet" id="anTag">Anthropic · cheapest of 4</span></div>
         </div>
       </section>
 
       <section class="card" aria-labelledby="chartTitle">
         <div class="card-head">
           <h2 class="card-title" id="chartTitle">Monthly bill — all 8 models</h2>
-          <span class="card-note" id="chartNote">sorted cheapest first</span>
+          <span class="card-note" id="chartNote">sorted cheapest first · standard batch · cache 60%</span>
         </div>
-        <div id="chart" class="chart"></div>
-        <p class="hint" id="chartHint">—</p>
+        <div id="chart" class="chart"><div class="bar-row is-best"><div class="bar-head"><span class="bar-name">GPT-6 Luna <span class="prov">OpenAI</span> <span class="tag tag-best">Lowest</span></span><span class="bar-val">$14.60/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div><div class="bar-sub">In $0.10 / Out $0.50 per 1M · cached $0.01 · input $4.60 + output $10.00 · cache saves $5.40/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Claude Haiku 5.5 <span class="prov">Claude</span> <span class="tag tag-quiet">Cheapest Claude</span></span><span class="bar-val">$15.60/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:1.5%"></div></div><div class="bar-sub">In $0.10 / Out $0.50 per 1M · cached $0.01 · input $5.60 + output $10.00 · cache saves $4.40/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.1 Terra <span class="prov">OpenAI</span></span><span class="bar-val">$143.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:11.8%"></div></div><div class="bar-sub">In $1.00 / Out $5.00 per 1M · cached $0.05 · input $43.00 + output $100.00 · cache saves $57.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.2 Sol <span class="prov">OpenAI</span></span><span class="bar-val">$286.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:23.6%"></div></div><div class="bar-sub">In $2.00 / Out $10.00 per 1M · cached $0.10 · input $86.00 + output $200.00 · cache saves $114.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Claude Sonnet 5.5 <span class="prov">Claude</span></span><span class="bar-val">$306.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:25.2%"></div></div><div class="bar-sub">In $2.00 / Out $10.00 per 1M · cached $0.10 · input $106.00 + output $200.00 · cache saves $94.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Claude Opus 5.5 <span class="prov">Claude</span></span><span class="bar-val">$612.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:50.5%"></div></div><div class="bar-sub">In $4.00 / Out $20.00 per 1M · cached $0.20 · input $212.00 + output $400.00 · cache saves $188.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">GPT-6.3 Astra <span class="prov">OpenAI</span></span><span class="bar-val">$1,144.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:94.4%"></div></div><div class="bar-sub">In $8.00 / Out $40.00 per 1M · cached $0.40 · input $344.00 + output $800.00 · cache saves $456.00/mo</div></div><div class="bar-row"><div class="bar-head"><span class="bar-name">Claude Fable 5.2 <span class="prov">Claude</span></span><span class="bar-val">$1,212.00/mo</span></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><div class="bar-sub">In $8.00 / Out $40.00 per 1M · cached $0.20 · input $412.00 + output $800.00 · cache saves $388.00/mo</div></div></div>
+        <p class="hint" id="chartHint">Standard (non-batch) rates. Toggle Batch API to see the 50% discount.</p>
       </section>
 
       <section class="card" aria-labelledby="h2hTitle">
@@ -147,7 +148,7 @@
             <thead>
               <tr><th scope="col">Tier rank</th><th scope="col">OpenAI</th><th scope="col">Anthropic Claude</th><th scope="col">Lower cost</th><th scope="col">Difference /mo</th></tr>
             </thead>
-            <tbody id="h2hBody"></tbody>
+            <tbody id="h2hBody"><tr class="is-best"><td data-label="Tier rank"><span class="nm">#1</span><div class="cell-sub">Flagship</div></td><td data-label="OpenAI"><span class="num-cell">GPT-6.3 Astra · $1,144.00</span><div class="cell-sub">$8.00 in / $40.00 out</div></td><td data-label="Anthropic Claude"><span class="num-cell">Claude Fable 5.2 · $1,212.00</span><div class="cell-sub">$8.00 in / $40.00 out</div></td><td data-label="Lower cost"><span class="num-cell">OpenAI</span></td><td data-label="Difference /mo"><span class="num-cell">$68.00</span></td></tr><tr class="is-best"><td data-label="Tier rank"><span class="nm">#2</span><div class="cell-sub">Mid tier 2</div></td><td data-label="OpenAI"><span class="num-cell">GPT-6.2 Sol · $286.00</span><div class="cell-sub">$2.00 in / $10.00 out</div></td><td data-label="Anthropic Claude"><span class="num-cell">Claude Opus 5.5 · $612.00</span><div class="cell-sub">$4.00 in / $20.00 out</div></td><td data-label="Lower cost"><span class="num-cell">OpenAI</span></td><td data-label="Difference /mo"><span class="num-cell">$326.00</span></td></tr><tr class="is-best"><td data-label="Tier rank"><span class="nm">#3</span><div class="cell-sub">Mid tier 3</div></td><td data-label="OpenAI"><span class="num-cell">GPT-6.1 Terra · $143.00</span><div class="cell-sub">$1.00 in / $5.00 out</div></td><td data-label="Anthropic Claude"><span class="num-cell">Claude Sonnet 5.5 · $306.00</span><div class="cell-sub">$2.00 in / $10.00 out</div></td><td data-label="Lower cost"><span class="num-cell">OpenAI</span></td><td data-label="Difference /mo"><span class="num-cell">$163.00</span></td></tr><tr class="is-best"><td data-label="Tier rank"><span class="nm">#4</span><div class="cell-sub">Budget</div></td><td data-label="OpenAI"><span class="num-cell">GPT-6 Luna · $14.60</span><div class="cell-sub">$0.10 in / $0.50 out</div></td><td data-label="Anthropic Claude"><span class="num-cell">Claude Haiku 5.5 · $15.60</span><div class="cell-sub">$0.10 in / $0.50 out</div></td><td data-label="Lower cost"><span class="num-cell">OpenAI</span></td><td data-label="Difference /mo"><span class="num-cell">$1.00</span></td></tr></tbody>
           </table>
         </div>
         <p class="hint">Models are ranked by list price within each provider and matched by rank (1 = flagship, 4 = budget). Feature sets may differ — check each model's notes on the Pricing Radar.</p>
@@ -156,15 +157,15 @@
       <section class="card" aria-labelledby="buildTitle">
         <div class="card-head">
           <h2 class="card-title" id="buildTitle">Cost build-up — cheapest of each provider</h2>
-          <span class="card-note" id="buildNote">with caching &amp; batch as selected</span>
+          <span class="card-note" id="buildNote">cache 60% · no batch</span>
         </div>
         <div class="table-scroll">
           <table class="cmp">
             <thead><tr><th scope="col">Line</th><th scope="col">OpenAI</th><th scope="col">Anthropic Claude</th></tr></thead>
-            <tbody id="buildBody"></tbody>
+            <tbody id="buildBody"><tr><td data-label="Line"><span class="nm">Model</span></td><td data-label="OpenAI"><span class="num-cell">GPT-6 Luna</span></td><td data-label="Anthropic Claude"><span class="num-cell">Claude Haiku 5.5</span></td></tr><tr><td data-label="Line"><span class="nm">List input / 1M</span></td><td data-label="OpenAI"><span class="num-cell">$0.10</span></td><td data-label="Anthropic Claude"><span class="num-cell">$0.10</span></td></tr><tr><td data-label="Line"><span class="nm">List output / 1M</span></td><td data-label="OpenAI"><span class="num-cell">$0.50</span></td><td data-label="Anthropic Claude"><span class="num-cell">$0.50</span></td></tr><tr><td data-label="Line"><span class="nm">Cached input / 1M</span></td><td data-label="OpenAI"><span class="num-cell">$0.01</span></td><td data-label="Anthropic Claude"><span class="num-cell">$0.01</span></td></tr><tr><td data-label="Line"><span class="nm">Effective input / 1M (cache + write)</span></td><td data-label="OpenAI"><span class="num-cell">$0.046</span></td><td data-label="Anthropic Claude"><span class="num-cell">$0.056</span></td></tr><tr><td data-label="Line"><span class="nm">Input cost / month</span></td><td data-label="OpenAI"><span class="num-cell">$4.60</span></td><td data-label="Anthropic Claude"><span class="num-cell">$5.60</span></td></tr><tr><td data-label="Line"><span class="nm">Output cost / month</span></td><td data-label="OpenAI"><span class="num-cell">$10.00</span></td><td data-label="Anthropic Claude"><span class="num-cell">$10.00</span></td></tr><tr class="is-total"><td data-label="Line"><span class="nm">Monthly bill</span></td><td data-label="OpenAI"><span class="num-cell">$14.60</span></td><td data-label="Anthropic Claude"><span class="num-cell">$15.60</span></td></tr><tr><td data-label="Line"><span class="nm">Cache savings vs no caching</span></td><td data-label="OpenAI"><span class="num-cell">$5.40/mo</span></td><td data-label="Anthropic Claude"><span class="num-cell">$4.40/mo</span></td></tr></tbody>
           </table>
         </div>
-        <p class="hint" id="buildHint">—</p>
+        <p class="hint" id="buildHint">Cheapest of each provider at 100M input + 20M output tokens/month. Caching on: 60% of input is billed at the cached price; on Claude the remaining input is billed at 1.25× as a 5-minute cache write; on OpenAI there is no write premium. Negative cache savings means the write premium costs more than the hits save.</p>
       </section>
 
       <section class="method" aria-labelledby="methodTitle">
@@ -246,6 +247,18 @@
         <h3>AI SaaS Per-Seat Margin Calculator</h3>
         <p>Blended model routing, RAG overhead, Stripe fees and net margin per seat.</p>
         <span class="go">Open LLM SaaS Margin →</span>
+      </a>
+      <a class="tool-card" href="https://creator-fee-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #1</span>
+        <h3>Creator Fee Calculator</h3>
+        <p>Monetizing an AI tool, course or template? Compare what you keep after fees on 10 platforms — including Korea-eligible merchant-of-record options Paddle, Polar, Dodo Payments and Creem.</p>
+        <span class="go">creator-fee-calculator.vercel.app →</span>
+      </a>
+      <a class="tool-card" href="https://agency-stack-calculator.vercel.app/" rel="noopener">
+        <span class="tag tag-quiet">StackFee #2</span>
+        <h3>Agency Stack Calculator</h3>
+        <p>Selling automation or AI setup to agencies? Price the marketing stack it replaces against GoHighLevel Starter ($97/mo) and Unlimited ($297/mo).</p>
+        <span class="go">agency-stack-calculator.vercel.app →</span>
       </a>
     </div>
   </section>
