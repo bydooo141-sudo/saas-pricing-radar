@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-19T23:03:41Z",
+  "generated_utc": "2026-12-25T23:05:52Z",
   "dry_run": false,
   "verified_date_baseline": "2026-12-19",
   "platforms_total": 12,
@@ -22,14 +22,14 @@
       "url": "https://developers.openai.com/api/docs/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 642387,
+      "bytes": 647876,
       "markers_ok": 4,
       "markers_total": 4,
       "missing": [],
       "page_changed": false,
-      "fingerprint": "cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57",
+      "fingerprint": "42e888ef7f9680e0c0444448453108e00437f3f97d2a3ea4f7603f4a0ad47983",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "anthropic",
@@ -37,14 +37,14 @@
       "url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 900248,
+      "bytes": 952352,
       "markers_ok": 4,
       "markers_total": 4,
       "missing": [],
       "page_changed": false,
-      "fingerprint": "cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2",
+      "fingerprint": "1a3fb4b4886ed3a68eb77e3e174fa5d6d0333dc5cf70037977bae821b38c7e95",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "google-gemini",
@@ -52,14 +52,14 @@
       "url": "https://aistudio.google.com/docs/pricing?auto_signin=false",
       "status": "verified",
       "http": 200,
-      "bytes": 227556,
+      "bytes": 227741,
       "markers_ok": 6,
       "markers_total": 6,
       "missing": [],
       "page_changed": false,
-      "fingerprint": "ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4",
+      "fingerprint": "a634f9b641bb1e5c7686a5c35a7331edb0b60bdf1857c35fcd718fc64e000a17",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "xai",
@@ -67,14 +67,14 @@
       "url": "https://docs.grok.com/developers/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 294374,
+      "bytes": 295943,
       "markers_ok": 2,
       "markers_total": 2,
       "missing": [],
       "page_changed": false,
       "fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "deepseek",
@@ -82,14 +82,14 @@
       "url": "https://api-docs.deepseek.com/quick_start/pricing/",
       "status": "verified",
       "http": 200,
-      "bytes": 29528,
+      "bytes": 29552,
       "markers_ok": 1,
       "markers_total": 1,
       "missing": [],
-      "page_changed": false,
-      "fingerprint": "c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e",
+      "page_changed": true,
+      "fingerprint": "6f9636e1eb62076d418938019b100df0a9211de1953f3978955970612b6d67bd",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "mistral",
@@ -97,14 +97,14 @@
       "url": "https://docs.mistral.ai/models/mistral-large-4-0",
       "status": "verified",
       "http": 200,
-      "bytes": 326915,
+      "bytes": 329175,
       "markers_ok": 1,
       "markers_total": 1,
       "missing": [],
       "page_changed": false,
-      "fingerprint": "d2ab6c4a0929cf079a3e96a2950eebd5cb434e5cc304662683b54b33c10942d8",
+      "fingerprint": "808a6eb338a575daf96987ef4bfbb0c92eba85f920bc6242d803ecb95ae4d747",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "make",
@@ -112,14 +112,14 @@
       "url": "https://www.make.com/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 405436,
+      "bytes": 405444,
       "markers_ok": 3,
       "markers_total": 3,
       "missing": [],
       "page_changed": false,
-      "fingerprint": "90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204",
+      "fingerprint": "a4d7580096ef5d429ae1d5105492ed092b3b72e0ab3e27eae4f4b28c412c17e3",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "zapier",
@@ -127,14 +127,14 @@
       "url": "https://zapier.com/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 1887886,
+      "bytes": 1890888,
       "markers_ok": 2,
       "markers_total": 2,
       "missing": [],
       "page_changed": false,
       "fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "n8n",
@@ -142,14 +142,14 @@
       "url": "https://n8n.io/pricing/",
       "status": "verified",
       "http": 200,
-      "bytes": 708194,
+      "bytes": 708960,
       "markers_ok": 3,
       "markers_total": 3,
       "missing": [],
       "page_changed": true,
-      "fingerprint": "32bc0637441506399442ff5ad5226d07e797304fdef57168a1b655932b6b8797",
+      "fingerprint": "34f7904ec354339e415aa58417506dbb3612f1d7fd04be17247281e1c6d6078b",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "bubble",
@@ -164,7 +164,7 @@
       "page_changed": false,
       "fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "airtable",
@@ -172,14 +172,14 @@
       "url": "https://airtable.com/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 341237,
+      "bytes": 341616,
       "markers_ok": 2,
       "markers_total": 2,
       "missing": [],
       "page_changed": false,
       "fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     },
     {
       "id": "supabase",
@@ -187,14 +187,14 @@
       "url": "https://supabase.com/pricing",
       "status": "verified",
       "http": 200,
-      "bytes": 410988,
+      "bytes": 411183,
       "markers_ok": 2,
       "markers_total": 2,
       "missing": [],
-      "page_changed": false,
-      "fingerprint": "b70ed7757900f7c645b5ff93c4c1c25f9f11ceba284deb863eb95f8c6d32d65f",
+      "page_changed": true,
+      "fingerprint": "c5749676257548df897c048994735f0080b64d4195bc6090aa71ebe0f569a9eb",
       "error": null,
-      "checked_utc": "2026-12-19T23:03:41Z"
+      "checked_utc": "2026-12-25T23:05:52Z"
     }
   ]
 }

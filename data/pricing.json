@@ -8,8 +8,8 @@
     "tagline": "AI API & No-Code SaaS Pricing Change Radar"
   },
   "verified_date": "2026-12-19",
-  "last_updated_utc": "2026-12-20T21:35:56Z",
-  "last_checked_utc": "2026-12-19T23:03:41Z",
+  "last_updated_utc": "2026-12-20T23:01:35Z",
+  "last_checked_utc": "2026-12-25T23:05:52Z",
   "currency": "USD",
   "fx": {
     "eur_usd": 1.0667,
@@ -50,8 +50,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://developers.openai.com/api/docs/pricing",
       "source_label": "OpenAI API pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Standard tier, short context (requests up to 272,000 input tokens). Above 272K, Long rates apply to all tokens in the request (GPT-6.3 Astra $16 / $60; GPT-6.2 Sol $4 / $15; GPT-6.1 Terra $2 / $7.50; GPT-6 Luna $0.20 / $0.75). Batch API: 50% of Standard. Fast mode: 2× Standard. Regional processing (models released on/after Mar 5, 2026): +10%; Private Inference (alpha): +40%. Background requests on eligible models: −30% (2-hour window) or −40% (8-hour window).",
       "models": [
         {
@@ -124,12 +124,12 @@
             "pattern": "gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"
           }
         ],
-        "last_fingerprint": "cbe343eb2ee8f8e87a7d89b4b665f3198a16783a4aeb09697a08a4569f614e57",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "42e888ef7f9680e0c0444448453108e00437f3f97d2a3ea4f7603f4a0ad47983",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       },
@@ -148,8 +148,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://docs.claude.com/en/docs/about-claude/pricing",
       "source_label": "Claude platform pricing docs",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Prompt caching: 5-minute cache writes at 1.25× input, 1-hour writes at 2× input, cache reads at 0.025×–0.1× input (Fable 5.2 $0.20 = 0.025×; Opus 5.5 $0.20 = 0.05×; Sonnet 5.5 $0.10 = 0.05×; other models 0.1×). Batch API: 50% off input and output (Fable 5.2 $4 / $20 · Opus 5.5 $2 / $10 · Sonnet 5.5 $1 / $5 · Haiku 5.5 $0.05 / $0.25). Fast mode: Fable 5.2 $16 / $80 · Opus 5.5 $8 / $40. Claude 4.6+ (except Haiku 5.5) include the full 1M context at standard pricing; Haiku 5.5 charges higher prices for prompts over 100,000 tokens. Claude 4.7 and later models (and Claude Mythos) use a newer tokenizer that produces about 30% more tokens for the same text than Claude Sonnet 4.6 and earlier. Claude 4.6+ with inference_geo \"us\" is 1.1×; Bedrock / Google Cloud regional endpoints carry a 10% premium.",
       "models": [
         {
@@ -218,12 +218,12 @@
             "pattern": "Claude Haiku 5\\.5[^$]{0,200}\\$0\\.10 / MTok[^$]{0,80}\\$0\\.50 / MTok"
           }
         ],
-        "last_fingerprint": "cb30cb6ca4303070976c09027855342938bde880c4c0f30ef11aec5bc1a3f5f2",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "1a3fb4b4886ed3a68eb77e3e174fa5d6d0333dc5cf70037977bae821b38c7e95",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       },
@@ -243,8 +243,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_label": "Gemini Developer API pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Paid tier, per 1M tokens (USD); every token is billed including thinking tokens. Free tier is available for most models (free of charge; Google may use data to improve its products). Grounding with Google Search: 5,000 free requests/month shared across Gemini 3 and newer models, then $14 / 1,000 requests (1,500/day cap). Batch API: 50% cost reduction.",
       "models": [
         {
@@ -343,12 +343,12 @@
             "pattern": "Gemini 3\\.5 Flash-Lite \\{#gemini-3\\.5-flash-lite\\}.{0,700}?Input price Free of charge \\$0\\.30 \\(text / image / video / audio\\) Output price \\(including thinking tokens\\) Free of charge \\$2\\.50"
           }
         ],
-        "last_fingerprint": "ded78dede49defbc3badb3bf5ec05725da754438a88dfa7c8ba98937002b6ec4",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "a634f9b641bb1e5c7686a5c35a7331edb0b60bdf1857c35fcd718fc64e000a17",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       },
@@ -366,8 +366,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://docs.grok.com/developers/pricing",
       "source_label": "xAI API pricing docs",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Prompts that reach 200K tokens are billed at the long-context rate for all tokens in the request. Batch API: 20% off (grok-4.7, 4.6, 4.5, 4.3 and the 4.20 models). US regional endpoint: 1.1× global rates. Server-side tools are billed separately (Web Search $5 / 1,000 calls; X Search $5 / 1,000 posts).",
       "models": [
         {
@@ -405,11 +405,11 @@
           }
         ],
         "last_fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -423,8 +423,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
       "source_label": "DeepSeek API models & pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Time-of-day pricing: PEAK hours are 01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, excluding Chinese public holidays; all other hours (including weekends and holidays) are OFF-PEAK at half the peak price. Prices below are the PEAK (standard) rates. Context 1M tokens; max output 384K. Prices are per 1M tokens of the named model.",
       "models": [
         {
@@ -457,12 +457,12 @@
             "pattern": "1M INPUT TOKENS \\(CACHE MISS\\) OFF-PEAK \\$0\\.15 \\$0\\.66 PEAK \\$0\\.3 \\$1\\.32 1M OUTPUT TOKENS OFF-PEAK \\$0\\.6 \\$1\\.98 PEAK \\$1\\.2 \\$3\\.96"
           }
         ],
-        "last_fingerprint": "c5679ae13555504aaeed7c1105060c12b7f51aeb735afaa57ebec150c102bd7e",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "6f9636e1eb62076d418938019b100df0a9211de1953f3978955970612b6d67bd",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       },
@@ -481,8 +481,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://mistral.ai/pricing",
       "source_label": "Mistral pricing & docs",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "USD per 1M tokens (Mistral's docs show USD and EUR). Batch API: 50% off. Cached input tokens: up to 90% off (Mistral Large 4 cached input $0.07). Mistral 5 Flash and Mistral 5 Nano are in public preview without a published per-token list price yet. Mistral Large 4 has 1M context; Mistral Small 4 has 256K context.",
       "models": [
         {
@@ -514,12 +514,12 @@
             "pattern": "Input \\(/M Tokens\\) \\$ 0\\.7 Cached input \\(/M Tokens\\) \\$ 0\\.07 Output \\(/M Tokens\\) \\$ 2\\.1"
           }
         ],
-        "last_fingerprint": "d2ab6c4a0929cf079a3e96a2950eebd5cb434e5cc304662683b54b33c10942d8",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "808a6eb338a575daf96987ef4bfbb0c92eba85f920bc6242d803ecb95ae4d747",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -533,8 +533,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://www.make.com/pricing",
       "source_label": "Make pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Make's billing unit is the credit — one module action usually consumes 1 credit (since Aug 27). Prices scale with monthly credits: the plans below are the official US list prices at the default 10,000 credits/month. Annual billing saves 25% at 10,000 credits. Extra credits can be bought in bundles of 1,000 or 10,000 and expire at the end of the term; Core, Pro and Teams can auto-buy 10,000 credits when running low. Free plan: 2 active scenarios, 15-minute minimum interval between runs.",
       "plans": [
         {
@@ -856,8 +856,8 @@
           }
         ],
         "note": "Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.",
-        "last_fingerprint": "90034f514982bb715d1358d2e211c0ade09e84e6e24ff225d4ee017c2a3e8204",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "a4d7580096ef5d429ae1d5105492ed092b3b72e0ab3e27eae4f4b28c412c17e3",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -874,7 +874,7 @@
       "ladder_note": "Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.",
       "ladder_unit": "credits / month",
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -888,8 +888,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://zapier.com/pricing",
       "source_label": "Zapier pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Zapier counts tasks: each successful action in a Zap, AI step, MCP call or SDK call uses tasks from one shared pool (triggers do not count). Paid plans are a sliding ladder of task tiers; the prices below are the starting tier of each plan. Yearly billing saves about 33% — Zapier lists Professional from $19.99/mo (750 tasks) and Team from $69/mo (2,000 tasks) billed yearly. When the task limit is reached, workflows pause, or you can turn on pay-per-task billing at a higher per-task rate.",
       "plans": [
         {
@@ -1068,7 +1068,7 @@
         ],
         "note": "Markers read the yearly-billed prices that the page renders by default. Annual prices are only published by tier; entries without an annual value above were not verified.",
         "last_fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1078,7 +1078,7 @@
       "ladder_note": "Task tiers from Zapier's pricing slider (monthly billing, USD). Annual column is filled only where the yearly-billed price was verified on the page.",
       "ladder_unit": "tasks / month",
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1092,8 +1092,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://n8n.io/pricing/",
       "source_label": "n8n pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "n8n lists prices in EUR. Every plan includes unlimited users, workflows and integrations; pricing is by monthly workflow executions regardless of complexity — a run from start to finish counts once, however many steps it has. Annual billing saves 17%. Business is self-hosted only (cloud waitlist). Overage fees are capped on Starter and Pro. The Community Edition is free and self-hosted. Pro is sold in tiers: 10K executions €60/mo monthly (€50 annual) or 50K executions €144/mo monthly (€120 annual).",
       "plans": [
         {
@@ -1182,8 +1182,8 @@
           }
         ],
         "note": "Markers read the annual-billed prices rendered in the page's static HTML; the monthly toggle shows Starter €24 / Pro €60 / Business €800.",
-        "last_fingerprint": "32bc0637441506399442ff5ad5226d07e797304fdef57168a1b655932b6b8797",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "34f7904ec354339e415aa58417506dbb3612f1d7fd04be17247281e1c6d6078b",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1194,7 +1194,7 @@
       "ladder_unit": "executions / month",
       "currency": "EUR",
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1263,7 +1263,7 @@
         "render": "client",
         "markers": [],
         "last_fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1271,7 +1271,7 @@
         "note": "Bubble has an affiliate program (linked in its footer). No affiliate ID is connected yet — the link is Bubble's plain official pricing page."
       },
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "manual",
         "http": 200
       },
@@ -1299,8 +1299,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://airtable.com/pricing",
       "source_label": "Airtable pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Airtable is charged per seat: every user with edit permissions on at least one base. Read-only collaborators, form submissions and share links are free. Record, attachment and automation limits are hard caps — once reached you cannot add more records or runs until you upgrade (no overage purchase). AI credits: Free 500 per editor/month; Team 15,000 per paid user/month; Business 20,000 per paid user/month.",
       "plans": [
         {
@@ -1374,11 +1374,11 @@
           }
         ],
         "last_fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1392,8 +1392,8 @@
       "verified_date": "2026-12-19",
       "source_url": "https://supabase.com/pricing",
       "source_label": "Supabase pricing",
-      "change_status": "new",
-      "last_change_note": "Added in the 2026-12-19 baseline snapshot — verified against the official pricing page.",
+      "change_status": "unchanged",
+      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
       "notes": "Subscription plus usage: Pro includes $10/month in compute credits (enough for one Micro instance) and additional projects from $10/month. Free projects pause after 1 week of inactivity (2 active projects max). Pro has a spend cap on by default — turn it off to pay for overages. Compute sizes range from Micro $10 to 16XL $3,730 per month. No annual price is shown on the pricing page (billed monthly).",
       "plans": [
         {
@@ -1442,12 +1442,12 @@
             "pattern": "Team Add features such as SSO, control over backups, and industry certifications\\. From \\$ 599 / month"
           }
         ],
-        "last_fingerprint": "b70ed7757900f7c645b5ff93c4c1c25f9f11ceba284deb863eb95f8c6d32d65f",
-        "last_checked_utc": "2026-12-19T23:03:41Z"
+        "last_fingerprint": "c5749676257548df897c048994735f0080b64d4195bc6090aa71ebe0f569a9eb",
+        "last_checked_utc": "2026-12-25T23:05:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-19T23:03:41Z",
+        "at": "2026-12-25T23:05:52Z",
         "status": "verified",
         "http": 200
       },
