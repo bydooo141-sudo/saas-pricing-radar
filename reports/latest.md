@@ -1,4 +1,4 @@
-# Pricing Radar check — 2026-12-26T23:05:10Z
+# Pricing Radar check — 2026-12-27T23:03:50Z
 
 **12 platforms** · verified 11 · manual check 1 · needs review 0 · fetch failed 0
 
