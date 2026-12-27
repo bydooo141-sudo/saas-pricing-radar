@@ -149,16 +149,19 @@ def html_checks(path: Path, slug: str | None) -> dict:
     for href in c.hrefs:
         if href.startswith("#") or href.startswith("http") or href.startswith("mailto:"):
             continue
-        if href.startswith("/assets/"):
-            ok = (ROOT / href.lstrip("/")).exists()
-        elif href == "/":
+        href_path = href.split("#", 1)[0]
+        if href_path == "":
+            continue
+        if href_path.startswith("/assets/"):
+            ok = (ROOT / href_path.lstrip("/")).exists()
+        elif href_path == "/":
             ok = (ROOT / "index.html").exists()
-        elif href.startswith("/") and "." in href.rsplit("/", 1)[-1]:
-            ok = (ROOT / href.lstrip("/")).exists()
-        elif href.startswith("/"):
-            ok = (ROOT / (href.lstrip("/") + ".html")).exists()
+        elif href_path.startswith("/") and "." in href_path.rsplit("/", 1)[-1]:
+            ok = (ROOT / href_path.lstrip("/")).exists()
+        elif href_path.startswith("/"):
+            ok = (ROOT / (href_path.lstrip("/") + ".html")).exists()
         else:
-            ok = (ROOT / href).exists()
+            ok = (ROOT / href_path).exists()
         check(ok, f"{name}: broken internal link {href}")
     # required content
     check("Affiliate disclosure" in html, f"{name}: missing affiliate disclosure")
@@ -770,12 +773,135 @@ def feed_and_hub_checks() -> None:
     check(proc.returncode == 0, "prerender.py --check failed: " + ((proc.stdout or proc.stderr).strip()[-400:]))
 
 
+def tracking_and_checklist_checks() -> None:
+    """Affiliate link attribution (data-affiliate/data-source), cookie-free click tracking and the
+    2027 Q1 Price-Change Checklist page (linked from index #alerts, in sitemap, complete)."""
+    print("[track] affiliate link attributes, track.js and checklist-2027-q1")
+    track = ROOT / "assets" / "track.js"
+    check(track.exists(), "assets/track.js missing")
+    if track.exists():
+        tj = track.read_text(encoding="utf-8")
+        check("affiliate_click" in tj, "assets/track.js missing affiliate_click event")
+        check("/_vercel/insights/script.js" in tj, "assets/track.js missing Vercel Web Analytics script")
+        check("data-affiliate" in tj, "assets/track.js missing data-affiliate selector")
+
+    expected_aff = {
+        "make-vs-zapier.html": 1, "make-vs-n8n.html": 1, "automation-roi-calculator.html": 1, "index.html": 2,
+    }
+    pages = ["index.html"] + [f"{slug}.html" for slug in SLUGS] + ["checklist-2027-q1.html"]
+    for name in pages:
+        path = ROOT / name
+        check(path.exists(), f"{name}: missing")
+        if not path.exists():
+            continue
+        html = path.read_text(encoding="utf-8")
+        slug = name[:-5]
+        # every content page loads the shared tracking script once (defer) and has the updated privacy wording
+        check(html.count('src="assets/track.js"') == 1, f"{name}: expected one assets/track.js include")
+        check("Cookieless, privacy-friendly analytics." in html, f"{name}: missing Vercel Web Analytics privacy wording")
+        check("No analytics or advertising cookies." not in html, f"{name}: stale 'No analytics' privacy wording")
+        # affiliate anchors: parameter intact + data-affiliate + data-source
+        aff_count = 0
+        for tag in re.findall(r"<a\b[^>]*>", html):
+            hm = re.search(r'href="([^"]*)"', tag)
+            if not hm:
+                continue
+            href = hm.group(1)
+            is_aff = "www.make.com/en/register" in href or "pc=stackfee" in href
+            if not is_aff:
+                continue
+            aff_count += 1
+            check(href == "https://www.make.com/en/register?pc=stackfee",
+                  f"{name}: Make affiliate href/parameter changed: {href!r}")
+            check('data-affiliate="make.com"' in tag, f"{name}: affiliate link missing data-affiliate (href={href!r})")
+            check(f'data-source="saas-pricing-radar-{slug}"' in tag,
+                  f"{name}: affiliate link missing data-source=\"saas-pricing-radar-{slug}\"")
+            check('rel="sponsored noopener"' in tag, f"{name}: affiliate link lost rel=sponsored noopener")
+        check(aff_count == expected_aff.get(name, 0),
+              f"{name}: expected {expected_aff.get(name, 0)} tracked Make affiliate link(s), found {aff_count}")
+
+    # checklist page
+    cpath = ROOT / "checklist-2027-q1.html"
+    check(cpath.exists(), "checklist-2027-q1.html missing")
+    if cpath.exists():
+        ch = cpath.read_text(encoding="utf-8")
+        c = Checker()
+        c.feed(ch)
+        c.close()
+        check(not c.stack, f"checklist-2027-q1.html: unclosed tags {c.stack[:5]}")
+        dupes = sorted({i for i in c.ids if c.ids.count(i) > 1})
+        check(not dupes, f"checklist-2027-q1.html: duplicate ids {dupes}")
+        check("<h1>2027 Q1 AI &amp; Automation Price-Change Checklist</h1>" in ch, "checklist: missing h1 title")
+        check('rel="canonical" href="https://saas-pricing-radar.vercel.app/checklist-2027-q1"' in ch, "checklist: canonical mismatch")
+        check('rel="alternate" type="application/rss+xml"' in ch, "checklist: missing RSS alternate link")
+        check("<meta name=\"description\"" in ch, "checklist: missing meta description")
+        check('id="privacy"' in ch, "checklist: missing #privacy section")
+        ld_blocks = [s["body"] for s in c.scripts if s["attrs"].get("type") == "application/ld+json"]
+        check(len(ld_blocks) == 1, "checklist: expected 1 JSON-LD block")
+        for block in ld_blocks:
+            try:
+                ld = json.loads(block)
+                types = [n.get("@type") for n in ld.get("@graph", [])]
+                for t in ("WebPage", "BreadcrumbList", "ItemList"):
+                    check(t in types, f"checklist: JSON-LD graph missing {t}")
+            except Exception as exc:  # noqa: BLE001
+                fail(f"checklist: invalid JSON-LD: {exc}")
+        for rid in ("thinkific-free", "gemini-flash", "zapier-mcp", "gemini-4-cache", "openai-ultrafast", "lemon-squeezy"):
+            check(f'id="{rid}"' in ch, f"checklist: missing row #{rid}")
+        for link in ("https://creator-fee-calculator.vercel.app/course-calculator",
+                     "https://creator-fee-calculator.vercel.app/",
+                     "/gemini-vs-openai-api", "/make-vs-zapier", "/llm-saas-unit-economics", "/openai-vs-claude-api"):
+            check(f'href="{link}"' in ch, f"checklist: missing calculator link {link}")
+        check(ch.count('action="https://buttondown.com/api/emails/embed-subscribe/stackfee"') >= 1,
+              "checklist: missing Buttondown subscribe form")
+        check('name="email"' in ch and 'name="embed"' in ch, "checklist: Buttondown form missing email/embed field")
+        nav = re.search(r'<nav class="topnav" aria-label="StackFee Pricing Radar calculators">(.*?)</nav>', ch, re.S)
+        check(nav is not None, "checklist: topnav not found")
+        if nav:
+            for target in ["/"] + ["/" + sl for sl in SLUGS]:
+                check(f'href="{target}"' in nav.group(1), f"checklist: nav missing link to {target}")
+        for href in c.hrefs:
+            if href.startswith("#") or href.startswith("http") or href.startswith("mailto:") or href.startswith("/#"):
+                continue
+            if href.startswith("/"):
+                tail = href.split("#")[0].split("?")[0]
+                if tail == "/":
+                    ok = (ROOT / "index.html").exists()
+                elif "." in tail.rsplit("/", 1)[-1]:
+                    ok = (ROOT / tail.lstrip("/")).exists()
+                else:
+                    ok = (ROOT / (tail.lstrip("/") + ".html")).exists()
+            else:
+                ok = (ROOT / href.split("#")[0]).exists()
+            check(ok, f"checklist: broken internal link {href}")
+        # index #alerts must offer the checklist + new form copy
+        idx = (ROOT / "index.html").read_text(encoding="utf-8")
+        a = idx.index('id="alerts"')
+        b = idx.index("</section>", a)
+        alerts = idx[a:b]
+        check("Get the free 2027 Q1 AI &amp; Automation Price-Change Checklist + weekly alerts" in alerts,
+              "index #alerts missing checklist form copy")
+        check('href="/checklist-2027-q1"' in alerts, "index #alerts missing checklist link")
+        check('href="/checklist-2027-q1"' in idx.split("<footer>")[-1], "index footer missing checklist link")
+        sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        check("<loc>https://saas-pricing-radar.vercel.app/checklist-2027-q1</loc>" in sm, "sitemap missing checklist-2027-q1")
+        # deadline CTAs on the two calculator pages
+        g = (ROOT / "gemini-vs-openai-api.html").read_text(encoding="utf-8")
+        check("The Gemini 3.8 Flash promo ends Dec 31 — switch the toggle to 'from Jan 1, 2027' to see your bill after the price doubles." in g,
+              "gemini-vs-openai-api.html missing deadline CTA copy")
+        mz = (ROOT / "make-vs-zapier.html").read_text(encoding="utf-8")
+        check("Free Zapier MCP calls end Jan 5, 2027 — from then on every MCP tool call uses 1 task." in mz,
+              "make-vs-zapier.html missing deadline CTA copy")
+        check("Estimate your tasks →" in mz, "make-vs-zapier.html missing 'Estimate your tasks' CTA")
+
+
 def main() -> int:
     print("=== HTML checks ===")
     html_checks(ROOT / "index.html", None)
     for slug in SLUGS:
         html_checks(ROOT / f"{slug}.html", slug)
     feed_and_hub_checks()
+    tracking_and_checklist_checks()
 
     # sanity: index lists all 9 calculators + structured data parses
     idx = (ROOT / "index.html").read_text(encoding="utf-8")

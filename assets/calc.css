@@ -383,3 +383,22 @@ footer p { margin: 0 0 8px; max-width: 86ch; }
 footer strong { color: var(--text); font-weight: 600; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 10px; font-size: 12.5px; }
 footer nav a { text-underline-offset: 2px; }
+
+/* deadline CTA callouts — dated price changes (e.g. 2027 Q1 checklist links) */
+.deadline-cta {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-sm);
+  background: var(--warn-bg); color: var(--text); font-size: 13px; line-height: 1.5;
+  border-left: 3px solid var(--warn-bar);
+}
+.deadline-cta strong { font-weight: 700; }
+.deadline-cta a { font-weight: 600; text-underline-offset: 2px; }
+.deadline-card {
+  margin-top: 16px; display: grid; gap: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--track); border-left: 3px solid var(--warn-bar);
+}
+.deadline-card .card-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.deadline-card p { margin: 6px 0 0; font-size: 14px; color: var(--quiet); line-height: 1.55; max-width: 80ch; }
+@media (min-width: 760px) {
+  .deadline-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .deadline-card .cta-actions { justify-content: flex-end; }
+}
