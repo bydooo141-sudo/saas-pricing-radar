@@ -47,6 +47,12 @@ PLATFORMS = {
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
 FAILS: list[str] = []
+SCRIPT_BLOCK_RE = re.compile(r"<script\b[^>]*>.*?</script\s*>", re.IGNORECASE | re.DOTALL)
+
+
+def markup_only(html: str) -> str:
+    """HTML with <script> blocks removed — anchors built inside JS strings are not real page links."""
+    return SCRIPT_BLOCK_RE.sub("", html)
 
 
 def fail(msg: str) -> None:
@@ -788,6 +794,12 @@ def tracking_and_checklist_checks() -> None:
     expected_aff = {
         "make-vs-zapier.html": 1, "make-vs-n8n.html": 1, "automation-roi-calculator.html": 1, "index.html": 2,
     }
+    go_by_page = {
+        "index.html": "/go/make/home",
+        "make-vs-zapier.html": "/go/make/make-vs-zapier",
+        "make-vs-n8n.html": "/go/make/make-vs-n8n",
+        "automation-roi-calculator.html": "/go/make/automation-roi-calculator",
+    }
     pages = ["index.html"] + [f"{slug}.html" for slug in SLUGS] + ["checklist-2027-q1.html"]
     for name in pages:
         path = ROOT / name
@@ -800,19 +812,21 @@ def tracking_and_checklist_checks() -> None:
         check(html.count('src="assets/track.js"') == 1, f"{name}: expected one assets/track.js include")
         check("Cookieless, privacy-friendly analytics." in html, f"{name}: missing Vercel Web Analytics privacy wording")
         check("No analytics or advertising cookies." not in html, f"{name}: stale 'No analytics' privacy wording")
-        # affiliate anchors: parameter intact + data-affiliate + data-source
+        # affiliate anchors: routed through the first-party /go/ redirect page + data-affiliate + data-source
         aff_count = 0
-        for tag in re.findall(r"<a\b[^>]*>", html):
+        for tag in re.findall(r"<a\b[^>]*>", markup_only(html)):
             hm = re.search(r'href="([^"]*)"', tag)
             if not hm:
                 continue
             href = hm.group(1)
-            is_aff = "www.make.com/en/register" in href or "pc=stackfee" in href
+            is_aff = "data-affiliate=\"make.com\"" in tag
             if not is_aff:
                 continue
             aff_count += 1
-            check(href == "https://www.make.com/en/register?pc=stackfee",
-                  f"{name}: Make affiliate href/parameter changed: {href!r}")
+            check(href == go_by_page.get(name, f"/go/make/{slug}"),
+                  f"{name}: Make affiliate href should be the /go/ redirect path: {href!r}")
+            check("www.make.com/en/register" not in href and "pc=stackfee" not in href,
+                  f"{name}: Make affiliate link must not bypass /go/: {href!r}")
             check('data-affiliate="make.com"' in tag, f"{name}: affiliate link missing data-affiliate (href={href!r})")
             check(f'data-source="saas-pricing-radar-{slug}"' in tag,
                   f"{name}: affiliate link missing data-source=\"saas-pricing-radar-{slug}\"")
@@ -895,6 +909,81 @@ def tracking_and_checklist_checks() -> None:
         check("Estimate your tasks →" in mz, "make-vs-zapier.html missing 'Estimate your tasks' CTA")
 
 
+def go_redirect_checks() -> None:
+    """First-party /go/<affiliate>/<source> redirect pages: exact destination intact, analytics added,
+    noindex + robots/sitemap exclusion, and every affiliate anchor routed through /go/."""
+    print("[go] /go/ redirect pages, affiliate links, robots.txt, sitemap")
+    TARGET = "https://www.make.com/en/register?pc=stackfee"
+    expected = {
+        "/go/make/home": ("saas-pricing-radar-index", "index.html"),
+        "/go/make/make-vs-zapier": ("saas-pricing-radar-make-vs-zapier", "make-vs-zapier.html"),
+        "/go/make/make-vs-n8n": ("saas-pricing-radar-make-vs-n8n", "make-vs-n8n.html"),
+        "/go/make/automation-roi-calculator": ("saas-pricing-radar-automation-roi-calculator", "automation-roi-calculator.html"),
+    }
+    manifest_path = ROOT / "scripts" / "affiliate_redirects.json"
+    check(manifest_path.exists(), "scripts/affiliate_redirects.json missing")
+    manifest = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8")).get("redirects", {})
+    check(set(manifest) == set(expected), f"affiliate_redirects.json paths mismatch: {sorted(manifest)}")
+    for go_path, (source, _page) in expected.items():
+        ent = manifest.get(go_path, {})
+        check(ent.get("target") == TARGET, f"{go_path}: manifest target changed -> {ent.get('target')!r}")
+        check(ent.get("source") == source, f"{go_path}: manifest source mismatch -> {ent.get('source')!r}")
+        check(ent.get("affiliate") == "make.com", f"{go_path}: manifest affiliate mismatch")
+        f = ROOT / (go_path.lstrip("/") + ".html")
+        check(f.exists(), f"{go_path}: redirect page file missing ({f.relative_to(ROOT)})")
+        if not f.exists():
+            continue
+        g = f.read_text(encoding="utf-8")
+        c = Checker()
+        c.feed(g)
+        c.close()
+        check(not c.stack, f"{go_path}: unclosed tags {c.stack[:5]}")
+        dupes = sorted({i for i in c.ids if c.ids.count(i) > 1})
+        check(not dupes, f"{go_path}: duplicate ids {dupes}")
+        check('<meta name="robots" content="noindex, nofollow">' in g, f"{go_path}: missing noindex, nofollow meta")
+        check('/_vercel/insights/script.js' in g, f"{go_path}: missing Vercel Web Analytics script")
+        check(f'<meta http-equiv="refresh" content="1;url={TARGET}">' in g, f"{go_path}: meta refresh target missing/changed")
+        check(f'href="{TARGET}"' in g, f"{go_path}: manual continue link target missing/changed")
+        check(f'data-destination="{TARGET}"' in g, f"{go_path}: data-destination target missing/changed")
+        check(f'var target = "{TARGET}";' in g, f"{go_path}: JS redirect target missing/changed")
+        check("window.location.replace(target)" in g, f"{go_path}: missing location.replace redirect")
+        check("window.va('event'" in g and "'affiliate_redirect'" in g, f"{go_path}: missing affiliate_redirect event")
+        check('data-affiliate="make.com"' in g and f'data-source="{source}"' in g, f"{go_path}: missing attribution data")
+        check('rel="sponsored noopener noreferrer"' in g, f"{go_path}: manual link missing rel=sponsored noopener noreferrer")
+    # no direct affiliate destination left in an anchor; every affiliate anchor points to a known /go/ path
+    for name in ["index.html"] + [f"{s}.html" for s in SLUGS] + ["checklist-2027-q1.html"]:
+        html = (ROOT / name).read_text(encoding="utf-8")
+        for tag in re.findall(r"<a\b[^>]*>", markup_only(html)):
+            hm = re.search(r'href="([^"]*)"', tag)
+            if not hm:
+                continue
+            href = hm.group(1)
+            check("make.com/en/register" not in href and "pc=stackfee" not in href,
+                  f"{name}: direct affiliate URL still used in an anchor: {href!r}")
+            if 'data-affiliate="make.com"' in tag:
+                check(href in expected, f"{name}: affiliate anchor href {href!r} is not a known /go/ path")
+    robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+    check(re.search(r"^Disallow:\s*/go/\s*$", robots, re.MULTILINE) is not None, "robots.txt missing 'Disallow: /go/'")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    check("/go/" not in sm, "sitemap.xml must not contain /go/ URLs")
+    # index.html JS must build the dynamic Make links through /go/ too
+    idx = (ROOT / "index.html").read_text(encoding="utf-8")
+    check("var MAKE_AFFILIATE_GO = '/go/make/home';" in idx, "index.html JS missing MAKE_AFFILIATE_GO constant")
+    check("var srcHref = affOn ? MAKE_AFFILIATE_GO : p.source_url;" in idx, "index.html JS still links the radar card to p.affiliate.url")
+    check("escapeHtml(p.affiliate.url)" not in idx, "index.html JS still renders p.affiliate.url as an href")
+    # the /go/ generator itself must report everything in sync
+    proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_go_redirects.py"), "--check"],
+                          capture_output=True, text=True)
+    check(proc.returncode == 0, "build_go_redirects.py --check failed: " + ((proc.stdout or proc.stderr).strip()[-400:]))
+    # privacy wording must describe the /go/ redirect page view
+    for name in ["index.html"] + [f"{s}.html" for s in SLUGS]:
+        html = (ROOT / name).read_text(encoding="utf-8")
+        check("a short redirect page on this site under <code>/go/</code>" in html,
+              f"{name}: privacy policy missing /go/ redirect page wording")
+
+
 def main() -> int:
     print("=== HTML checks ===")
     html_checks(ROOT / "index.html", None)
@@ -902,6 +991,7 @@ def main() -> int:
         html_checks(ROOT / f"{slug}.html", slug)
     feed_and_hub_checks()
     tracking_and_checklist_checks()
+    go_redirect_checks()
 
     # sanity: index lists all 9 calculators + structured data parses
     idx = (ROOT / "index.html").read_text(encoding="utf-8")

@@ -1,0 +1,43 @@
+{
+  "site": "https://saas-pricing-radar.vercel.app",
+  "generator": "scripts/build_go_redirects.py",
+  "note": "Generated file. Do not edit by hand; run scripts/build_go_redirects.py.",
+  "redirects": {
+    "/go/make/automation-roi-calculator": {
+      "affiliate": "make.com",
+      "affiliate_slug": "make",
+      "label": "Make",
+      "source": "saas-pricing-radar-automation-roi-calculator",
+      "page": "automation-roi-calculator.html",
+      "file": "go/make/automation-roi-calculator.html",
+      "target": "https://www.make.com/en/register?pc=stackfee"
+    },
+    "/go/make/home": {
+      "affiliate": "make.com",
+      "affiliate_slug": "make",
+      "label": "Make",
+      "source": "saas-pricing-radar-index",
+      "page": "index.html",
+      "file": "go/make/home.html",
+      "target": "https://www.make.com/en/register?pc=stackfee"
+    },
+    "/go/make/make-vs-n8n": {
+      "affiliate": "make.com",
+      "affiliate_slug": "make",
+      "label": "Make",
+      "source": "saas-pricing-radar-make-vs-n8n",
+      "page": "make-vs-n8n.html",
+      "file": "go/make/make-vs-n8n.html",
+      "target": "https://www.make.com/en/register?pc=stackfee"
+    },
+    "/go/make/make-vs-zapier": {
+      "affiliate": "make.com",
+      "affiliate_slug": "make",
+      "label": "Make",
+      "source": "saas-pricing-radar-make-vs-zapier",
+      "page": "make-vs-zapier.html",
+      "file": "go/make/make-vs-zapier.html",
+      "target": "https://www.make.com/en/register?pc=stackfee"
+    }
+  }
+}

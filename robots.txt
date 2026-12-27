@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /go/
 
 Sitemap: https://saas-pricing-radar.vercel.app/sitemap.xml
