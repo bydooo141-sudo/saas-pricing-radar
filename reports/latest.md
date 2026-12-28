@@ -1,4 +1,4 @@
-# Pricing Radar check — 2026-12-27T23:03:50Z
+# Pricing Radar check — 2026-12-28T23:09:46Z
 
 **12 platforms** · verified 11 · manual check 1 · needs review 0 · fetch failed 0
 
@@ -14,11 +14,11 @@
 | Google Gemini API | verified | 6/6 | 200 | no | https://aistudio.google.com/docs/pricing?auto_signin=false |
 | xAI Grok API | verified | 2/2 | 200 | no | https://docs.grok.com/developers/pricing |
 | DeepSeek API | verified | 1/1 | 200 | no | https://api-docs.deepseek.com/quick_start/pricing/ |
-| Mistral AI API | verified | 1/1 | 200 | no | https://docs.mistral.ai/models/mistral-large-4-0 |
+| Mistral AI API | verified | 1/1 | 200 | yes | https://docs.mistral.ai/models/mistral-large-4-0 |
 | Make | verified | 3/3 | 200 | no | https://www.make.com/pricing |
 | Zapier | verified | 2/2 | 200 | no | https://zapier.com/pricing |
 | n8n Cloud | verified | 3/3 | 200 | yes | https://n8n.io/pricing/ |
 | Bubble | manual | — | 200 | no | https://bubble.io/pricing |
 | Airtable | verified | 2/2 | 200 | no | https://airtable.com/pricing |
-| Supabase | verified | 2/2 | 200 | no | https://supabase.com/pricing |
+| Supabase | verified | 2/2 | 200 | yes | https://supabase.com/pricing |
 
