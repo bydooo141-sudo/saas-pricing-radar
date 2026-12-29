@@ -1,4 +1,4 @@
-# Pricing Radar check — 2026-12-28T23:09:46Z
+# Pricing Radar check — 2026-12-29T23:04:48Z
 
 **12 platforms** · verified 11 · manual check 1 · needs review 0 · fetch failed 0
 
@@ -9,7 +9,7 @@
 
 | Platform | Status | Markers | HTTP | Page changed | URL |
 | --- | --- | --- | --- | --- | --- |
-| OpenAI API | verified | 4/4 | 200 | no | https://developers.openai.com/api/docs/pricing |
+| OpenAI API | verified | 4/4 | 200 | yes | https://developers.openai.com/api/docs/pricing |
 | Anthropic Claude API | verified | 4/4 | 200 | no | https://platform.claude.com/docs/en/about-claude/pricing |
 | Google Gemini API | verified | 6/6 | 200 | no | https://aistudio.google.com/docs/pricing?auto_signin=false |
 | xAI Grok API | verified | 2/2 | 200 | no | https://docs.grok.com/developers/pricing |
