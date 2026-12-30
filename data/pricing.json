@@ -9,7 +9,7 @@
   },
   "verified_date": "2026-12-19",
   "last_updated_utc": "2026-12-20T23:01:35Z",
-  "last_checked_utc": "2026-12-29T23:04:48Z",
+  "last_checked_utc": "2026-12-30T23:09:52Z",
   "currency": "USD",
   "fx": {
     "eur_usd": 1.0667,
@@ -125,11 +125,11 @@
           }
         ],
         "last_fingerprint": "2f1c1224f46860d4c5ae32265995a08c233336707b4faf669962a1fe4592adda",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       },
@@ -219,11 +219,11 @@
           }
         ],
         "last_fingerprint": "1a3fb4b4886ed3a68eb77e3e174fa5d6d0333dc5cf70037977bae821b38c7e95",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       },
@@ -343,12 +343,12 @@
             "pattern": "Gemini 3\\.5 Flash-Lite \\{#gemini-3\\.5-flash-lite\\}.{0,700}?Input price Free of charge \\$0\\.30 \\(text / image / video / audio\\) Output price \\(including thinking tokens\\) Free of charge \\$2\\.50"
           }
         ],
-        "last_fingerprint": "a634f9b641bb1e5c7686a5c35a7331edb0b60bdf1857c35fcd718fc64e000a17",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_fingerprint": "f4393415bc8ba9dafddc1fe6832d57ba35f1a1b1a0634685f723f54b12b91a80",
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       },
@@ -405,11 +405,11 @@
           }
         ],
         "last_fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -458,11 +458,11 @@
           }
         ],
         "last_fingerprint": "6f9636e1eb62076d418938019b100df0a9211de1953f3978955970612b6d67bd",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       },
@@ -515,11 +515,11 @@
           }
         ],
         "last_fingerprint": "60cb321d3cd892c3949ecf92c7bd1c4dd9f77986f8d4c6860e6d2d2ae451aaa0",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -857,7 +857,7 @@
         ],
         "note": "Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.",
         "last_fingerprint": "a4d7580096ef5d429ae1d5105492ed092b3b72e0ab3e27eae4f4b28c412c17e3",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -874,7 +874,7 @@
       "ladder_note": "Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.",
       "ladder_unit": "credits / month",
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1068,7 +1068,7 @@
         ],
         "note": "Markers read the yearly-billed prices that the page renders by default. Annual prices are only published by tier; entries without an annual value above were not verified.",
         "last_fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1078,7 +1078,7 @@
       "ladder_note": "Task tiers from Zapier's pricing slider (monthly billing, USD). Annual column is filled only where the yearly-billed price was verified on the page.",
       "ladder_unit": "tasks / month",
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1182,8 +1182,8 @@
           }
         ],
         "note": "Markers read the annual-billed prices rendered in the page's static HTML; the monthly toggle shows Starter €24 / Pro €60 / Business €800.",
-        "last_fingerprint": "f82271b9ed78c9b50aa46fd4b10fec34eeabc24ce7a587887ad10d628f4eecfe",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_fingerprint": "1efd09035876b2e694fcd4c4bbc5891b7a0757c2388b92055e353ca1dfeebe65",
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1194,7 +1194,7 @@
       "ladder_unit": "executions / month",
       "currency": "EUR",
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1263,7 +1263,7 @@
         "render": "client",
         "markers": [],
         "last_fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1271,7 +1271,7 @@
         "note": "Bubble has an affiliate program (linked in its footer). No affiliate ID is connected yet — the link is Bubble's plain official pricing page."
       },
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "manual",
         "http": 200
       },
@@ -1374,11 +1374,11 @@
           }
         ],
         "last_fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       }
@@ -1443,11 +1443,11 @@
           }
         ],
         "last_fingerprint": "129545bf5509345763f17c44acf67aca666aa3b389861138a9d302a7a5f6d9f8",
-        "last_checked_utc": "2026-12-29T23:04:48Z"
+        "last_checked_utc": "2026-12-30T23:09:52Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-29T23:04:48Z",
+        "at": "2026-12-30T23:09:52Z",
         "status": "verified",
         "http": 200
       },
