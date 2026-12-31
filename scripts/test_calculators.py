@@ -901,7 +901,7 @@ def tracking_and_checklist_checks() -> None:
         check("<loc>https://saas-pricing-radar.vercel.app/checklist-2027-q1</loc>" in sm, "sitemap missing checklist-2027-q1")
         # deadline CTAs on the two calculator pages
         g = (ROOT / "gemini-vs-openai-api.html").read_text(encoding="utf-8")
-        check("The Gemini 3.8 Flash promo ends Dec 31 — switch the toggle to 'from Jan 1, 2027' to see your bill after the price doubles." in g,
+        check("Gemini 3.8 Flash doubled to $1.50 / $7.50 per 1M tokens on Jan 1, 2027 — the calculator now prices it at the new rate." in g,
               "gemini-vs-openai-api.html missing deadline CTA copy")
         mz = (ROOT / "make-vs-zapier.html").read_text(encoding="utf-8")
         check("Free Zapier MCP calls end Jan 5, 2027 — from then on every MCP tool call uses 1 task." in mz,

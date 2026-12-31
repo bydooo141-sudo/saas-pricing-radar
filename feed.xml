@@ -5,8 +5,17 @@
     <link>https://saas-pricing-radar.vercel.app/</link>
     <description>Official list-price changes, baseline snapshots and daily check results for 12 AI API, no-code automation and backend platforms (OpenAI, Anthropic, Google Gemini, xAI, DeepSeek, Mistral, Make, Zapier, n8n, Bubble, Airtable, Supabase).</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 23:01:35 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 23:06:40 GMT</lastBuildDate>
     <atom:link href="https://saas-pricing-radar.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Gemini 3.8 Flash promo ends — price doubles to $1.50 / $7.50 per 1M tokens</title>
+      <link>https://ai.google.dev/gemini-api/docs/pricing</link>
+      <guid isPermaLink="false">https://saas-pricing-radar.vercel.app/feed.xml#2027-01-01-11</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <category>price_change</category>
+      <category>Google Gemini API</category>
+      <description>Google Gemini API: Gemini 3.8 Flash's promotional rate of $0.75 input / $3.75 output per 1M tokens ended December 31, 2026. From January 1, 2027 the standard rate is $1.50 / $7.50 per 1M tokens (+100%); context caching moves from $0.075 to $0.15 per 1M tokens and cache storage from $0.50 to $1.00 per 1M tokens per hour. Gemini 3.6 Flash also doubled from $0.75/$3.75 to $1.50/$7.50. Verified on Google's official Gemini API pricing page, which lists "$1.50 starting January 1, 2027".</description>
+    </item>
     <item>
       <title>Korea-eligible merchant-of-record comparison — Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip</title>
       <link>https://creator-fee-calculator.vercel.app/?utm_source=saas-pricing-radar&amp;utm_medium=referral&amp;utm_campaign=feed</link>

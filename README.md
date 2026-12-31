@@ -19,7 +19,7 @@ A static, JSON-driven site that tracks the official list prices of **12 AI API, 
 | `/automation-roi-calculator` | Automation ROI & Break-Even | Hours saved/week × hourly rate − maintenance − Make plan − setup → monthly net, payback days, 12-month cumulative net, ROI %, **Make affiliate CTA** |
 | `/openai-vs-claude-api` | OpenAI vs Claude API Calculator | Input/output tokens, cache hit rate, Claude 1.25× cache-write premium, 50% batch toggle, all 8 models + tier-rank head-to-head |
 | `/deepseek-vs-openai` | DeepSeek vs OpenAI Unit Cost & Margin | Active users, requests/day, tokens, cache hits, DeepSeek off-peak share → spend per 1,000 users, cache savings, gross margin at target price |
-| `/gemini-vs-openai-api` | Gemini vs OpenAI Long-Context Calculator | Prompt length 32K–1M: OpenAI 272K Long-rate cliff (all tokens) vs Gemini flat 1M pricing, batch 50%, Gemini 3.8 Flash promo/post-promo toggle |
+| `/gemini-vs-openai-api` | Gemini vs OpenAI Long-Context Calculator | Prompt length 32K–1M: OpenAI 272K Long-rate cliff (all tokens) vs Gemini flat 1M pricing, batch 50%, Gemini 3.8 Flash price-date toggle (post-promo default since Jan 1 2027) |
 | `/llm-saas-unit-economics` | AI SaaS Per-Seat Margin Calculator | Blended routing of 3 models (frontier/mid/budget %), turns/day, base + RAG tokens, cache hit, Stripe 2.9% + $0.30, infra → gross margin per seat, routing & price sensitivity |
 | `/bubble-workload-calculator` | Bubble Workload Units Calculator | Page loads, searches × records returned, writes, workflow actions, API calls, scheduled jobs vs Starter/Growth/Team WU + $0.30/1,000 WU overage; **editable estimated WU weights** |
 | `/supabase-vs-airtable` | Supabase vs Airtable TCO Calculator | Airtable per-editor seat plan fit (row caps) vs Supabase Pro $25 + MAU/disk/egress overages → monthly cost, 12-month TCO, cumulative curve |
@@ -34,7 +34,7 @@ Every calculator has: all-10-page navigation, scenario presets (Solo Indie Hacke
 | **Cost estimator** — *AI API token bill* | Monthly input tokens (M) + monthly output tokens (M) → instant ranking of all 20 models by monthly cost (bar chart + arithmetic breakdown). Presets: chatbot 50M/10M, RAG agent 300M/30M, support bot 20M/5M |
 | **Cost estimator** — *Automation operations bill* | Monthly operations/tasks (log slider + number + 10K/50K/100K/500K/1M chips) → cheapest published plan covering that volume for Make, Zapier and n8n Cloud |
 | **Live pricing radar** | Category filter (All · AI APIs · No-Code & Automation · Backend & DB) + search + Monthly/Annual billing switch. One card per platform: status chip (`New` / `Updated` / `Unchanged`), verified date, official source link, model or plan table, credit/task ladder (`<details>`), notes, daily-check result, affiliate status |
-| **Watchlist** | 4 dated upcoming changes (Gemini 3.8 Flash promo ends Dec 31 2026; Gemini 4 cache writes Jan 12 2027; Zapier MCP free usage ends Jan 5 2027; OpenAI Ultrafast promo ends Feb 28 2027) |
+| **Watchlist** | 3 dated upcoming changes (Gemini 4 cache writes Jan 12 2027; Zapier MCP free usage ends Jan 5 2027; OpenAI Ultrafast promo ends Feb 28 2027). Gemini 3.8 Flash promo ended Dec 31 2026 and is recorded in the change log |
 | **Price Change Archive (`#changelog`)** | Every baseline snapshot, verified price change and daily check result from `data/pricing.json` `change_log`, newest first — the same entries are published as an RSS 2.0 feed at `/feed.xml` (subscribe link + head autodiscovery on all 10 pages) |
 | **Email alerts (`#alerts`)** | Free Buttondown newsletter — **Get Weekly & Breaking Pricing Alerts**: accessible email form (`#bd-email`, labelled, required, `autocomplete=email`) posting to `https://buttondown.com/api/emails/embed-subscribe/stackfee` (double opt-in), sitting right above `#changelog`; `#privacy` discloses Buttondown as the email processor with its privacy-policy link |
 | **StackFee hub cross-links (`#stackfee-tools`)** | Contextual cards pointing to Site #1 Creator Fee Calculator (`creator-fee-calculator.vercel.app`) and Site #2 Agency Stack Calculator (`agency-stack-calculator.vercel.app`); the 9 calculator pages carry the same two cross-link cards in their related section |
@@ -60,7 +60,7 @@ Every calculator has: all-10-page navigation, scenario presets (Solo Indie Hacke
 | | Gemini Neon (`gemini-4-neon`) | $3.00 | $15.00 | $0.15 | no free tier |
 | | Gemini Helium (`gemini-helium`) | $1.50 | $7.50 | $0.075 | free tier |
 | | Gemini Hydrogen (`gemini-4-hydrogen`) | $1.50 | $7.50 | $0.075 | free tier |
-| | Gemini 3.8 Flash (`gemini-3.8-flash`) | $0.75 | $3.75 | $0.075 | promo through Dec 31 2026 → $1.50 / $7.50 on Jan 1 2027 |
+| | Gemini 3.8 Flash (`gemini-3.8-flash`) | $1.50 | $7.50 | $0.15 | standard rate from Jan 1 2027 (promo $0.75 / $3.75 ended Dec 31 2026) |
 | | Gemini 3.5 Flash-Lite | $0.30 | $2.50 | $0.03 | free tier |
 | xAI Grok API | Grok 4.7 | $2.00 | $6.00 | $0.50 | 500K context; ≥200K $4 / $12 |
 | | Grok 4.3 | $1.25 | $2.50 | $0.20 | 1M context; ≥200K $2.50 / $5 |
@@ -97,7 +97,7 @@ Every calculator has: all-10-page navigation, scenario presets (Solo Indie Hacke
 | `make-vs-zapier.html` · `make-vs-n8n.html` · `automation-roi-calculator.html` · `openai-vs-claude-api.html` · `deepseek-vs-openai.html` · `gemini-vs-openai-api.html` · `llm-saas-unit-economics.html` · `bubble-workload-calculator.html` · `supabase-vs-airtable.html` | The 9 calculator pages (clean URLs without `.html`). Each loads `data/pricing.json` live and carries an inline `#pricingFallback` copy of the platforms it needs (generated by `scripts/inject_fallbacks.py`) |
 | `assets/calc.css` | Shared stylesheet for the 9 calculators (same design tokens as `index.html`) |
 | `assets/calc.js` | Shared helpers: formatting, `SR.extract`, `SR.pickPlan` (cheapest ladder row), SVG line chart, input wiring, live-with-fallback `SR.loadPricing`, localStorage |
-| `data/pricing.json` | Single source of truth: 12 platforms, 20 models, 27 plans, 68 ladder rows, 4 watchlist items, 13 standing terms, change log, watch markers, FX, plus structured `calc` metadata used by the calculators |
+| `data/pricing.json` | Single source of truth: 12 platforms, 20 models, 27 plans, 68 ladder rows, 3 watchlist items, 14 standing terms, change log, watch markers, FX, plus structured `calc` metadata used by the calculators |
 | `scripts/update_saas_pricing_radar.py` | Daily checker (stdlib only). `--dry-run`, `--only id1,id2`, `--json`, `--report-dir reports`, `--timeout`, `--feed`, `--feed-only` (rebuild `feed.xml` without fetching). Every non-dry-run check also rewrites `feed.xml` |
 | `feed.xml` | RSS 2.0 feed of `change_log` entries (generated by the daily script; served at `/feed.xml` with `application/rss+xml`) |
 | `scripts/inject_fallbacks.py` | Re-injects each page's inline `#pricingFallback` from `data/pricing.json` (`--check` verifies sync) |
@@ -161,7 +161,7 @@ The daily script loads the JSON, changes only its own keys and writes it back, s
   - Automation ROI: 12 h/wk × $45, 2 h maintenance → 50 net h → $2,250 − Core $16 = $2,234/mo net, 3-day payback on $200 setup, 12-mo ROI 6,788%.
   - OpenAI vs Claude: 100M in / 20M out, 60% cache → GPT-6 Luna $14.60 vs Claude Haiku 5.5 $15.60 (Claude 1.25× write premium); batch halves to $7.30 / $7.80; 100% cache hit → Haiku $1.00 input.
   - DeepSeek vs OpenAI: 1,000 users × 8 req/day × (1,500 in / 400 out) → 243,200 req, 364.8M in / 97.28M out; DeepSeek Flash $155.78 (30% off-peak ×0.85) vs OpenAI Luna $71.99; per-1,000-users and margins verified.
-  - Gemini vs OpenAI: 128K prompt × 10,000 req → Gemini 3.5 Flash-Lite $409 vs GPT-6 Luna $133; at 273K GPT-6 Luna switches to Long $0.20/$0.75 → $553.50; Gemini 3.8 Flash promo $0.75→$1.50 on post-promo toggle.
+  - Gemini vs OpenAI: 128K prompt × 10,000 req → Gemini 3.5 Flash-Lite $409 vs GPT-6 Luna $133; at 273K GPT-6 Luna switches to Long $0.20/$0.75 → $553.50; Gemini 3.8 Flash at the standard $1.50/$7.50 from Jan 1 2027 (toggle shows the old promo $0.75/$3.75).
   - LLM SaaS unit economics: $29/seat, 100 seats, 15 turns/day, 3,500 in (1,500 + 2,000 RAG) / 500 out, 50% cache, 20/50/30 routing → model cost $5.203/seat, Stripe $1.141, infra $1.50, margin 72.95%, $2,115.59/mo gross profit.
   - Bubble WU: default 120,500 WU → Starter $39; 10-Person Agency 426,000 WU → Starter $114.30, Growth $186.80, Team $399 → Starter cheapest; weights editable and default back to `pricing.json`.
   - Supabase vs Airtable: 10 editors / 40,000 rows → Airtable Team $240 vs Supabase Pro $25 → 12-mo $2,880 vs $300; 30 seats / 120K rows / 250K MAU / 30 GB / 600 GB egress → Airtable Business $1,620 vs Supabase $546.75; 600K rows → Airtable custom.

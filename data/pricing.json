@@ -8,8 +8,8 @@
     "tagline": "AI API & No-Code SaaS Pricing Change Radar"
   },
   "verified_date": "2026-12-19",
-  "last_updated_utc": "2026-12-20T23:01:35Z",
-  "last_checked_utc": "2026-12-30T23:09:52Z",
+  "last_updated_utc": "2026-12-31T23:06:40Z",
+  "last_checked_utc": "2026-12-31T23:03:18Z",
   "currency": "USD",
   "fx": {
     "eur_usd": 1.0667,
@@ -124,12 +124,12 @@
             "pattern": "gpt-6-luna Short \\$0\\.10 Long \\$0\\.20 Short \\$0\\.50 Long \\$0\\.75"
           }
         ],
-        "last_fingerprint": "2f1c1224f46860d4c5ae32265995a08c233336707b4faf669962a1fe4592adda",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_fingerprint": "fa3922ff16180a59c62b6cdd7b754fd2363fc433d9af0cb54da77dc256872ed3",
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       },
@@ -219,11 +219,11 @@
           }
         ],
         "last_fingerprint": "1a3fb4b4886ed3a68eb77e3e174fa5d6d0333dc5cf70037977bae821b38c7e95",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       },
@@ -240,11 +240,11 @@
       "category": "ai-api",
       "kind": "tokens",
       "pricing_unit": "USD per 1M tokens",
-      "verified_date": "2026-12-19",
+      "verified_date": "2027-01-01",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing",
       "source_label": "Gemini Developer API pricing",
-      "change_status": "unchanged",
-      "last_change_note": "Automated check verified the listing unchanged on 2026-12-20.",
+      "change_status": "updated",
+      "last_change_note": "Price change verified on 2027-01-01: Gemini 3.8 Flash promotional rate ended Dec 31, 2026 — input $0.75 → $1.50, output $3.75 → $7.50 per 1M tokens (+100%), cached input $0.075 → $0.15, cache storage $0.50 → $1.00 per 1M tokens/hour. Official page wording at check: \"$0.75 through December 31, 2026. $1.50 starting January 1, 2027.\"",
       "notes": "Paid tier, per 1M tokens (USD); every token is billed including thinking tokens. Free tier is available for most models (free of charge; Google may use data to improve its products). Grounding with Google Search: 5,000 free requests/month shared across Gemini 3 and newer models, then $14 / 1,000 requests (1,500/day cap). Batch API: 50% cost reduction.",
       "models": [
         {
@@ -291,11 +291,11 @@
           "id": "gemini-3.8-flash",
           "name": "Gemini 3.8 Flash",
           "role": "Flash",
-          "input": 0.75,
-          "output": 3.75,
-          "cached_input": 0.075,
+          "input": 1.5,
+          "output": 7.5,
+          "cached_input": 0.15,
           "context": "1M",
-          "notes": "Promotional rate through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027. Free tier available.",
+          "notes": "Standard rate $1.50 / $7.50 per 1M tokens from Jan 1, 2027 — promotional $0.75 / $3.75 ended Dec 31, 2026. Cache storage $1.00 per 1M tokens/hour (was $0.50). Free tier available.",
           "promo_input": 0.75,
           "promo_output": 3.75,
           "promo_until": "2026-12-31",
@@ -335,8 +335,8 @@
             "pattern": "Gemini Hydrogen \\{#gemini-4-hydrogen\\}.{0,900}?Input price Free of charge \\$1\\.50 Output price \\(including thinking tokens\\) Free of charge \\$7\\.50"
           },
           {
-            "label": "Gemini 3.8 Flash promo: $0.75 → $1.50 on Jan 1, 2027",
-            "pattern": "Gemini 3\\.8 Flash \\{#gemini-3\\.8-flash\\}.{0,700}?Input price Free of charge \\$0\\.75 through December 31, 2026\\. \\$1\\.50 starting January 1, 2027\\."
+            "label": "Gemini 3.8 Flash: $1.50 in / $7.50 out (from Jan 1, 2027)",
+            "pattern": "Gemini 3\\.8 Flash \\{#gemini-3\\.8-flash\\}.{0,700}?Input price Free of charge (?:\\$0\\.75 through December 31, 2026\\. )?\\$1\\.50(?: starting January 1, 2027\\.)? Output price \\(including thinking tokens\\) Free of charge (?:\\$3\\.75 through December 31, 2026\\. )?\\$7\\.50(?: starting January 1, 2027\\.)?"
           },
           {
             "label": "Gemini 3.5 Flash-Lite: $0.30 in / $2.50 out",
@@ -344,11 +344,11 @@
           }
         ],
         "last_fingerprint": "f4393415bc8ba9dafddc1fe6832d57ba35f1a1b1a0634685f723f54b12b91a80",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       },
@@ -404,12 +404,12 @@
             "pattern": "grok-4\\.3 1M Input \\$1\\.25 Cached \\$0\\.20 Output \\$2\\.50"
           }
         ],
-        "last_fingerprint": "67db5a57e21244b8c6dc3cfcfb11c833f8a9f4082d7a37fd6faec344fcdd7b09",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_fingerprint": "53f611c5cfd1984427ce33d948dd734f4b9178c8ac48a38502e05a90cff267d0",
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -458,11 +458,11 @@
           }
         ],
         "last_fingerprint": "6f9636e1eb62076d418938019b100df0a9211de1953f3978955970612b6d67bd",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       },
@@ -515,11 +515,11 @@
           }
         ],
         "last_fingerprint": "60cb321d3cd892c3949ecf92c7bd1c4dd9f77986f8d4c6860e6d2d2ae451aaa0",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -857,7 +857,7 @@
         ],
         "note": "Markers read the annual-billed US list price shown by default on the page; monthly (billed monthly) values are 16 / 28 / 51.",
         "last_fingerprint": "a4d7580096ef5d429ae1d5105492ed092b3b72e0ab3e27eae4f4b28c412c17e3",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": {
         "has_program": true,
@@ -874,7 +874,7 @@
       "ladder_note": "Published credit tiers (US list price from Make's pricing slider, 1,000 to 8,000,000 credits). Each row is a plan sold at that credit tier; the estimator picks the cheapest plan that covers your volume.",
       "ladder_unit": "credits / month",
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -1068,7 +1068,7 @@
         ],
         "note": "Markers read the yearly-billed prices that the page renders by default. Annual prices are only published by tier; entries without an annual value above were not verified.",
         "last_fingerprint": "07eefd92109115a5101e5f6fd3decf02d13d7081cbf173585353c4dde2b2531f",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1078,7 +1078,7 @@
       "ladder_note": "Task tiers from Zapier's pricing slider (monthly billing, USD). Annual column is filled only where the yearly-billed price was verified on the page.",
       "ladder_unit": "tasks / month",
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -1182,8 +1182,8 @@
           }
         ],
         "note": "Markers read the annual-billed prices rendered in the page's static HTML; the monthly toggle shows Starter €24 / Pro €60 / Business €800.",
-        "last_fingerprint": "1efd09035876b2e694fcd4c4bbc5891b7a0757c2388b92055e353ca1dfeebe65",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_fingerprint": "5dbad3e05b999027070cc2a16cbba042cdc41f6087d0f644509521e8b1515b74",
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1194,7 +1194,7 @@
       "ladder_unit": "executions / month",
       "currency": "EUR",
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -1263,7 +1263,7 @@
         "render": "client",
         "markers": [],
         "last_fingerprint": "0b4edad9b118f0026703c5d299da1b35c4bc85f096a3d09d0b5c00d53ef288b0",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": {
         "has_program": true,
@@ -1271,7 +1271,7 @@
         "note": "Bubble has an affiliate program (linked in its footer). No affiliate ID is connected yet — the link is Bubble's plain official pricing page."
       },
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "manual",
         "http": 200
       },
@@ -1374,11 +1374,11 @@
           }
         ],
         "last_fingerprint": "820196cc0e36550225d9ad0fc5370e35a6f69ee54d5f0fb4aada05bd4a86c063",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       }
@@ -1442,12 +1442,12 @@
             "pattern": "Team Add features such as SSO, control over backups, and industry certifications\\. From \\$ 599 / month"
           }
         ],
-        "last_fingerprint": "129545bf5509345763f17c44acf67aca666aa3b389861138a9d302a7a5f6d9f8",
-        "last_checked_utc": "2026-12-30T23:09:52Z"
+        "last_fingerprint": "3214d5b89702c1cb2495c7b12a1ef2f5b6e10fcb72c49a5e316f826e941ae265",
+        "last_checked_utc": "2026-12-31T23:03:18Z"
       },
       "affiliate": null,
       "last_check": {
-        "at": "2026-12-30T23:09:52Z",
+        "at": "2026-12-31T23:03:18Z",
         "status": "verified",
         "http": 200
       },
@@ -1475,14 +1475,6 @@
     }
   ],
   "watchlist": [
-    {
-      "date": "2027-01-01",
-      "platform": "google-gemini",
-      "platform_name": "Google Gemini",
-      "title": "Gemini 3.8 Flash & 3.6 Flash promo ends Dec 31, 2026",
-      "detail": "$0.75 in / $3.75 out per 1M tokens through Dec 31, 2026 → $1.50 / $7.50 from Jan 1, 2027 (+100%). Context caching $0.075 → $0.15; storage $0.50 → $1.00 per 1M tokens per hour.",
-      "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
-    },
     {
       "date": "2027-01-12",
       "platform": "google-gemini",
@@ -1556,6 +1548,12 @@
       "platform_name": "Mistral AI API",
       "title": "Batch is 50% off; cached input is up to 90% off",
       "detail": "Mistral documents batch processing at half price and cached input tokens up to 90% cheaper (Mistral Large 4 cached input $0.07 vs $0.70 input)."
+    },
+    {
+      "platform": "google-gemini",
+      "platform_name": "Google Gemini API",
+      "title": "Gemini 3.8 Flash & 3.6 Flash promo ended Dec 31, 2026 — standard rates from Jan 1, 2027",
+      "detail": "Gemini 3.8 Flash and Gemini 3.6 Flash promotional pricing of $0.75 in / $3.75 out per 1M tokens ended December 31, 2026. From January 1, 2027 the standard rate is $1.50 in / $7.50 out (+100%), cached input $0.15 (was $0.075) and cache storage $1.00 per 1M tokens/hour (was $0.50). Batch and Flex bill these tokens at 50% of Standard ($0.75 / $3.75). The free tier stays available."
     },
     {
       "platform": "make",
@@ -1686,6 +1684,15 @@
       "title": "Korea-eligible merchant-of-record comparison — Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip",
       "detail": "StackFee #1's Creator Fee Calculator added a Seller country / payout region filter: on South Korea it ranks only merchant-of-record platforms with verified Korean payouts (Paddle, Polar, Dodo Payments, Creem, Gumroad, Payhip) and flags Stripe Managed Payments and Kit as unavailable for KR-based sellers. Eligibility checked Dec 20, 2026.",
       "url": "https://creator-fee-calculator.vercel.app/?utm_source=saas-pricing-radar&utm_medium=referral&utm_campaign=feed"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "price_change",
+      "platform": "google-gemini",
+      "platform_name": "Google Gemini API",
+      "title": "Gemini 3.8 Flash promo ends — price doubles to $1.50 / $7.50 per 1M tokens",
+      "detail": "Gemini 3.8 Flash's promotional rate of $0.75 input / $3.75 output per 1M tokens ended December 31, 2026. From January 1, 2027 the standard rate is $1.50 / $7.50 per 1M tokens (+100%); context caching moves from $0.075 to $0.15 per 1M tokens and cache storage from $0.50 to $1.00 per 1M tokens per hour. Gemini 3.6 Flash also doubled from $0.75/$3.75 to $1.50/$7.50. Verified on Google's official Gemini API pricing page, which lists \"$1.50 starting January 1, 2027\".",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
     }
   ],
   "affiliates": {
